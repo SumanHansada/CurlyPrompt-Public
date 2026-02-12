@@ -20,6 +20,10 @@ extension/assets/
 logs/
 *.log
 
+# Test artifacts
+test-results/
+playwright-report/
+
 # Misc
 .env
 .env.local
