@@ -1,0 +1,14 @@
+/* Temporary minimal styling for the options page until Tailwind + shadcn/ui are wired up. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+

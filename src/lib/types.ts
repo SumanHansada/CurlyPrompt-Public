@@ -1,0 +1,33 @@
+export type VariableType = "text" | "textarea" | "select" | "number" | "boolean";
+
+export interface VariableConfig {
+  key: string; // Derived from `{{key}}` in the template
+  label: string;
+  type: VariableType;
+  required: boolean;
+  defaultValue?: string | number | boolean;
+  options?: string[];
+  description?: string;
+}
+
+export type TemplateSource = "local" | "remote";
+
+export interface Template {
+  id: string;
+  remoteId?: string;
+  source: TemplateSource;
+  name: string;
+  description?: string;
+  template: string; // Raw template text with `{{variable}}` placeholders
+  variables: VariableConfig[];
+  tags: string[];
+  category?: string;
+  isFavorite: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface TemplateStore {
+  templates: Template[];
+}
+

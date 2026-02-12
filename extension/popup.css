@@ -1,0 +1,15 @@
+/* Temporary minimal styling for the popup until Tailwind + shadcn/ui are wired up. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  max-width: 480px;
+  background: #0b1120;
+  color: #e5e7eb;
+}
+
