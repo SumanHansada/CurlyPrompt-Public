@@ -1,0 +1,114 @@
+import { Star, Copy, Pencil, Trash2 } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Template } from "@/lib/types";
+
+const TAG_VARIANT_MAP: Record<string, "coding" | "marketing" | "content" | "security" | "info"> = {
+  coding: "coding",
+  python: "coding",
+  marketing: "marketing",
+  copywriting: "marketing",
+  content: "content",
+  video: "content",
+  blog: "content",
+  security: "security",
+};
+
+interface TemplateCardProps {
+  template: Template;
+  onEdit?: (id: string) => void;
+  onCopy?: (id: string) => void;
+  onDelete?: (id: string) => void;
+  onToggleFavorite?: (id: string) => void;
+  draggable?: boolean;
+  onDragStart?: (e: React.DragEvent, id: string) => void;
+}
+
+export function TemplateCard({
+  template,
+  onEdit,
+  onCopy,
+  onDelete,
+  onToggleFavorite,
+  draggable,
+  onDragStart,
+}: TemplateCardProps) {
+  return (
+    <Card
+      className="group relative flex flex-col overflow-hidden transition-shadow hover:shadow-md"
+      draggable={draggable}
+      onDragStart={(e) => onDragStart?.(e, template.id)}
+    >
+      <CardContent className="flex flex-1 flex-col p-4">
+        {/* Header */}
+        <div className="mb-2 flex items-start justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onToggleFavorite?.(template.id)}
+              className="shrink-0"
+            >
+              <Star
+                className={cn(
+                  "h-4 w-4 transition-colors",
+                  template.isFavorite
+                    ? "fill-amber-400 text-amber-400"
+                    : "text-muted-foreground hover:text-amber-400",
+                )}
+              />
+            </button>
+            <h3 className="truncate text-sm font-semibold">{template.name}</h3>
+          </div>
+          <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="h-6 w-6"
+              onClick={() => onCopy?.(template.id)}
+            >
+              <Copy className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="h-6 w-6"
+              onClick={() => onEdit?.(template.id)}
+            >
+              <Pencil className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="text-destructive hover:text-destructive h-6 w-6"
+              onClick={() => onDelete?.(template.id)}
+            >
+              <Trash2 className="h-3 w-3" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Preview */}
+        <div className="bg-muted/50 mb-3 flex-1 rounded-md p-2.5">
+          <p className="text-muted-foreground line-clamp-4 font-mono text-xs leading-relaxed">
+            {template.template.slice(0, 160)}...
+          </p>
+        </div>
+
+        {/* Tags */}
+        <div className="flex flex-wrap gap-1.5">
+          {template.tags.map((tag) => (
+            <Badge
+              key={tag}
+              variant={TAG_VARIANT_MAP[tag] ?? "info"}
+              className="text-[10px] uppercase"
+            >
+              {tag}
+            </Badge>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

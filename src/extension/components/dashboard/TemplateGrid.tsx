@@ -1,0 +1,102 @@
+import { Plus, LayoutGrid, List } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { TemplateCard } from "./TemplateCard";
+import type { Template } from "@/lib/types";
+
+interface TemplateGridProps {
+  templates: Template[];
+  viewMode: "grid" | "list";
+  onViewModeChange: (mode: "grid" | "list") => void;
+  onEdit?: (id: string) => void;
+  onCopy?: (id: string) => void;
+  onDelete?: (id: string) => void;
+  onToggleFavorite?: (id: string) => void;
+  onCreateNew?: () => void;
+  onDragStart?: (e: React.DragEvent, id: string) => void;
+}
+
+export function TemplateGrid({
+  templates,
+  viewMode,
+  onViewModeChange,
+  onEdit,
+  onCopy,
+  onDelete,
+  onToggleFavorite,
+  onCreateNew,
+  onDragStart,
+}: TemplateGridProps) {
+  return (
+    <div>
+      {/* Header */}
+      <div className="mb-6 flex items-end justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">My Templates</h1>
+          <p className="text-muted-foreground mt-1 text-sm">
+            Manage and deploy your dynamic AI prompt workflows.
+          </p>
+        </div>
+        <ToggleGroup
+          type="single"
+          value={viewMode}
+          onValueChange={(v) => {
+            if (v === "grid" || v === "list") onViewModeChange(v);
+          }}
+          className="bg-muted/50"
+        >
+          <ToggleGroupItem value="grid" size="sm">
+            <LayoutGrid className="h-4 w-4" />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="list" size="sm">
+            <List className="h-4 w-4" />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+
+      {/* Grid */}
+      {viewMode === "grid" ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {templates.map((t) => (
+            <TemplateCard
+              key={t.id}
+              template={t}
+              onEdit={onEdit}
+              onCopy={onCopy}
+              onDelete={onDelete}
+              onToggleFavorite={onToggleFavorite}
+              draggable
+              onDragStart={onDragStart}
+            />
+          ))}
+          {/* Create New Card */}
+          <Card
+            className="hover:border-primary hover:bg-primary/5 flex cursor-pointer items-center justify-center border-dashed transition-colors"
+            onClick={onCreateNew}
+          >
+            <CardContent className="text-muted-foreground flex flex-col items-center gap-2 p-8">
+              <Plus className="h-8 w-8" />
+              <span className="text-sm font-medium">Create New Template</span>
+            </CardContent>
+          </Card>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {templates.map((t) => (
+            <TemplateCard
+              key={t.id}
+              template={t}
+              onEdit={onEdit}
+              onCopy={onCopy}
+              onDelete={onDelete}
+              onToggleFavorite={onToggleFavorite}
+              draggable
+              onDragStart={onDragStart}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

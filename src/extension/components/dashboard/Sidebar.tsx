@@ -1,0 +1,191 @@
+import React from "react";
+import {
+  LayoutGrid,
+  Star,
+  Clock,
+  FolderClosed,
+  PenLine,
+  Code2,
+  Briefcase,
+  Hash,
+  Plus,
+  Settings,
+} from "lucide-react";
+import { Logo } from "../shared/Logo";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
+
+interface SidebarItem {
+  id: string;
+  label: string;
+  icon: React.ReactNode;
+}
+
+const libraryItems: SidebarItem[] = [
+  { id: "all", label: "All Templates", icon: <LayoutGrid className="h-4 w-4" /> },
+  { id: "favorites", label: "Favorites", icon: <Star className="h-4 w-4" /> },
+  { id: "recent", label: "Recent", icon: <Clock className="h-4 w-4" /> },
+];
+
+const defaultCollections: SidebarItem[] = [
+  { id: "col-professional", label: "Professional", icon: <Briefcase className="h-4 w-4" /> },
+  { id: "col-coding", label: "Coding Help", icon: <Code2 className="h-4 w-4" /> },
+  { id: "col-writing", label: "Creative Writing", icon: <PenLine className="h-4 w-4" /> },
+];
+
+const defaultTags = ["#marketing", "#python", "#blog", "#debugging"];
+
+interface SidebarProps {
+  activeSection: string;
+  onSectionChange: (id: string) => void;
+  onTagClick?: (tag: string) => void;
+  activeTag?: string | null;
+  onDropOnCollection?: (collectionId: string, templateId: string) => void;
+  className?: string;
+}
+
+export function Sidebar({
+  activeSection,
+  onSectionChange,
+  onTagClick,
+  activeTag,
+  onDropOnCollection,
+  className,
+}: SidebarProps) {
+  const [dragOverId, setDragOverId] = React.useState<string | null>(null);
+
+  const handleDragOver = React.useCallback((e: React.DragEvent, collectionId: string) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    setDragOverId(collectionId);
+  }, []);
+
+  const handleDragLeave = React.useCallback(() => {
+    setDragOverId(null);
+  }, []);
+
+  const handleDrop = React.useCallback(
+    (e: React.DragEvent, collectionId: string) => {
+      e.preventDefault();
+      setDragOverId(null);
+      const templateId = e.dataTransfer.getData("text/plain");
+      if (templateId && onDropOnCollection) {
+        onDropOnCollection(collectionId, templateId);
+      }
+    },
+    [onDropOnCollection],
+  );
+
+  return (
+    <aside className={cn("bg-card flex h-full w-[220px] shrink-0 flex-col border-r", className)}>
+      {/* Logo */}
+      <div className="flex items-center gap-2.5 px-4 py-5">
+        <Logo size="md" />
+        <span className="text-base font-bold">CurlyPrompt</span>
+      </div>
+
+      <ScrollArea className="flex-1">
+        <div className="px-3 pb-4">
+          {/* Library */}
+          <div className="text-muted-foreground mb-1 px-2 text-[10px] font-semibold tracking-wider uppercase">
+            Library
+          </div>
+          <nav className="space-y-0.5">
+            {libraryItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSectionChange(item.id)}
+                className={cn(
+                  "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors",
+                  activeSection === item.id
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                {item.icon}
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <Separator className="my-3" />
+
+          {/* Collections — drop targets */}
+          <div className="mb-1 flex items-center justify-between px-2">
+            <span className="text-muted-foreground text-[10px] font-semibold tracking-wider uppercase">
+              Collections
+            </span>
+            <Button variant="ghost" size="icon-sm" className="h-5 w-5">
+              <Plus className="h-3 w-3" />
+            </Button>
+          </div>
+          <nav className="space-y-0.5">
+            {defaultCollections.map((col) => (
+              <button
+                key={col.id}
+                type="button"
+                onClick={() => onSectionChange(col.id)}
+                onDragOver={(e) => handleDragOver(e, col.id)}
+                onDragLeave={handleDragLeave}
+                onDrop={(e) => handleDrop(e, col.id)}
+                className={cn(
+                  "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-all",
+                  activeSection === col.id
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  dragOverId === col.id && "ring-primary bg-primary/10 text-primary ring-2",
+                )}
+              >
+                <FolderClosed className="h-4 w-4" />
+                {col.label}
+              </button>
+            ))}
+          </nav>
+
+          <Separator className="my-3" />
+
+          {/* Tags */}
+          <div className="text-muted-foreground mb-2 px-2 text-[10px] font-semibold tracking-wider uppercase">
+            Tags
+          </div>
+          <div className="flex flex-wrap gap-1.5 px-2">
+            {defaultTags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => onTagClick?.(tag)}
+                className={cn(
+                  "rounded-md px-2 py-0.5 text-xs font-medium transition-colors",
+                  activeTag === tag
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                )}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+      </ScrollArea>
+
+      {/* User profile */}
+      <div className="mt-auto border-t px-3 py-3">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/20 text-sm font-semibold text-amber-500">
+            AR
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium">Alex Rivera</p>
+            <p className="text-muted-foreground truncate text-[11px]">Pro Member</p>
+          </div>
+          <Button variant="ghost" size="icon-sm" className="h-7 w-7">
+            <Settings className="h-3.5 w-3.5" />
+          </Button>
+        </div>
+      </div>
+    </aside>
+  );
+}
