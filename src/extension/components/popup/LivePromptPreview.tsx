@@ -1,0 +1,52 @@
+import { ChevronDown, ChevronUp } from "lucide-react";
+import React from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
+
+interface LivePromptPreviewProps {
+  prompt: string;
+  className?: string;
+}
+
+export function LivePromptPreview({ prompt, className }: LivePromptPreviewProps) {
+  const [collapsed, setCollapsed] = React.useState(false);
+
+  return (
+    <div className={cn("border-t", className)}>
+      <button
+        type="button"
+        onClick={() => setCollapsed(!collapsed)}
+        className="hover:bg-muted/50 flex w-full items-center gap-2 px-4 py-2.5 text-left transition-colors"
+      >
+        <div className="flex items-center gap-1.5">
+          <span className="inline-block h-2 w-2 rounded-full bg-red-500" />
+          <span className="inline-block h-2 w-2 rounded-full bg-yellow-500" />
+          <span className="inline-block h-2 w-2 rounded-full bg-green-500" />
+        </div>
+        <span className="text-xs font-semibold tracking-wider uppercase">
+          Live Generated Prompt
+        </span>
+        <span className="ml-auto flex items-center gap-1 text-[10px] text-emerald-500">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Synced
+        </span>
+        {collapsed ? (
+          <ChevronDown className="text-muted-foreground h-3.5 w-3.5" />
+        ) : (
+          <ChevronUp className="text-muted-foreground h-3.5 w-3.5" />
+        )}
+      </button>
+      {!collapsed && (
+        <ScrollArea className="max-h-[200px]">
+          <div className="px-4 pb-3">
+            <div className="bg-card rounded-lg border p-3">
+              <pre className="text-foreground/90 font-mono text-xs leading-relaxed whitespace-pre-wrap">
+                {prompt || "Configure variables to generate a prompt preview..."}
+              </pre>
+            </div>
+          </div>
+        </ScrollArea>
+      )}
+    </div>
+  );
+}

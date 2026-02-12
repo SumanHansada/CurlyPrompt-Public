@@ -1,0 +1,175 @@
+import React from "react";
+import { Settings2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Slider } from "@/components/ui/slider";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import type { VariableConfig } from "@/lib/types";
+
+interface VariableFormProps {
+  variables: VariableConfig[];
+  values: Record<string, unknown>;
+  onChange: (key: string, value: unknown) => void;
+}
+
+function VariableField({
+  variable,
+  value,
+  onChange,
+}: {
+  variable: VariableConfig;
+  value: unknown;
+  onChange: (value: unknown) => void;
+}) {
+  const stringValue = value !== undefined && value !== null ? String(value) : "";
+
+  switch (variable.type) {
+    case "select":
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">{variable.label}</label>
+            <Badge variant="warning" className="font-mono text-[10px]">
+              {`{{${variable.key}}}`}
+            </Badge>
+          </div>
+          <ToggleGroup
+            type="single"
+            value={stringValue}
+            onValueChange={(v) => {
+              if (v) onChange(v);
+            }}
+            className="justify-start"
+          >
+            {variable.options?.map((opt) => (
+              <ToggleGroupItem key={opt} value={opt} size="sm" className="text-xs">
+                {opt}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+      );
+
+    case "textarea":
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">{variable.label}</label>
+            <Badge variant="warning" className="font-mono text-[10px]">
+              {`{{${variable.key}}}`}
+            </Badge>
+          </div>
+          <Textarea
+            value={stringValue}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={variable.description ?? `Enter ${variable.label.toLowerCase()}...`}
+            className="min-h-[80px] resize-none text-sm"
+          />
+        </div>
+      );
+
+    case "number":
+      return (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">{variable.label}</label>
+            <Badge variant="warning" className="font-mono text-[10px]">
+              {`{{${variable.key}}}`}
+            </Badge>
+          </div>
+          <Slider
+            value={[Number(value) || Number(variable.defaultValue) || 500]}
+            onValueChange={([v]) => onChange(v)}
+            min={100}
+            max={2000}
+            step={100}
+          />
+          <div className="text-muted-foreground flex justify-between text-xs">
+            <span>Short (300)</span>
+            <span>Medium (800)</span>
+            <span>Long (1500+)</span>
+          </div>
+        </div>
+      );
+
+    case "boolean":
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">{variable.label}</label>
+            <Badge variant="warning" className="font-mono text-[10px]">
+              {`{{${variable.key}}}`}
+            </Badge>
+          </div>
+          <ToggleGroup
+            type="single"
+            value={stringValue || "true"}
+            onValueChange={(v) => {
+              if (v) onChange(v === "true");
+            }}
+          >
+            <ToggleGroupItem value="true" size="sm" className="text-xs">
+              Yes
+            </ToggleGroupItem>
+            <ToggleGroupItem value="false" size="sm" className="text-xs">
+              No
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">{variable.label}</label>
+            <Badge variant="warning" className="font-mono text-[10px]">
+              {`{{${variable.key}}}`}
+            </Badge>
+          </div>
+          <Input
+            value={stringValue}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={variable.description ?? `Enter ${variable.label.toLowerCase()}...`}
+            className="text-sm"
+          />
+        </div>
+      );
+  }
+}
+
+export function VariableForm({ variables, values, onChange }: VariableFormProps) {
+  if (variables.length === 0) {
+    return (
+      <div className="text-muted-foreground px-4 py-6 text-center text-sm">
+        No variables detected. Select a template to get started.
+      </div>
+    );
+  }
+
+  return (
+    <div className="px-4 py-3">
+      <div className="mb-3 flex items-center gap-2">
+        <Settings2 className="text-primary h-4 w-4" />
+        <h2 className="text-sm font-semibold">Configure Variables</h2>
+        <span className="text-muted-foreground ml-auto text-xs">
+          {variables.length} variables detected
+        </span>
+      </div>
+      <ScrollArea className="max-h-[320px]">
+        <div className="space-y-4 pr-2">
+          {variables.map((v) => (
+            <VariableField
+              key={v.key}
+              variable={v}
+              value={values[v.key] ?? v.defaultValue}
+              onChange={(val) => onChange(v.key, val)}
+            />
+          ))}
+        </div>
+      </ScrollArea>
+    </div>
+  );
+}

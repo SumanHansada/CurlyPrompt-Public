@@ -1,81 +1,107 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "../../index.css";
-import { parseVariables } from "../../lib/templateParser";
-import { generatePrompt } from "../../lib/promptGenerator";
+import { ThemeProvider } from "@/components/theme-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { generatePrompt } from "@/lib/promptGenerator";
+import { sampleTemplates } from "@/lib/sampleData";
+import type { Template } from "@/lib/types";
+import { PopupHeader } from "../components/popup/PopupHeader";
+import { TemplateSelector } from "../components/popup/TemplateSelector";
+import { VariableForm } from "../components/popup/VariableForm";
+import { LivePromptPreview } from "../components/popup/LivePromptPreview";
+import { InjectActions } from "../components/popup/InjectActions";
+import { ProTip } from "../components/popup/ProTip";
+import { SuccessToast } from "../components/popup/SuccessToast";
 
-function App() {
-  const [template, setTemplate] = React.useState("Write a {{platform}} post about {{topic}}.");
-  const variables = React.useMemo(() => parseVariables(template), [template]);
-  const [values, setValues] = React.useState<Record<string, string>>({});
+function PopupApp() {
+  const [templates] = React.useState<Template[]>(sampleTemplates);
+  const [selectedId, setSelectedId] = React.useState<string>(sampleTemplates[0].id);
+  const [values, setValues] = React.useState<Record<string, unknown>>({});
+  const [toastVisible, setToastVisible] = React.useState(false);
 
-  const prompt = React.useMemo(
-    () => generatePrompt(template, variables.map((key) => ({
-      key,
-      label: key,
-      type: "text",
-      required: false
-    } as const)), values),
-    [template, variables, values]
+  const selectedTemplate = React.useMemo(
+    () => templates.find((t) => t.id === selectedId) ?? null,
+    [templates, selectedId],
   );
 
+  const prompt = React.useMemo(() => {
+    if (!selectedTemplate) return "";
+    return generatePrompt(selectedTemplate.template, selectedTemplate.variables, values);
+  }, [selectedTemplate, values]);
+
+  const handleSelectTemplate = React.useCallback((id: string) => {
+    setSelectedId(id);
+    setValues({});
+  }, []);
+
+  const handleVariableChange = React.useCallback((key: string, value: unknown) => {
+    setValues((prev) => ({ ...prev, [key]: value }));
+  }, []);
+
+  const handleInject = React.useCallback(() => {
+    setToastVisible(true);
+    setTimeout(() => setToastVisible(false), 3000);
+  }, []);
+
+  const handleOpenTemplates = React.useCallback(() => {
+    if (chrome?.runtime?.sendMessage) {
+      chrome.runtime.sendMessage({ type: "OPEN_DASHBOARD" });
+    }
+  }, []);
+
   return (
-    <div className="min-w-[320px] max-w-[480px] bg-slate-950 text-slate-50 p-3 text-sm">
-      <h1 className="text-base font-semibold mb-2">CurlyPrompt</h1>
+    <ThemeProvider defaultTheme="dark">
+      <TooltipProvider>
+        <div className="bg-background text-foreground relative flex w-[420px] flex-col">
+          <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenTemplates} />
 
-      <label className="block text-xs font-medium mb-1">
-        Template
-      </label>
-      <textarea
-        className="w-full h-24 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs mb-2 focus:outline-none focus:ring-1 focus:ring-sky-500"
-        value={template}
-        onChange={(e) => setTemplate(e.target.value)}
-      />
+          <TemplateSelector
+            templates={templates}
+            selectedId={selectedId}
+            onSelect={handleSelectTemplate}
+          />
 
-      <div className="mb-2">
-        <div className="text-xs font-medium mb-1">Variables</div>
-        {variables.length === 0 && (
-          <div className="text-xs text-slate-400">
-            No <code>{"{{...}}"}</code> placeholders detected.
-          </div>
-        )}
-        {variables.map((key) => (
-          <div className="mb-1" key={key}>
-            <label className="block text-[11px] mb-0.5">
-              {`{{${key}}}`}
-            </label>
-            <input
-              className="w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-sky-500"
-              value={values[key] ?? ""}
-              onChange={(e) =>
-                setValues((prev) => ({
-                  ...prev,
-                  [key]: e.target.value
-                }))
-              }
-            />
-          </div>
-        ))}
-      </div>
+          {selectedTemplate && (
+            <>
+              <VariableForm
+                variables={selectedTemplate.variables}
+                values={values}
+                onChange={handleVariableChange}
+              />
 
-      <div>
-        <div className="text-xs font-medium mb-1">Preview</div>
-        <pre className="whitespace-pre-wrap rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-xs">
-          {prompt}
-        </pre>
-      </div>
-    </div>
+              <LivePromptPreview prompt={prompt} />
+
+              <InjectActions
+                prompt={prompt}
+                onInjectChatGPT={handleInject}
+                onInjectClaude={handleInject}
+              />
+            </>
+          )}
+
+          <ProTip
+            title="Pro Tip: Shortcuts"
+            description="Press Cmd + Enter to quickly inject into your last used AI tool."
+          />
+
+          <SuccessToast
+            message="Prompt successfully injected!"
+            visible={toastVisible}
+            onDismiss={() => setToastVisible(false)}
+          />
+        </div>
+      </TooltipProvider>
+    </ThemeProvider>
   );
 }
 
 const rootElement = document.getElementById("root");
-
 if (rootElement) {
   const root = ReactDOM.createRoot(rootElement);
   root.render(
     <React.StrictMode>
-      <App />
-    </React.StrictMode>
+      <PopupApp />
+    </React.StrictMode>,
   );
 }
-
