@@ -1,0 +1,138 @@
+import React from "react";
+import { EditorHeader } from "./EditorHeader";
+import { EditorToolbar } from "./EditorToolbar";
+import { TemplateTextarea } from "./TemplateTextarea";
+import { VariableConfigPanel } from "./VariableConfigPanel";
+import { EditorPreview } from "./EditorPreview";
+import { AutoSaveIndicator } from "./AutoSaveIndicator";
+import { parseVariables } from "@/lib/templateParser";
+import { generatePrompt, generateMultiplePrompts } from "@/lib/promptGenerator";
+import type { Template, VariableConfig } from "@/lib/types";
+
+interface TemplateEditorViewProps {
+  template: Template | null;
+  onSave: (template: Template) => void;
+  onCancel: () => void;
+}
+
+export function TemplateEditorView({ template, onSave, onCancel }: TemplateEditorViewProps) {
+  const isNew = !template;
+
+  const [name, setName] = React.useState(template?.name ?? "");
+  const [templateText, setTemplateText] = React.useState(template?.template ?? "");
+  const [variables, setVariables] = React.useState<VariableConfig[]>(template?.variables ?? []);
+  const [lastSaved, setLastSaved] = React.useState<Date | null>(isNew ? null : new Date());
+
+  // Auto-detect variables from template text
+  const detectedKeys = React.useMemo(() => parseVariables(templateText), [templateText]);
+
+  // Sync variable configs with detected keys
+  React.useEffect(() => {
+    setVariables((prev) => {
+      const existingMap = new Map(prev.map((v) => [v.key, v]));
+      return detectedKeys.map(
+        (key) =>
+          existingMap.get(key) ?? {
+            key,
+            label: key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+            type: "text" as const,
+            required: false,
+          },
+      );
+    });
+  }, [detectedKeys]);
+
+  // Word and character count
+  const wordCount = React.useMemo(() => {
+    const words = templateText.trim().split(/\s+/);
+    return templateText.trim() ? words.length : 0;
+  }, [templateText]);
+
+  const charCount = templateText.length;
+
+  // Live preview
+  const previewPrompt = React.useMemo(
+    () => generatePrompt(templateText, variables, {}),
+    [templateText, variables],
+  );
+
+  // Multi-prompt variants for select variables
+  const multiPrompts = React.useMemo(
+    () => generateMultiplePrompts(templateText, variables, {}),
+    [templateText, variables],
+  );
+
+  const handleUpdateVariable = React.useCallback(
+    (key: string, updates: Partial<VariableConfig>) => {
+      setVariables((prev) => prev.map((v) => (v.key === key ? { ...v, ...updates } : v)));
+    },
+    [],
+  );
+
+  // Auto-save simulation
+  React.useEffect(() => {
+    if (!templateText.trim()) return;
+    const timer = setTimeout(() => {
+      setLastSaved(new Date());
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [templateText, variables]);
+
+  const handleSave = React.useCallback(() => {
+    const now = new Date().toISOString();
+    onSave({
+      id: template?.id ?? crypto.randomUUID(),
+      source: "local",
+      name: name || "Untitled Template",
+      description: "",
+      template: templateText,
+      variables,
+      tags: template?.tags ?? [],
+      category: template?.category,
+      isFavorite: template?.isFavorite ?? false,
+      createdAt: template?.createdAt ?? now,
+      updatedAt: now,
+    });
+  }, [template, name, templateText, variables, onSave]);
+
+  return (
+    <div className="flex h-full flex-col">
+      <EditorHeader templateName={name} isNew={isNew} onCancel={onCancel} onSave={handleSave} />
+
+      <div className="flex flex-1 overflow-hidden">
+        {/* Editor panel */}
+        <div className="flex flex-1 flex-col">
+          <EditorToolbar wordCount={wordCount} charCount={charCount} />
+
+          {/* Name input */}
+          <div className="border-b px-4 py-2">
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Template name..."
+              className="text-foreground placeholder:text-muted-foreground w-full bg-transparent text-lg font-semibold focus:outline-none"
+            />
+          </div>
+
+          <TemplateTextarea value={templateText} onChange={setTemplateText} className="flex-1" />
+
+          <div className="flex items-center justify-center border-t px-4 py-2">
+            <AutoSaveIndicator lastSaved={lastSaved} />
+          </div>
+
+          <EditorPreview prompt={previewPrompt} multiPrompts={multiPrompts} />
+
+          {/* Bottom padding */}
+          <div className="h-4 shrink-0" />
+        </div>
+
+        {/* Variable config panel */}
+        <VariableConfigPanel
+          variables={variables}
+          onUpdateVariable={handleUpdateVariable}
+          className="w-[320px] shrink-0"
+        />
+      </div>
+    </div>
+  );
+}
