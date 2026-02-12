@@ -20,7 +20,7 @@ export function SuccessToast({ message, visible, onDismiss }: SuccessToastProps)
       <button
         type="button"
         onClick={onDismiss}
-        className="ml-1 rounded-full p-0.5 transition-colors hover:bg-white/20"
+        className="ml-1 cursor-pointer rounded-full p-0.5 transition-colors hover:bg-white/20"
       >
         <X className="h-3 w-3" />
       </button>

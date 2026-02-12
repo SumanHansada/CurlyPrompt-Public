@@ -99,7 +99,7 @@ export function Sidebar({
                 type="button"
                 onClick={() => onSectionChange(item.id)}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors",
+                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors",
                   activeSection === item.id
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -132,7 +132,7 @@ export function Sidebar({
                 onDragLeave={handleDragLeave}
                 onDrop={(e) => handleDrop(e, col.id)}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-all",
+                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-all",
                   activeSection === col.id
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -158,7 +158,7 @@ export function Sidebar({
                 type="button"
                 onClick={() => onTagClick?.(tag)}
                 className={cn(
-                  "rounded-md px-2 py-0.5 text-xs font-medium transition-colors",
+                  "cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors",
                   activeTag === tag
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",

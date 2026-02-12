@@ -16,7 +16,7 @@ export function LivePromptPreview({ prompt, className }: LivePromptPreviewProps)
       <button
         type="button"
         onClick={() => setCollapsed(!collapsed)}
-        className="hover:bg-muted/50 flex w-full items-center gap-2 px-4 py-2.5 text-left transition-colors"
+        className="hover:bg-muted/50 flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left transition-colors"
       >
         <div className="flex items-center gap-1.5">
           <span className="inline-block h-2 w-2 rounded-full bg-red-500" />

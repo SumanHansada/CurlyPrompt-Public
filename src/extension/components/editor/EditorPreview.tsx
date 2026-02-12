@@ -76,7 +76,7 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
-          className="hover:bg-muted/50 -mx-1 flex flex-1 items-center gap-2 rounded-md px-1 text-left transition-colors"
+          className="hover:bg-muted/50 -mx-1 flex flex-1 cursor-pointer items-center gap-2 rounded-md px-1 text-left transition-colors"
         >
           <Eye className="text-primary h-3.5 w-3.5" />
           <span className="text-xs font-semibold tracking-wider uppercase">Live Preview</span>

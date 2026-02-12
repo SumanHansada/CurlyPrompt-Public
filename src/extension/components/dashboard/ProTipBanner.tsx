@@ -19,7 +19,7 @@ export function ProTipBanner() {
       </div>
       <button
         type="button"
-        className="text-primary hover:text-primary/80 shrink-0 text-sm font-medium transition-colors"
+        className="text-primary hover:text-primary/80 shrink-0 cursor-pointer text-sm font-medium transition-colors"
       >
         Learn more
       </button>
