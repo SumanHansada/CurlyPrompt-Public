@@ -15,4 +15,3 @@ export class GoogleDriveStorageProvider implements StorageProvider {
     throw new Error("GoogleDriveStorageProvider.saveTemplates is not implemented yet.");
   }
 }
-

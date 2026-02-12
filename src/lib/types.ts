@@ -30,4 +30,3 @@ export interface Template {
 export interface TemplateStore {
   templates: Template[];
 }
-

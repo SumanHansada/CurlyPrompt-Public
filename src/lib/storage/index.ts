@@ -12,4 +12,3 @@ export function getStorageProvider(): StorageProvider {
   }
   return provider;
 }
-

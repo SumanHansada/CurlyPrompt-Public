@@ -4,4 +4,3 @@ export interface StorageProvider {
   getTemplates(): Promise<TemplateStore>;
   saveTemplates(store: TemplateStore): Promise<void>;
 }
-

@@ -23,4 +23,3 @@ export function parseVariables(template: string): string[] {
 
   return result;
 }
-

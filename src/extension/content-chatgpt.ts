@@ -32,4 +32,3 @@ window.addEventListener("message", (event) => {
 
   setPromptValue(target, String(data.prompt ?? ""));
 });
-

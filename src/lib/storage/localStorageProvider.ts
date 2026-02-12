@@ -18,7 +18,7 @@ export class LocalStorageProvider implements StorageProvider {
         }
 
         const store = (items[STORAGE_KEY] as TemplateStore | undefined) ?? {
-          templates: []
+          templates: [],
         };
         resolve(store);
       });
@@ -42,4 +42,3 @@ export class LocalStorageProvider implements StorageProvider {
     });
   }
 }
-
