@@ -1,17 +1,19 @@
-// MV3 background service worker (TypeScript).
-// - Opens the full-page CurlyPrompt UI when the extension icon is clicked.
+// MV3 background service worker.
+// - The popup appears as an overlay when clicking the extension icon (via manifest default_popup).
+// - Clicking "Templates" in the popup opens the full-page dashboard.
 // - Handles messages from the UI to inject prompts into AI sites.
-
-chrome.action.onClicked.addListener(() => {
-  const url = chrome.runtime.getURL("dist/extension/popup.html");
-  chrome.tabs.create({ url });
-});
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!message || typeof message !== "object") return;
 
   if (message.type === "PING") {
     sendResponse({ ok: true, type: "PONG" });
+    return;
+  }
+
+  if (message.type === "OPEN_DASHBOARD") {
+    const url = chrome.runtime.getURL("dist/extension/index.html");
+    chrome.tabs.create({ url });
     return;
   }
 
@@ -27,9 +29,8 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         func: (p: string) => {
           window.postMessage({ source: "curlyprompt", type: "INJECT_PROMPT", prompt: p }, "*");
         },
-        args: [prompt]
+        args: [prompt],
       });
     });
   }
 });
-

@@ -4,9 +4,10 @@
   "description": "Build reusable prompt templates with variables and inject them into AI tools like ChatGPT.",
   "version": "0.1.0",
   "action": {
-    "default_title": "CurlyPrompt"
+    "default_title": "CurlyPrompt",
+    "default_popup": "dist/extension/popup.html"
   },
-  "options_page": "dist/extension/options.html",
+  "options_page": "dist/extension/index.html",
   "background": {
     "service_worker": "dist/background.js",
     "type": "module"
