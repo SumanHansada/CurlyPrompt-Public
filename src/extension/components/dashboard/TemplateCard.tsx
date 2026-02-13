@@ -37,7 +37,7 @@ export function TemplateCard({
 }: TemplateCardProps) {
   return (
     <Card
-      className="group relative flex flex-col overflow-hidden transition-shadow hover:shadow-md"
+      className="group relative flex flex-col overflow-hidden transition-shadow hover:shadow-md focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset"
       draggable={draggable}
       onDragStart={(e) => onDragStart?.(e, template.id)}
     >
@@ -61,7 +61,7 @@ export function TemplateCard({
             </button>
             <h3 className="truncate text-sm font-semibold">{template.name}</h3>
           </div>
-          <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+          <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
             <Button
               variant="ghost"
               size="icon-sm"

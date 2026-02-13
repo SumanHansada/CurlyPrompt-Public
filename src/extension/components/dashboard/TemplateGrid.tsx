@@ -75,8 +75,16 @@ export function TemplateGrid({
           ))}
           {/* Create New Card */}
           <Card
-            className="hover:border-primary hover:bg-primary/5 flex cursor-pointer items-center justify-center border-dashed transition-colors"
+            role="button"
+            tabIndex={0}
+            className="hover:border-primary hover:bg-primary/5 flex cursor-pointer items-center justify-center border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
             onClick={onCreateNew}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onCreateNew?.();
+              }
+            }}
           >
             <CardContent className="text-muted-foreground flex flex-col items-center gap-2 p-8">
               <Plus className="h-8 w-8" />
