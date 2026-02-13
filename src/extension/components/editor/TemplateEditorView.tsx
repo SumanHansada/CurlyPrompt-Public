@@ -7,15 +7,22 @@ import { EditorPreview } from "./EditorPreview";
 import { AutoSaveIndicator } from "./AutoSaveIndicator";
 import { parseVariables } from "@/lib/templateParser";
 import { generatePrompt, generateMultiplePrompts } from "@/lib/promptGenerator";
-import type { Template, VariableConfig } from "@/lib/types";
+import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
+import type { Template, TemplateVersion, VariableConfig } from "@/lib/types";
 
 interface TemplateEditorViewProps {
   template: Template | null;
+  versions?: TemplateVersion[];
   onSave: (template: Template) => void;
   onCancel: () => void;
 }
 
-export function TemplateEditorView({ template, onSave, onCancel }: TemplateEditorViewProps) {
+export function TemplateEditorView({
+  template,
+  versions = [],
+  onSave,
+  onCancel,
+}: TemplateEditorViewProps) {
   const isNew = !template;
 
   const [name, setName] = React.useState(template?.name ?? "");
@@ -95,9 +102,33 @@ export function TemplateEditorView({ template, onSave, onCancel }: TemplateEdito
     });
   }, [template, name, templateText, variables, onSave]);
 
+  const handleRestoreVersion = React.useCallback((version: TemplateVersion) => {
+    setName(version.name);
+    setTemplateText(version.template);
+    setVariables(version.variables);
+  }, []);
+
+  // Keyboard shortcuts
+  useKeyboardShortcuts(
+    React.useMemo(
+      () => ({
+        "mod+s": handleSave,
+        escape: onCancel,
+      }),
+      [handleSave, onCancel],
+    ),
+  );
+
   return (
     <div className="flex h-full flex-col">
-      <EditorHeader templateName={name} isNew={isNew} onCancel={onCancel} onSave={handleSave} />
+      <EditorHeader
+        templateName={name}
+        isNew={isNew}
+        onCancel={onCancel}
+        onSave={handleSave}
+        versions={versions}
+        onRestoreVersion={handleRestoreVersion}
+      />
 
       <div className="flex flex-1 overflow-hidden">
         {/* Editor panel */}
