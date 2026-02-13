@@ -34,13 +34,17 @@
                         mono: ['Fira Code', 'monospace'],
                     },
                     animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'pulse-slow': 'pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'float': 'float 6s ease-in-out infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
                             '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-slow': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.5' },
                         }
                     }
                 }
@@ -81,16 +85,19 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="min-h-screen flex flex-col justify-center items-center pt-32 pb-20 px-6 relative overflow-hidden"
-        aria-label="Hero">
-        <!-- Background Glow -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] -z-10"
-            aria-hidden="true">
-        </div>
+    <section class="relative min-h-screen flex flex-col justify-center items-center pt-32 pb-20 px-6 overflow-hidden"
+        id="hero" aria-label="Hero">
+        <!-- Animated Background Grid -->
+        <div class="absolute inset-0 hero-grid opacity-20" aria-hidden="true"></div>
+        <!-- Gradient Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/30 rounded-full blur-[150px] animate-pulse-slow"
+            aria-hidden="true"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[150px] animate-pulse-slow"
+            style="animation-delay: 2s;" aria-hidden="true"></div>
 
-        <div class="max-w-5xl mx-auto text-center z-10 hero-content opacity-0 translate-y-10">
+        <div class="max-w-6xl mx-auto text-center z-10">
             <div
-                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium mb-8">
+                class="hero-badge inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-8">
                 <span class="relative flex h-2 w-2">
                     <span
                         class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -99,57 +106,64 @@
                 v1.0 is now live on Chrome Web Store
             </div>
 
-            <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.1]">
-                Master the Art of <br>
-                <span
-                    class="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-purple-500">Prompting.</span>
+            <h1
+                class="hero-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-[1.05]">
+                Transform Static Prompts<br>
+                Into <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500">Dynamic
+                    Magic</span>
             </h1>
 
-            <p class="text-xl md:text-2xl text-textMuted mb-12 max-w-3xl mx-auto leading-relaxed">
-                The ultimate Chrome extension for AI power users. Build, organize, and execute complex prompts with
-                real-time variables and logic.
+            <p
+                class="hero-subtitle text-lg sm:text-xl md:text-2xl text-textMuted mb-10 max-w-3xl mx-auto leading-relaxed">
+                Build intelligent prompts with variables, logic, and real-time context.<br class="hidden sm:block">
+                The Chrome extension that makes AI work for <em>you</em>.
             </p>
 
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
-                <button
-                    class="bg-primary hover:bg-blue-500 text-white h-14 px-8 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-primary/50 flex items-center gap-2"
-                    aria-label="Start Generating Prompts">
-                    Start Generating
-                    <i data-lucide="zap" class="w-5 h-5" aria-hidden="true"></i>
-                </button>
-                <button
-                    class="border border-white/10 hover:bg-white/5 text-white h-14 px-8 rounded-xl font-medium text-lg transition-colors flex items-center gap-2"
-                    aria-label="Watch Demo Video">
+            <div class="hero-cta flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                <a href="https://chrome.google.com/webstore"
+                    class="group bg-primary hover:bg-blue-500 text-white h-14 px-8 rounded-full font-semibold text-base transition-all shadow-lg hover:shadow-primary/50 flex items-center gap-2"
+                    aria-label="Install CurlyPrompt from Chrome Web Store">
+                    Get Started Free
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                        aria-hidden="true"></i>
+                </a>
+                <button type="button" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})"
+                    class="border border-white/20 hover:bg-white/5 text-white h-14 px-8 rounded-full font-medium text-base transition-all flex items-center gap-2"
+                    aria-label="Watch Demo">
                     <i data-lucide="play-circle" class="w-5 h-5" aria-hidden="true"></i>
                     Watch Demo
                 </button>
             </div>
 
-            <!-- Central Hero Graphic -->
-            <div class="relative w-64 h-64 mx-auto animate-float" aria-hidden="true">
+            <!-- Hero Visual - Animated Typing Mockup -->
+            <div class="hero-mockup relative max-w-5xl mx-auto">
                 <div
-                    class="absolute inset-0 border-4 border-blue-500/30 rounded-[3rem] transform -rotate-6 scale-90 blur-sm">
+                    class="relative rounded-2xl overflow-hidden border border-white/10 bg-surface/50 backdrop-blur-xl shadow-2xl">
+                    <div class="h-10 border-b border-white/10 bg-surfaceHighlight/80 flex items-center px-4 gap-2">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                        </div>
+                        <div class="ml-4 text-xs text-white/40 font-mono">curlyprompt.app</div>
+                    </div>
+                    <div class="p-8 min-h-[400px] bg-gradient-to-br from-surface to-surfaceHighlight">
+                        <div class="space-y-4 font-mono text-sm" id="typing-demo"></div>
+                    </div>
                 </div>
-                <div
-                    class="absolute inset-0 border-4 border-purple-500/30 rounded-[3rem] transform rotate-6 scale-90 blur-sm">
-                </div>
-                <div class="relative w-full h-full flex items-center justify-center select-none">
-                    <img src="icons/icon-128.png" alt=""
-                        class="w-40 h-40 rounded-lg drop-shadow-[0_0_40px_rgba(59,130,246,0.4)]" />
-                </div>
+                <div class="absolute -top-8 -left-8 w-16 h-16 bg-blue-500/20 rounded-2xl blur-xl animate-float"
+                    aria-hidden="true"></div>
+                <div class="absolute -bottom-8 -right-8 w-24 h-24 bg-purple-500/20 rounded-2xl blur-xl animate-float"
+                    style="animation-delay: 1.5s;" aria-hidden="true"></div>
             </div>
         </div>
 
-        <!-- Trusted By -->
-        <div class="mt-24 text-center opacity-0 hero-content delay-200">
-            <p class="text-sm font-semibold text-white/20 uppercase tracking-widest mb-8">Trusted by Prompt Engineers at
-            </p>
-            <div class="flex flex-wrap justify-center gap-12 grayscale opacity-50" aria-label="Trusted Companies">
-                <!-- Simple Text Logos for Mockup -->
-                <span class="text-xl font-bold text-white/40">NEURALIS</span>
-                <span class="text-xl font-bold text-white/40">SYNTH</span>
-                <span class="text-xl font-bold text-white/40">STRUCTURE</span>
-                <span class="text-xl font-bold text-white/40">FLOW.AI</span>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
+            <div class="flex flex-col items-center gap-2 text-white/30">
+                <span class="text-xs font-medium">Scroll to explore</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce" aria-hidden="true"></i>
             </div>
         </div>
     </section>
@@ -157,134 +171,283 @@
     <!-- Features Grid -->
     <section id="features" class="py-32 px-6" aria-label="Features">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20 section-header opacity-0 translate-y-10">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6">Precision Workflow for Modern AI</h2>
+            <div class="text-center mb-20 section-header">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Everything You Need to Master AI Prompting</h2>
                 <div class="h-1 w-20 bg-blue-500 mx-auto rounded-full"></div>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic Variables -->
                 <div
-                    class="feature-card p-8 rounded-2xl bg-surface border border-white/5 hover:border-blue-500/50 transition-all duration-300 group opacity-0 translate-y-10">
+                    class="feature-card p-8 rounded-2xl bg-surface border border-white/10 hover:border-blue-500/50 transition-all duration-300 group">
                     <div
-                        class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="code-2" class="w-6 h-6" aria-hidden="true"></i>
+                        class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="code-2" class="w-6 h-6 text-blue-400" aria-hidden="true"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Variable Injection</h3>
+                    <h3 class="text-xl font-semibold mb-3">Dynamic Variables</h3>
                     <p class="text-textMuted leading-relaxed">
-                        Define dynamic placeholders in your prompts. Inject data, context, and custom parameters on the
-                        fly without rewriting everything.
+                        Use <code class="text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">{{variables}}</code> to
+                        create flexible, reusable templates that adapt to any context.
                     </p>
                 </div>
 
-                <!-- Feature 2 -->
+                <!-- Conditional Logic -->
                 <div
-                    class="feature-card p-8 rounded-2xl bg-surface border border-white/5 hover:border-purple-500/50 transition-all duration-300 group opacity-0 translate-y-10 delay-100">
+                    class="feature-card p-8 rounded-2xl bg-surface border border-white/10 hover:border-purple-500/50 transition-all duration-300 group">
                     <div
-                        class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="folder-sync" class="w-6 h-6" aria-hidden="true"></i>
+                        class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="git-branch" class="w-6 h-6 text-purple-400" aria-hidden="true"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Library Sync</h3>
+                    <h3 class="text-xl font-semibold mb-3">Conditional Logic</h3>
                     <p class="text-textMuted leading-relaxed">
-                        Organize thousands of prompts into folders. Sync across all your devices and browsers instantly
-                        with end-to-end encryption.
+                        Add if/else conditions to make your prompts intelligent and context-aware.
                     </p>
                 </div>
 
-                <!-- Feature 3 -->
+                <!-- Template Library -->
                 <div
-                    class="feature-card p-8 rounded-2xl bg-surface border border-white/5 hover:border-green-500/50 transition-all duration-300 group opacity-0 translate-y-10 delay-200">
+                    class="feature-card p-8 rounded-2xl bg-surface border border-white/10 hover:border-green-500/50 transition-all duration-300 group">
                     <div
-                        class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center text-green-400 mb-6 group-hover:scale-110 transition-transform">
-                        <i data-lucide="zap" class="w-6 h-6" aria-hidden="true"></i>
+                        class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="layers" class="w-6 h-6 text-green-400" aria-hidden="true"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Context Awareness</h3>
+                    <h3 class="text-xl font-semibold mb-3">Template Library</h3>
                     <p class="text-textMuted leading-relaxed">
-                        Automatically pull content from your active tab or selected text to populate prompt variables
-                        instantly.
+                        Build, save, and organize your prompt templates. Access them instantly from any tab.
+                    </p>
+                </div>
+
+                <!-- Instant Execution -->
+                <div
+                    class="feature-card p-8 rounded-2xl bg-surface border border-white/10 hover:border-orange-500/50 transition-all duration-300 group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="w-6 h-6 text-orange-400" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Instant Execution</h3>
+                    <p class="text-textMuted leading-relaxed">
+                        Fill variables and execute prompts directly in ChatGPT, Claude, or any AI platform.
+                    </p>
+                </div>
+
+                <!-- Cross-Platform -->
+                <div
+                    class="feature-card p-8 rounded-2xl bg-surface border border-white/10 hover:border-pink-500/50 transition-all duration-300 group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="globe" class="w-6 h-6 text-pink-400" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Cross-Platform</h3>
+                    <p class="text-textMuted leading-relaxed">
+                        Works seamlessly with ChatGPT, Claude, Gemini, and any AI interface. Build once, use everywhere.
+                    </p>
+                </div>
+
+                <!-- Privacy First -->
+                <div
+                    class="feature-card p-8 rounded-2xl bg-surface border border-white/10 hover:border-cyan-500/50 transition-all duration-300 group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-cyan-400" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Privacy First</h3>
+                    <p class="text-textMuted leading-relaxed">
+                        Everything stays local. Your templates and data never leave your browser.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Logic / Editor Showcase -->
+    <!-- Editor Showcase - Built for Power Users -->
     <section id="editor" class="py-32 px-6 bg-surfaceHighlight/30 border-y border-white/5" aria-label="Editor Demo">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
-
-            <div class="editor-text opacity-0 translate-x-[-50px]">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="editor-text">
+                <div
+                    class="inline-block px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-medium mb-6">
+                    Powerful Editor
+                </div>
                 <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                    The Editor Built for the <br>
-                    <span class="text-blue-500">Next Generation</span> of Engineers.
+                    Built for<br>
+                    <span class="text-blue-500">Power Users</span>
                 </h2>
                 <p class="text-xl text-textMuted mb-8 leading-relaxed">
-                    Stop fighting with tiny chat boxes. CurlyPrompt gives you a dedicated markdown-ready editor that
-                    sits right on top of ChatGPT, Claude, and Midjourney.
+                    Our intuitive editor gives you full control over your prompts with syntax highlighting, real-time
+                    preview, and smart autocomplete.
                 </p>
 
-                <ul class="space-y-4">
-                    <li class="flex items-center gap-3 text-textMuted">
-                        <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500" aria-hidden="true"></i>
-                        <span><strong class="text-white">Syntax Highlighting</strong> for variables and logic.</span>
-                    </li>
-                    <li class="flex items-center gap-3 text-textMuted">
-                        <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500" aria-hidden="true"></i>
-                        <span><strong class="text-white">One-Click Execute</strong> injects directly into the chat input
-                            field.</span>
-                    </li>
-                    <li class="flex items-center gap-3 text-textMuted">
-                        <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500" aria-hidden="true"></i>
-                        <span><strong class="text-white">Version History</strong> (Coming Soon)</span>
-                    </li>
-                </ul>
-
-                <div class="mt-10 p-6 bg-black/40 rounded-xl border border-white/10 flex gap-4 items-center">
-                    <div class="text-4xl font-bold text-white">4.2x</div>
-                    <div class="text-sm text-textMuted">
-                        Average speed increase in prompt generation for power users.
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-400" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Syntax Highlighting</h4>
+                            <p class="text-sm text-textMuted">Color-coded variables and system prompts for clarity</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Live Preview</h4>
+                            <p class="text-sm text-textMuted">See your prompt transform in real-time as you type</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Smart Autocomplete</h4>
+                            <p class="text-sm text-textMuted">Variable suggestions as you type with keyboard shortcuts
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-400" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Version Control</h4>
+                            <p class="text-sm text-textMuted">Track changes, fork templates, and maintain your prompt
+                                library</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Export Anywhere</h4>
+                            <p class="text-sm text-textMuted">JSON export for sharing, backup, and team collaboration
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Code/Editor Mockup -->
-            <div class="editor-mockup relative opacity-0 translate-x-[50px]">
-                <div
-                    class="absolute -inset-4 bg-linear-to-r from-blue-500 to-purple-600 rounded-2xl blur-2xl opacity-20">
-                </div>
-                <div
-                    class="relative bg-surface border border-white/10 rounded-xl shadow-2xl overflow-hidden min-h-[500px] flex flex-col">
-                    <!-- Window Header -->
-                    <div class="h-10 border-b border-white/10 bg-black/20 flex items-center px-4 gap-2">
+            <!-- Editor Mockup -->
+            <div class="editor-mockup relative">
+                <div class="relative bg-surface border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+                    <div class="h-10 border-b border-white/10 bg-surfaceHighlight flex items-center px-4 gap-2">
                         <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/50"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
                         </div>
                         <div class="ml-4 text-xs text-white/30 font-mono">editor.curlyprompt</div>
                     </div>
-
-                    <!-- Editor Body -->
-                    <div class="flex-1 flex font-mono text-sm">
-                        <!-- Sidebar -->
-                        <div class="w-48 border-r border-white/5 bg-black/10 p-4 hidden sm:block">
-                            <div class="text-xs font-bold text-white/30 mb-4 uppercase">Templates</div>
+                    <div class="flex font-mono text-sm">
+                        <div class="w-48 border-r border-white/5 bg-black/20 p-4 hidden sm:block">
+                            <div class="text-xs font-bold text-white/30 mb-4 uppercase tracking-wide">Templates</div>
                             <div class="space-y-2" id="template-list">
-                                <button
-                                    class="w-full text-left p-2 bg-blue-500/10 text-blue-400 rounded cursor-pointer transition-colors"
+                                <button type="button"
+                                    class="w-full text-left p-2 bg-blue-500/10 text-blue-400 rounded text-xs hover:bg-blue-500/20 transition-colors cursor-pointer"
                                     data-template="seo">SEO Generator</button>
-                                <button
-                                    class="w-full text-left p-2 text-white/50 hover:bg-white/5 rounded cursor-pointer transition-colors"
+                                <button type="button"
+                                    class="w-full text-left p-2 text-white/50 hover:bg-white/5 rounded text-xs transition-colors cursor-pointer"
                                     data-template="email">Email Reply</button>
-                                <button
-                                    class="w-full text-left p-2 text-white/50 hover:bg-white/5 rounded cursor-pointer transition-colors"
-                                    data-template="refactor">Code Refactor
-                                </button>
+                                <button type="button"
+                                    class="w-full text-left p-2 text-white/50 hover:bg-white/5 rounded text-xs transition-colors cursor-pointer"
+                                    data-template="refactor">Code Refactor</button>
                             </div>
                         </div>
+                        <div class="flex-1 p-6 relative bg-gradient-to-br from-surface to-black min-h-[400px]"
+                            id="editor-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                        <!-- Main Area -->
-                        <div class="flex-1 p-6 relative" id="editor-content">
-                            <!-- content will be injected by main.js -->
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-32 px-6" aria-label="Testimonials">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 section-header">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Loved by Power Users</h2>
+                <div class="h-1 w-20 bg-blue-500 mx-auto rounded-full"></div>
+                <p class="mt-6 text-xl text-textMuted">See what people are saying about CurlyPrompt</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sarah Chen -->
+                <div class="feature-card p-8 rounded-2xl bg-surface border border-white/10 flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="flex gap-1 mb-4 text-yellow-500">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-lg text-text leading-relaxed mb-6">
+                            "CurlyPrompt has 10x'd my productivity with AI. The template system is a game-changer."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-white/5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center font-bold text-white">
+                            SC
+                        </div>
+                        <div>
+                            <div class="font-bold">Sarah Chen</div>
+                            <div class="text-sm text-textMuted">Product Designer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marcus Williams -->
+                <div class="feature-card p-8 rounded-2xl bg-surface border border-white/10 flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="flex gap-1 mb-4 text-yellow-500">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-lg text-text leading-relaxed mb-6">
+                            "Finally, a tool that treats prompts like code. The variable system is exactly what I
+                            needed."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-white/5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-green-500 flex items-center justify-center font-bold text-white">
+                            MW
+                        </div>
+                        <div>
+                            <div class="font-bold">Marcus Williams</div>
+                            <div class="text-sm text-textMuted">Software Engineer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emma Rodriguez -->
+                <div class="feature-card p-8 rounded-2xl bg-surface border border-white/10 flex flex-col h-full">
+                    <div class="flex-grow">
+                        <div class="flex gap-1 mb-4 text-yellow-500">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-lg text-text leading-relaxed mb-6">
+                            "Best Chrome extension I've installed this year. Makes working with AI so much more
+                            efficient."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-white/5">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center font-bold text-white">
+                            ER
+                        </div>
+                        <div>
+                            <div class="font-bold">Emma Rodriguez</div>
+                            <div class="text-sm text-textMuted">Content Creator</div>
                         </div>
                     </div>
                 </div>
@@ -295,7 +458,7 @@
     <!-- Bottom CTA -->
     <section class="py-32 px-6 text-center" aria-label="Call to Action">
         <div
-            class="max-w-4xl mx-auto rounded-3xl bg-linear-to-br from-blue-900/50 to-purple-900/50 border border-white/10 p-12 md:p-20 relative overflow-hidden group">
+            class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-br from-blue-900/50 to-purple-900/50 border border-white/10 p-12 md:p-20 relative overflow-hidden group">
             <div class="absolute -top-24 -left-24 w-64 h-64 bg-blue-500/30 rounded-full blur-[80px] group-hover:blur-[100px] transition-all"
                 aria-hidden="true">
             </div>
@@ -318,13 +481,13 @@
 
     <!-- Footer -->
     <footer class="border-t border-white/5 py-16 bg-black" aria-label="Footer">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10">
-            <div class="col-span-2 md:col-span-1">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+            <div class="col-span-1 sm:col-span-2 md:col-span-1">
                 <div class="flex items-center gap-2 font-bold text-xl mb-6">
                     <img src="icons/icon-32.png" alt="" aria-hidden="true" class="w-6 h-6 rounded" />
                     CurlyPrompt
                 </div>
-                <p class="text-sm text-textMuted">
+                <p class="text-sm text-textMuted leading-relaxed">
                     The definitive prompt engineering platform for professionals. Built for the era of intelligence.
                 </p>
             </div>
@@ -351,27 +514,31 @@
 
             <div>
                 <h4 class="font-bold mb-6">Connect</h4>
-                <div class="flex gap-4">
-                    <a href="https://x.com/SumanHansada" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"
+                <p class="text-sm text-textMuted mb-4">SH (Suman Hansada)</p>
+                <div class="flex gap-4 mb-6">
+                    <a href="https://x.com/SumanHansada" target="_blank" rel="noopener noreferrer"
+                        aria-label="X (Twitter)"
                         class="w-10 h-10 rounded-lg bg-surface border border-white/10 flex items-center justify-center hover:bg-surfaceHighlight hover:border-white/20 transition-colors">
                         <i data-lucide="x" class="w-5 h-5 text-textMuted"></i>
                     </a>
-                    <a href="https://github.com/sumanhansada" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    <a href="https://github.com/sumanhansada" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub"
                         class="w-10 h-10 rounded-lg bg-surface border border-white/10 flex items-center justify-center hover:bg-surfaceHighlight hover:border-white/20 transition-colors">
                         <i data-lucide="github" class="w-5 h-5 text-textMuted"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/sumanhansada/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                    <a href="https://www.linkedin.com/in/sumanhansada/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn"
                         class="w-10 h-10 rounded-lg bg-surface border border-white/10 flex items-center justify-center hover:bg-surfaceHighlight hover:border-white/20 transition-colors">
                         <i data-lucide="linkedin" class="w-5 h-5 text-textMuted"></i>
                     </a>
                 </div>
 
-                <div class="mt-6 p-4 rounded-lg bg-surfaceHighlight/50 border border-white/5">
+                <div class="p-4 rounded-lg bg-surfaceHighlight/50 border border-white/5">
                     <div class="text-xs font-bold text-textMuted uppercase mb-2">Newsletter</div>
                     <div class="flex gap-2">
                         <input type="email" placeholder="Email" aria-label="Email Address"
-                            class="bg-black/50 border border-white/10 rounded px-2 py-1 text-sm w-full focus:outline-none focus:border-blue-500">
-                        <button class="text-blue-500 hover:text-white" aria-label="Subscribe"><i
+                            class="bg-black/50 border border-white/10 rounded px-2 py-1 text-sm w-full focus:outline-none focus:border-blue-500 min-w-0">
+                        <button class="text-blue-500 hover:text-white shrink-0" aria-label="Subscribe"><i
                                 data-lucide="arrow-right" class="w-4 h-4"></i></button>
                     </div>
                 </div>

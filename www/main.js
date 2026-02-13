@@ -1,34 +1,23 @@
-
 // --- GSAP Setup ---
 gsap.registerPlugin(ScrollTrigger);
 
-// Hero Fade In Stagger
-const hTl = gsap.timeline();
-hTl.to('.hero-content', {
-    opacity: 1,
-    y: 0,
-    duration: 1,
-    stagger: 0.1,
-    ease: 'power3.out',
-    delay: 0.1
+// --- Navbar Scroll Effect ---
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+
+    lastScroll = currentScroll;
 });
 
-// Feature Cards Stagger
-gsap.utils.toArray('.feature-card').forEach((card, i) => {
-    gsap.to(card, {
-        scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-        },
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'back.out(1.7)',
-        delay: i * 0.1
-    });
-});
-
-// Section Headers
+// --- Section Headers Animation ---
 gsap.utils.toArray('.section-header').forEach(header => {
     gsap.to(header, {
         scrollTrigger: {
@@ -38,15 +27,30 @@ gsap.utils.toArray('.section-header').forEach(header => {
         opacity: 1,
         y: 0,
         duration: 0.8,
-        ease: 'power2.out'
+        ease: 'power3.out'
     });
 });
 
-// Editor Section Animation
+// --- Feature Cards Stagger ---
+gsap.utils.toArray('.feature-card').forEach((card, i) => {
+    gsap.to(card, {
+        scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'back.out(1.4)',
+        delay: i * 0.1
+    });
+});
+
+// --- Editor Section Animation ---
 gsap.to('.editor-text', {
     scrollTrigger: {
         trigger: '#editor',
-        start: 'top 60%',
+        start: 'top 70%',
     },
     opacity: 1,
     x: 0,
@@ -57,7 +61,7 @@ gsap.to('.editor-text', {
 gsap.to('.editor-mockup', {
     scrollTrigger: {
         trigger: '#editor',
-        start: 'top 60%',
+        start: 'top 70%',
     },
     opacity: 1,
     x: 0,
@@ -66,70 +70,261 @@ gsap.to('.editor-mockup', {
     delay: 0.2
 });
 
+// --- Parallax Effect for Hero Elements ---
+gsap.to('.hero-mockup', {
+    scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1,
+    },
+    y: 200,
+    scale: 0.9,
+    opacity: 0.3,
+    ease: 'none'
+});
+
+// --- Typing Demo Animation ---
+const typingDemo = document.getElementById('typing-demo');
+
+const demoSteps = [
+    {
+        type: 'comment',
+        text: '// Dynamic prompt template',
+        delay: 50
+    },
+    {
+        type: 'system',
+        text: 'system: "Act as an expert copywriter"',
+        delay: 40
+    },
+    {
+        type: 'blank',
+        delay: 250
+    },
+    {
+        type: 'text',
+        text: 'Write a ',
+        delay: 50
+    },
+    {
+        type: 'variable',
+        text: '{{platform}}',
+        delay: 75
+    },
+    {
+        type: 'text',
+        text: ' post about',
+        delay: 50
+    },
+    {
+        type: 'blank',
+        delay: 150
+    },
+    {
+        type: 'variable',
+        text: '{{topic}}',
+        delay: 75
+    },
+    {
+        type: 'text',
+        text: ' targeting ',
+        delay: 50
+    },
+    {
+        type: 'variable',
+        text: '{{audience}}',
+        delay: 75
+    },
+    {
+        type: 'text',
+        text: '.',
+        delay: 50
+    },
+    {
+        type: 'blank',
+        delay: 400
+    },
+    {
+        type: 'variables-panel',
+        variables: [
+            { label: 'platform', value: 'LinkedIn' },
+            { label: 'topic', value: 'AI Agents' },
+            { label: 'audience', value: 'Developers' }
+        ]
+    }
+];
+
+let currentLine = 0;
+let currentChar = 0;
+let isTyping = false;
+let typeTimeout;
+
+function typeWriter() {
+    if (isTyping) return;
+    isTyping = true;
+
+    let html = '';
+    let charIndex = 0;
+
+    function typeStep(stepIndex) {
+        if (stepIndex >= demoSteps.length) {
+            // Animation complete, restart after delay
+            setTimeout(() => {
+                typingDemo.innerHTML = '';
+                isTyping = false;
+                setTimeout(typeWriter, 2000);
+            }, 3000);
+            return;
+        }
+
+        const step = demoSteps[stepIndex];
+
+        if (step.type === 'blank') {
+            setTimeout(() => typeStep(stepIndex + 1), step.delay);
+            return;
+        }
+
+        if (step.type === 'variables-panel') {
+            let varsHtml = '<div class="mt-6 p-4 bg-surfaceHighlight/80 border border-white/10 rounded-lg backdrop-blur-sm inline-block">';
+            varsHtml += '<div class="text-xs font-bold text-blue-400 mb-3 uppercase tracking-wide">Variables</div>';
+            varsHtml += '<div class="space-y-2">';
+            step.variables.forEach(v => {
+                varsHtml += `
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-white/50 font-mono">${v.label}:</span>
+                        <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-1 rounded font-mono">${v.value}</span>
+                    </div>
+                `;
+            });
+            varsHtml += '</div></div>';
+
+            typingDemo.innerHTML += varsHtml;
+
+            // Animate panel entrance
+            const panel = typingDemo.lastElementChild;
+            gsap.from(panel, {
+                opacity: 0,
+                y: 20,
+                duration: 0.4,
+                ease: 'power3.out'
+            });
+
+            setTimeout(() => typeStep(stepIndex + 1), 500);
+            return;
+        }
+
+        const line = document.createElement('div');
+        line.className = 'font-mono text-sm leading-relaxed';
+
+        if (step.type === 'comment') {
+            line.className += ' text-gray-500';
+        } else if (step.type === 'system') {
+            line.className += ' text-purple-400';
+        } else {
+            line.className += ' text-white';
+        }
+
+        typingDemo.appendChild(line);
+
+        function typeChar() {
+            if (charIndex < step.text.length) {
+                const char = step.text[charIndex];
+
+                if (step.type === 'variable') {
+                    // Type variable character by character with highlight
+                    const span = line.querySelector('.variable-text') || (() => {
+                        const s = document.createElement('span');
+                        s.className = 'variable-text bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded';
+                        line.appendChild(s);
+                        return s;
+                    })();
+                    span.textContent += char;
+                } else {
+                    line.textContent += char;
+                }
+
+                charIndex++;
+                setTimeout(typeChar, step.delay);
+            } else {
+                charIndex = 0;
+                setTimeout(() => typeStep(stepIndex + 1), 200);
+            }
+        }
+
+        typeChar();
+    }
+
+    typeStep(0);
+}
+
+// Start typing animation after a short delay
+setTimeout(typeWriter, 1500);
 
 // --- Interactive Editor Mockup ---
 const templates = {
     seo: {
-        comment: "// Generate a high converting post",
-        system: "Act as an expert copywriter.",
+        comment: "// Generate high-converting social posts",
+        system: "system: Act as an expert copywriter",
         content: `
             <div class="mt-2 text-white">
-                Write a <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{platform}}</span> post
-                about <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{topic}}</span>.
+                Write a <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{platform}}</span> post
+                about <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{topic}}</span>.
             </div>
             <div class="mt-2 text-white">
-                Target Audience: <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{audience}}</span>
+                Target: <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{audience}}</span>
             </div>
             <div class="mt-2 text-white">
-                Key constraint: Make it under 280 characters? <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{is_short}}</span>
+                Keep it under 280 chars? <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{is_short}}</span>
             </div>
         `,
         variables: [
             { label: 'platform', value: 'LinkedIn' },
             { label: 'topic', value: 'AI Agents' },
             { label: 'audience', value: 'Developers' },
-            { label: 'is_short', value: 'true', type: 'toggle' }
+            { label: 'is_short', value: 'false', type: 'toggle' }
         ]
     },
     email: {
-        comment: "// Draft a professional email reply",
-        system: "Act as a helpful assistant.",
+        comment: "// Professional email template",
+        system: "system: Act as a helpful assistant",
         content: `
             <div class="mt-2 text-white">
-                Hi <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{sender_name}}</span>,
+                Hi <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{recipient}}</span>,
             </div>
-            <div class="mt-2 text-white">
-                I received your email regarding <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{subject}}</span>.
+            <div class="mt-3 text-white">
+                Thanks for reaching out about <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{subject}}</span>.
             </div>
-            <div class="mt-2 text-white">
-                My answer is <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{answer}}</span>.
+            <div class="mt-3 text-white">
+                Response: <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{answer}}</span>
             </div>
-            <div class="mt-4 text-white">Best regards, <br/>Suman</div>
+            <div class="mt-4 text-white">Best,<br/>Suman Hansada</div>
         `,
         variables: [
-            { label: 'sender_name', value: 'Suman Hansada' },
-            { label: 'subject', value: 'Project X' },
+            { label: 'recipient', value: 'Suman Hansada' },
+            { label: 'subject', value: 'Q4 Planning' },
             { label: 'answer', value: 'Yes, absolutely!' }
         ]
     },
     refactor: {
-        comment: "// Optimize code function",
-        system: "Act as a Senior Software Engineer.",
+        comment: "// Code optimization prompt",
+        system: "system: Act as a Senior Software Engineer",
         content: `
             <div class="mt-2 text-white">
-                Refactor this <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{language}}</span> function:
+                Refactor this <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{language}}</span> function:
             </div>
-            <div class="mt-2 text-gray-400 font-mono text-xs p-2 bg-black/30 rounded border border-white/5">
-                function process(data) { ... }
+            <div class="mt-3 p-3 bg-black/50 rounded border border-white/5 text-gray-400 font-mono text-xs">
+                function process(data) {<br/>
+                &nbsp;&nbsp;// existing code...<br/>
+                }
             </div>
-            <div class="mt-2 text-white">
-                Focus on improving <span class="bg-blue-500/20 text-blue-300 px-1 rounded">{{metric}}</span>.
+            <div class="mt-3 text-white">
+                Optimize for: <span class="bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded font-mono">{{metric}}</span>
             </div>
         `,
         variables: [
             { label: 'language', value: 'TypeScript' },
-            { label: 'metric', value: 'Performance' },
-            { label: 'complexity', value: 'O(n)', type: 'text' }
+            { label: 'metric', value: 'Performance' }
         ]
     }
 };
@@ -141,57 +336,106 @@ function renderTemplate(key) {
     const t = templates[key];
     if (!t) return;
 
-    // Render Editor
+    // Build variables HTML
     let varsHtml = '';
     t.variables.forEach(v => {
         if (v.type === 'toggle') {
+            const isOn = v.value === 'true';
             varsHtml += `
-             <div class="flex items-center justify-between">
-                <label class="text-[10px] text-blue-400">${v.label}</label>
-                <div class="w-8 h-4 bg-blue-500/20 rounded-full relative">
-                    <div class="absolute right-0.5 top-0.5 w-3 h-3 bg-blue-500 rounded-full"></div>
+                <div class="flex items-center justify-between">
+                    <label class="text-xs text-blue-400">${v.label}</label>
+                    <div class="w-10 h-5 ${isOn ? 'bg-blue-500/30' : 'bg-white/10'} rounded-full relative">
+                        <div class="absolute ${isOn ? 'right-0.5' : 'left-0.5'} top-0.5 w-4 h-4 bg-blue-500 rounded-full transition-all"></div>
+                    </div>
                 </div>
-            </div>`;
+            `;
         } else {
             varsHtml += `
-            <div>
-                <label class="text-[10px] text-blue-400 block mb-1">${v.label}</label>
-                <div class="bg-black/40 border border-white/10 rounded px-2 py-1 text-white text-xs">${v.value}</div>
-            </div>`;
+                <div>
+                    <label class="text-xs text-blue-400 block mb-1">${v.label}</label>
+                    <div class="bg-black/50 border border-white/10 rounded px-2 py-1.5 text-white text-xs font-mono">${v.value}</div>
+                </div>
+            `;
         }
     });
 
-    editorContentEl.innerHTML = `
-        <div class="text-gray-500 mb-2">${t.comment}</div>
-        <div class="text-purple-400">${t.system}</div>
-        ${t.content}
-        
-        <!-- Variables Panel Overlay -->
-        <div class="absolute bottom-6 right-6 w-64 bg-surfaceHighlight border border-white/10 rounded-lg p-4 shadow-xl">
-            <div class="text-xs font-bold text-white/50 mb-3 uppercase border-b border-white/5 pb-2">Variables</div>
-            <div class="space-y-3">
-                ${varsHtml}
-            </div>
-        </div>
-    `;
+    // Fade out old content
+    gsap.to(editorContentEl, {
+        opacity: 0,
+        duration: 0.2,
+        onComplete: () => {
+            editorContentEl.innerHTML = `
+                <div class="text-gray-500 mb-3 text-xs">${t.comment}</div>
+                <div class="text-purple-400 mb-3 text-xs">${t.system}</div>
+                ${t.content}
+                
+                <!-- Variables Panel -->
+                <div class="absolute bottom-6 right-6 w-64 bg-surfaceHighlight/90 backdrop-blur-xl border border-white/10 rounded-xl p-4 shadow-2xl">
+                    <div class="text-xs font-bold text-white/50 mb-3 uppercase tracking-wide border-b border-white/5 pb-2">
+                        Variables
+                    </div>
+                    <div class="space-y-3">
+                        ${varsHtml}
+                    </div>
+                </div>
+            `;
 
-    // Update Sidebar Active State
-    const buttons = templateListEl.querySelectorAll('button');
-    buttons.forEach(btn => {
-        if (btn.dataset.template === key) {
-            btn.className = "w-full text-left p-2 bg-blue-500/10 text-blue-400 rounded cursor-pointer transition-colors";
-        } else {
-            btn.className = "w-full text-left p-2 text-white/50 hover:bg-white/5 rounded cursor-pointer transition-colors";
+            // Fade in new content
+            gsap.to(editorContentEl, {
+                opacity: 1,
+                duration: 0.3
+            });
+        }
+    });
+
+    // Update sidebar active state
+    if (templateListEl) {
+        const buttons = templateListEl.querySelectorAll('button');
+        buttons.forEach(btn => {
+            if (btn.dataset.template === key) {
+                btn.className = "w-full text-left p-2 bg-blue-500/10 text-blue-400 rounded text-xs hover:bg-blue-500/20 transition-colors";
+            } else {
+                btn.className = "w-full text-left p-2 text-white/50 hover:bg-white/5 rounded text-xs transition-colors";
+            }
+        });
+    }
+}
+
+// Initial render
+if (editorContentEl) renderTemplate('seo');
+
+// Template switching
+if (templateListEl) {
+    templateListEl.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') {
+            renderTemplate(e.target.dataset.template);
         }
     });
 }
 
-// Initial Render
-renderTemplate('seo');
-
-// Event Listeners
-templateListEl.addEventListener('click', (e) => {
-    if (e.target.tagName === 'BUTTON') {
-        renderTemplate(e.target.dataset.template);
-    }
+// --- Smooth Scroll for Anchor Links ---
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
 });
+
+// --- Add subtle parallax to background elements ---
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const parallaxElements = document.querySelectorAll('.hero-grid, .absolute.w-96.h-96');
+
+    parallaxElements.forEach((el, index) => {
+        const speed = 0.5 + (index * 0.1);
+        el.style.transform = `translateY(${scrolled * speed}px)`;
+    });
+});
+
+console.log('🚀 CurlyPrompt - Dynamic prompts loaded!');
