@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Plus, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,14 +29,16 @@ export function TemplateGrid({
   onCreateNew,
   onDragStart,
 }: TemplateGridProps) {
+  const { t } = useTranslation();
+
   return (
     <div>
       {/* Header */}
       <div className="mb-6 flex items-end justify-between">
         <div>
-          <h1 className="text-2xl font-bold">My Templates</h1>
+          <h1 className="text-2xl font-bold">{t("dashboard.templateLibrary")}</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            Manage and deploy your dynamic AI prompt workflows.
+            {t("dashboard.templateLibraryDesc")}
           </p>
         </div>
         <ToggleGroup
@@ -58,10 +61,10 @@ export function TemplateGrid({
       {/* Grid */}
       {viewMode === "grid" ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {templates.map((t) => (
+          {templates.map((tpl) => (
             <TemplateCard
-              key={t.id}
-              template={t}
+              key={tpl.id}
+              template={tpl}
               onEdit={onEdit}
               onCopy={onCopy}
               onDelete={onDelete}
@@ -77,16 +80,16 @@ export function TemplateGrid({
           >
             <CardContent className="text-muted-foreground flex flex-col items-center gap-2 p-8">
               <Plus className="h-8 w-8" />
-              <span className="text-sm font-medium">Create New Template</span>
+              <span className="text-sm font-medium">{t("dashboard.createNew")}</span>
             </CardContent>
           </Card>
         </div>
       ) : (
         <div className="space-y-2">
-          {templates.map((t) => (
+          {templates.map((tpl) => (
             <TemplateCard
-              key={t.id}
-              template={t}
+              key={tpl.id}
+              template={tpl}
               onEdit={onEdit}
               onCopy={onCopy}
               onDelete={onDelete}

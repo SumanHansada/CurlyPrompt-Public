@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { EditorHeader } from "./EditorHeader";
 import { EditorToolbar } from "./EditorToolbar";
 import { TemplateTextarea } from "./TemplateTextarea";
@@ -23,6 +24,7 @@ export function TemplateEditorView({
   onSave,
   onCancel,
 }: TemplateEditorViewProps) {
+  const { t } = useTranslation();
   const isNew = !template;
 
   const [name, setName] = React.useState(template?.name ?? "");
@@ -90,7 +92,7 @@ export function TemplateEditorView({
     onSave({
       id: template?.id ?? crypto.randomUUID(),
       source: "local",
-      name: name || "Untitled Template",
+      name: name || t("editor.untitledTemplate"),
       description: "",
       template: templateText,
       variables,
@@ -140,7 +142,7 @@ export function TemplateEditorView({
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Template name..."
+              placeholder={t("editor.templateNamePlaceholder")}
               className="text-foreground placeholder:text-muted-foreground w-full bg-transparent text-lg font-semibold focus:outline-none"
             />
           </div>

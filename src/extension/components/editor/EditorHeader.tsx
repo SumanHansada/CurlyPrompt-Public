@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronRight, History, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -22,6 +23,7 @@ export function EditorHeader({
   versions = [],
   onRestoreVersion,
 }: EditorHeaderProps) {
+  const { t } = useTranslation();
   const [historyOpen, setHistoryOpen] = React.useState(false);
 
   return (
@@ -32,13 +34,17 @@ export function EditorHeader({
           onClick={onCancel}
           className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
         >
-          Templates
+          {t("editor.templates")}
         </button>
         <ChevronRight className="text-muted-foreground h-3.5 w-3.5" />
-        <span className="text-primary font-medium">{isNew ? "New Template" : "Edit"}</span>
+        <span className="text-primary font-medium">
+          {isNew ? t("editor.newTemplate") : t("editor.edit")}
+        </span>
       </div>
       <div className="flex items-center gap-2">
-        <span className="text-sm font-semibold">{templateName || "Untitled Template"}</span>
+        <span className="text-sm font-semibold">
+          {templateName || t("editor.untitledTemplate")}
+        </span>
       </div>
       <div className="flex items-center gap-2">
         {!isNew && versions.length > 0 && (
@@ -49,22 +55,22 @@ export function EditorHeader({
             onClick={() => setHistoryOpen(true)}
           >
             <History className="h-3.5 w-3.5" />
-            History ({versions.length})
+            {t("editor.history", { count: versions.length })}
           </Button>
         )}
         <Button variant="ghost" onClick={onCancel}>
-          Cancel
+          {t("common.cancel")}
         </Button>
         <Button onClick={onSave} className="gap-2">
           <Save className="h-4 w-4" />
-          Save Template
+          {t("editor.saveTemplate")}
         </Button>
       </div>
 
       <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Version History</DialogTitle>
+            <DialogTitle>{t("editor.versionHistory")}</DialogTitle>
           </DialogHeader>
           <ScrollArea className="max-h-[400px]">
             <div className="space-y-2 pr-3">

@@ -1,6 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "../../index.css";
+import "../../i18n";
+import { useTranslation } from "react-i18next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { generatePrompt } from "@/lib/promptGenerator";
@@ -14,6 +16,7 @@ import { ProTip } from "../components/popup/ProTip";
 import { SuccessToast } from "../components/popup/SuccessToast";
 
 function PopupApp() {
+  const { t } = useTranslation();
   const { templates, loading } = useTemplateStore();
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [values, setValues] = React.useState<Record<string, unknown>>({});
@@ -87,12 +90,12 @@ function PopupApp() {
           )}
 
           <ProTip
-            title="Pro Tip: Shortcuts"
-            description="Press Cmd + Enter to quickly inject into your last used AI tool."
+            title={t("popup.proTipTitle")}
+            description={t("popup.proTipDescription")}
           />
 
           <SuccessToast
-            message="Prompt successfully injected!"
+            message={t("popup.promptInjected")}
             visible={toastVisible}
             onDismiss={() => setToastVisible(false)}
           />

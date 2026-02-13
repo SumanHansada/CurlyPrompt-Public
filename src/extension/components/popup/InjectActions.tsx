@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Zap, Sparkles, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,7 @@ interface InjectActionsProps {
 }
 
 export function InjectActions({ prompt, onInjectChatGPT, onInjectClaude }: InjectActionsProps) {
+  const { t } = useTranslation();
   const [copied, setCopied] = React.useState(false);
 
   const handleCopy = async () => {
@@ -32,7 +34,7 @@ export function InjectActions({ prompt, onInjectChatGPT, onInjectClaude }: Injec
         className="bg-primary hover:bg-primary/90 flex-1 gap-2"
       >
         <Zap className="h-4 w-4" />
-        Inject into ChatGPT
+        {t("popup.injectChatGPT")}
       </Button>
       <Button
         variant="outline"
@@ -41,7 +43,7 @@ export function InjectActions({ prompt, onInjectChatGPT, onInjectClaude }: Injec
         className="flex-1 gap-2"
       >
         <Sparkles className="h-4 w-4" />
-        Inject into Claude
+        {t("popup.injectClaude")}
       </Button>
       <Button
         variant="outline"

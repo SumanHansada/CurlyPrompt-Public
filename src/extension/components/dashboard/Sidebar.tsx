@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   LayoutGrid,
   Star,
@@ -26,14 +27,14 @@ import { cn } from "@/lib/utils";
 
 interface SidebarItem {
   id: string;
-  label: string;
+  labelKey: string;
   icon: React.ReactNode;
 }
 
 const libraryItems: SidebarItem[] = [
-  { id: "all", label: "All Templates", icon: <LayoutGrid className="h-4 w-4" /> },
-  { id: "favorites", label: "Favorites", icon: <Star className="h-4 w-4" /> },
-  { id: "recent", label: "Recent", icon: <Clock className="h-4 w-4" /> },
+  { id: "all", labelKey: "dashboard.allTemplates", icon: <LayoutGrid className="h-4 w-4" /> },
+  { id: "favorites", labelKey: "dashboard.favorites", icon: <Star className="h-4 w-4" /> },
+  { id: "recent", labelKey: "dashboard.recent", icon: <Clock className="h-4 w-4" /> },
 ];
 
 const collectionIcons: Record<string, React.ReactNode> = {
@@ -65,6 +66,7 @@ export function Sidebar({
   onCreateCollection,
   className,
 }: SidebarProps) {
+  const { t } = useTranslation();
   const [dragOverId, setDragOverId] = React.useState<string | null>(null);
   const [collectionDialogOpen, setCollectionDialogOpen] = React.useState(false);
   const [newCollectionName, setNewCollectionName] = React.useState("");
@@ -107,17 +109,17 @@ export function Sidebar({
         type="button"
         onClick={() => onSectionChange("all")}
         className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90"
-        aria-label="Go to home"
+        aria-label={t("dashboard.goHome")}
       >
         <Logo size="md" />
-        <span className="text-base font-bold">CurlyPrompt</span>
+        <span className="text-base font-bold">{t("common.appName")}</span>
       </button>
 
       <ScrollArea className="flex-1">
         <div className="px-3 pb-4">
           {/* Library */}
           <div className="text-muted-foreground mb-1 px-2 text-[10px] font-semibold tracking-wider uppercase">
-            Library
+            {t("dashboard.library")}
           </div>
           <nav className="space-y-0.5">
             {libraryItems.map((item) => (
@@ -133,7 +135,7 @@ export function Sidebar({
                 )}
               >
                 {item.icon}
-                {item.label}
+                {t(item.labelKey)}
               </button>
             ))}
           </nav>
@@ -143,14 +145,14 @@ export function Sidebar({
           {/* Collections — drop targets */}
           <div className="mb-1 flex items-center justify-between px-2">
             <span className="text-muted-foreground text-[10px] font-semibold tracking-wider uppercase">
-              Collections
+              {t("dashboard.collections")}
             </span>
             <Button
               variant="ghost"
               size="icon-sm"
               className="h-5 w-5 cursor-pointer"
               onClick={() => setCollectionDialogOpen(true)}
-              aria-label="New collection"
+              aria-label={t("dashboard.newCollection")}
             >
               <Plus className="h-3 w-3" />
             </Button>
@@ -181,7 +183,7 @@ export function Sidebar({
           <Dialog open={collectionDialogOpen} onOpenChange={setCollectionDialogOpen}>
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
-                <DialogTitle>New collection</DialogTitle>
+                <DialogTitle>{t("dashboard.newCollection")}</DialogTitle>
               </DialogHeader>
               <form
                 onSubmit={(e) => {
@@ -191,7 +193,7 @@ export function Sidebar({
                 className="flex flex-col gap-4"
               >
                 <Input
-                  placeholder="Collection name"
+                  placeholder={t("dashboard.collectionName")}
                   value={newCollectionName}
                   onChange={(e) => setNewCollectionName(e.target.value)}
                   autoFocus
@@ -202,10 +204,10 @@ export function Sidebar({
                     variant="outline"
                     onClick={() => setCollectionDialogOpen(false)}
                   >
-                    Cancel
+                    {t("common.cancel")}
                   </Button>
                   <Button type="submit" disabled={!newCollectionName.trim()}>
-                    Create
+                    {t("common.create")}
                   </Button>
                 </DialogFooter>
               </form>
@@ -216,7 +218,7 @@ export function Sidebar({
 
           {/* Tags */}
           <div className="text-muted-foreground mb-2 px-2 text-[10px] font-semibold tracking-wider uppercase">
-            Tags
+            {t("dashboard.tags")}
           </div>
           <div className="flex flex-wrap gap-1.5 px-2">
             {defaultTags.map((tag) => (
@@ -246,7 +248,7 @@ export function Sidebar({
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">Alex Rivera</p>
-            <p className="text-muted-foreground truncate text-[11px]">Pro Member</p>
+            <p className="text-muted-foreground truncate text-[11px]">{t("dashboard.proMember")}</p>
           </div>
           <Button variant="ghost" size="icon-sm" className="h-7 w-7">
             <Settings className="h-3.5 w-3.5" />

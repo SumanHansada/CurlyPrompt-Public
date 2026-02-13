@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronDown, ChevronUp, Pin, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -23,12 +24,12 @@ interface VariableConfigPanelProps {
   className?: string;
 }
 
-const variableTypeOptions: { value: VariableType; label: string }[] = [
-  { value: "text", label: "Text Input" },
-  { value: "textarea", label: "Text Area" },
-  { value: "select", label: "Dropdown Select" },
-  { value: "number", label: "Number" },
-  { value: "boolean", label: "Boolean" },
+const variableTypeKeys: { value: VariableType; labelKey: string }[] = [
+  { value: "text", labelKey: "editor.textInput" },
+  { value: "textarea", labelKey: "editor.textArea" },
+  { value: "select", labelKey: "editor.dropdownSelect" },
+  { value: "number", labelKey: "editor.number" },
+  { value: "boolean", labelKey: "editor.boolean" },
 ];
 
 function VariableConfigItem({
@@ -40,6 +41,7 @@ function VariableConfigItem({
   defaultOpen: boolean;
   onUpdate: (updates: Partial<VariableConfig>) => void;
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(defaultOpen);
 
   return (
@@ -65,7 +67,7 @@ function VariableConfigItem({
           {/* Variable Type */}
           <div>
             <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-              Variable Type
+              {t("editor.variableType")}
             </label>
             <Select
               value={variable.type}
@@ -75,9 +77,9 @@ function VariableConfigItem({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {variableTypeOptions.map((opt) => (
+                {variableTypeKeys.map((opt) => (
                   <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
+                    {t(opt.labelKey)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -87,7 +89,7 @@ function VariableConfigItem({
           {/* Display Label */}
           <div>
             <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-              Display Label
+              {t("editor.displayLabel")}
             </label>
             <Input
               value={variable.label}
@@ -99,7 +101,7 @@ function VariableConfigItem({
           {/* Default Value */}
           <div>
             <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-              Default Value
+              {t("editor.defaultValue")}
             </label>
             <Input
               value={String(variable.defaultValue ?? "")}
@@ -112,7 +114,7 @@ function VariableConfigItem({
           {variable.type === "select" && (
             <div>
               <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-                Options (comma separated)
+                {t("editor.optionsLabel")}
               </label>
               <Textarea
                 value={variable.options?.join(", ") ?? ""}
@@ -139,6 +141,7 @@ export function VariableConfigPanel({
   onUpdateVariable,
   className,
 }: VariableConfigPanelProps) {
+  const { t } = useTranslation();
   const [search, setSearch] = React.useState("");
 
   const filtered = React.useMemo(() => {
@@ -154,9 +157,9 @@ export function VariableConfigPanel({
       {/* Header */}
       <div className="flex items-center justify-between border-b px-4 py-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold">Variables</h2>
+          <h2 className="text-sm font-semibold">{t("editor.variables")}</h2>
           <Badge variant="info" className="text-[10px]">
-            {variables.length} Detected
+            {t("editor.detected", { count: variables.length })}
           </Badge>
         </div>
         <Button variant="ghost" size="icon-sm" className="h-6 w-6">
@@ -171,7 +174,7 @@ export function VariableConfigPanel({
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search variables..."
+            placeholder={t("editor.searchVariables")}
             className="h-8 pl-8 text-xs"
           />
         </div>
@@ -194,16 +197,16 @@ export function VariableConfigPanel({
       {/* Footer */}
       <div className="border-t px-4 py-3">
         <p className="text-muted-foreground mb-2 text-[11px]">
-          Variables are detected automatically using the{" "}
+          {t("editor.variablesHelpBefore")}{" "}
           <code className="bg-muted text-variable rounded px-1 font-mono">{"{{name}}"}</code>{" "}
-          syntax. Configuration is saved per template.
+          {t("editor.variablesHelpAfter")}
         </p>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" className="flex-1 gap-1.5 text-xs">
-            <span>Copy Config</span>
+            <span>{t("editor.copyConfig")}</span>
           </Button>
           <Button variant="outline" size="sm" className="flex-1 gap-1.5 text-xs">
-            <span>Import</span>
+            <span>{t("common.import")}</span>
           </Button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Download, Plus, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchBar } from "./SearchBar";
@@ -19,6 +20,7 @@ export function DashboardHeader({
   onExport,
   onImport,
 }: DashboardHeaderProps) {
+  const { t } = useTranslation();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   const handleFileChange = React.useCallback(
@@ -40,7 +42,7 @@ export function DashboardHeader({
           variant="outline"
           size="icon"
           onClick={() => fileInputRef.current?.click()}
-          title="Import templates (JSON)"
+          title={t("dashboard.importTemplates")}
         >
           <Upload className="h-4 w-4" />
         </Button>
@@ -51,13 +53,13 @@ export function DashboardHeader({
           onChange={handleFileChange}
           className="hidden"
         />
-        <Button variant="outline" size="icon" onClick={onExport} title="Export templates (JSON)">
+        <Button variant="outline" size="icon" onClick={onExport} title={t("dashboard.exportTemplates")}>
           <Download className="h-4 w-4" />
         </Button>
         <ThemeToggle />
         <Button onClick={onCreateNew} className="gap-2">
           <Plus className="h-4 w-4" />
-          Create New Template
+          {t("dashboard.createNew")}
         </Button>
       </div>
     </header>

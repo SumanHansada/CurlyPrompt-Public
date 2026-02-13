@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "../../index.css";
+import "../../i18n";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Sidebar } from "../components/dashboard/Sidebar";
@@ -13,6 +14,7 @@ import { useTemplateStore } from "@/lib/useTemplateStore";
 import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
+import { useTranslation } from "react-i18next";
 import { HelpCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -35,6 +37,7 @@ function updateHash(view: View, editId: string | null) {
 }
 
 function App() {
+  const { t } = useTranslation();
   const { templates, setTemplates, loading, saveTemplate, getVersions } = useTemplateStore();
   const [view, setView] = React.useState<View>(() => parseHash().view);
   const [editingTemplate, setEditingTemplate] = React.useState<Template | null>(null);
@@ -224,7 +227,7 @@ function App() {
     return (
       <ThemeProvider defaultTheme="dark">
         <div className="bg-background text-foreground flex h-screen items-center justify-center">
-          <p className="text-muted-foreground text-sm">Loading templates...</p>
+          <p className="text-muted-foreground text-sm">{t("common.loading")}</p>
         </div>
       </ThemeProvider>
     );

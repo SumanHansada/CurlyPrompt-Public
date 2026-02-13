@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Settings2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -23,6 +24,7 @@ function VariableField({
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
+  const { t } = useTranslation();
   const stringValue = value !== undefined && value !== null ? String(value) : "";
 
   switch (variable.type) {
@@ -87,9 +89,9 @@ function VariableField({
             step={100}
           />
           <div className="text-muted-foreground flex justify-between text-xs">
-            <span>Short (300)</span>
-            <span>Medium (800)</span>
-            <span>Long (1500+)</span>
+            <span>{t("popup.sliderShort")}</span>
+            <span>{t("popup.sliderMedium")}</span>
+            <span>{t("popup.sliderLong")}</span>
           </div>
         </div>
       );
@@ -111,10 +113,10 @@ function VariableField({
             }}
           >
             <ToggleGroupItem value="true" size="sm" className="text-xs">
-              Yes
+              {t("common.yes")}
             </ToggleGroupItem>
             <ToggleGroupItem value="false" size="sm" className="text-xs">
-              No
+              {t("common.no")}
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
@@ -141,10 +143,12 @@ function VariableField({
 }
 
 export function VariableForm({ variables, values, onChange }: VariableFormProps) {
+  const { t } = useTranslation();
+
   if (variables.length === 0) {
     return (
       <div className="text-muted-foreground px-4 py-6 text-center text-sm">
-        No variables detected. Select a template to get started.
+        {t("popup.noVariables")}
       </div>
     );
   }
@@ -153,9 +157,9 @@ export function VariableForm({ variables, values, onChange }: VariableFormProps)
     <div className="px-4 py-3">
       <div className="mb-3 flex items-center gap-2">
         <Settings2 className="text-primary h-4 w-4" />
-        <h2 className="text-sm font-semibold">Configure Variables</h2>
+        <h2 className="text-sm font-semibold">{t("popup.configureVariables")}</h2>
         <span className="text-muted-foreground ml-auto text-xs">
-          {variables.length} variables detected
+          {t("popup.variablesDetected", { count: variables.length })}
         </span>
       </div>
       <ScrollArea className="max-h-[320px]">

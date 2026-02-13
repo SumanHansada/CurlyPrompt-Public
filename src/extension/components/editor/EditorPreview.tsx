@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Eye, ChevronDown, ChevronUp, GripHorizontal, Layers, Copy, Check } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ const MAX_HEIGHT = 500;
 const DEFAULT_HEIGHT = 180;
 
 export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPreviewProps) {
+  const { t } = useTranslation();
   const [collapsed, setCollapsed] = React.useState(false);
   const [height, setHeight] = React.useState(DEFAULT_HEIGHT);
   const [showMulti, setShowMulti] = React.useState(false);
@@ -79,7 +81,9 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
           className="hover:bg-muted/50 -mx-1 flex flex-1 cursor-pointer items-center gap-2 rounded-md px-1 text-left transition-colors"
         >
           <Eye className="text-primary h-3.5 w-3.5" />
-          <span className="text-xs font-semibold tracking-wider uppercase">Live Preview</span>
+          <span className="text-xs font-semibold tracking-wider uppercase">
+            {t("editor.livePreview")}
+          </span>
           {collapsed ? (
             <ChevronDown className="text-muted-foreground ml-auto h-3.5 w-3.5" />
           ) : (
@@ -94,7 +98,9 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
             onClick={() => setShowMulti(!showMulti)}
           >
             <Layers className="h-3 w-3" />
-            {showMulti ? "Single" : `All Variants (${multiPrompts.length})`}
+            {showMulti
+              ? t("editor.single")
+              : t("editor.allVariants", { count: multiPrompts.length })}
           </Button>
         )}
       </div>
@@ -136,7 +142,7 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
             ) : (
               <div className="border-primary/50 bg-muted/30 rounded-lg border-l-2 p-3">
                 <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap italic">
-                  {prompt || "Fill in variables to see a live preview..."}
+                  {prompt || t("editor.previewPlaceholder")}
                 </p>
               </div>
             )}
