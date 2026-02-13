@@ -10,6 +10,7 @@ import {
   Briefcase,
   Plus,
   Settings,
+  Trash2,
 } from "lucide-react";
 import { Logo } from "../shared/Logo";
 import { Button } from "@/components/ui/button";
@@ -54,6 +55,7 @@ interface SidebarProps {
   onDropOnCollection?: (collectionId: string, templateId: string) => void;
   collections?: Array<{ id: string; label: string }>;
   onCreateCollection?: (label: string) => void;
+  onDeleteCollection?: (id: string) => void;
   className?: string;
 }
 
@@ -65,12 +67,17 @@ export function Sidebar({
   onDropOnCollection,
   collections = [],
   onCreateCollection,
+  onDeleteCollection,
   className,
 }: SidebarProps) {
   const { t } = useTranslation();
   const [dragOverId, setDragOverId] = React.useState<string | null>(null);
   const [collectionDialogOpen, setCollectionDialogOpen] = React.useState(false);
   const [newCollectionName, setNewCollectionName] = React.useState("");
+  const [collectionToDelete, setCollectionToDelete] = React.useState<{
+    id: string;
+    label: string;
+  } | null>(null);
 
   const handleCreateCollection = React.useCallback(() => {
     const name = newCollectionName.trim();
@@ -112,7 +119,7 @@ export function Sidebar({
       <button
         type="button"
         onClick={() => onSectionChange("all")}
-        className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        className="focus-visible:ring-ring flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
         aria-label={t("dashboard.goHome")}
       >
         <Logo size="md" />
@@ -135,7 +142,7 @@ export function Sidebar({
                 type="button"
                 onClick={() => onSectionChange(item.id)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                  "focus-visible:ring-ring flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
                   activeSection === item.id
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -170,26 +177,47 @@ export function Sidebar({
           </div>
           <nav className="space-y-0.5" aria-labelledby="sidebar-collections-heading">
             {collections.map((col) => (
-              <button
+              <div
                 key={col.id}
-                type="button"
-                onClick={() => onSectionChange(col.id)}
+                className={cn(
+                  "group flex w-full items-center gap-0.5 rounded-md transition-all",
+                  dragOverId === col.id && "ring-primary bg-primary/10 text-primary ring-2",
+                )}
                 onDragOver={(e) => handleDragOver(e, col.id)}
                 onDragLeave={handleDragLeave}
                 onDrop={(e) => handleDrop(e, col.id)}
-                className={cn(
-                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-                  activeSection === col.id
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                  dragOverId === col.id && "ring-primary bg-primary/10 text-primary ring-2",
-                )}
-                aria-current={activeSection === col.id ? "page" : undefined}
-                aria-label={col.label}
               >
-                {collectionIcons[col.id] ?? <FolderClosed className="h-4 w-4" />}
-                <span>{col.label}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onSectionChange(col.id)}
+                  className={cn(
+                    "focus-visible:ring-ring flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
+                    activeSection === col.id
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  )}
+                  aria-current={activeSection === col.id ? "page" : undefined}
+                  aria-label={col.label}
+                >
+                  {collectionIcons[col.id] ?? <FolderClosed className="h-4 w-4" />}
+                  <span className="truncate">{col.label}</span>
+                </button>
+                {onDeleteCollection && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    className="text-destructive hover:text-destructive h-6 w-6 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCollectionToDelete(col);
+                    }}
+                    aria-label={t("dashboard.deleteCollection")}
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </Button>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -234,6 +262,34 @@ export function Sidebar({
             </DialogContent>
           </Dialog>
 
+          <Dialog
+            open={!!collectionToDelete}
+            onOpenChange={(open) => !open && setCollectionToDelete(null)}
+          >
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle>{t("dashboard.deleteCollection")}</DialogTitle>
+                <DialogDescription>{t("dashboard.deleteCollectionWarning")}</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setCollectionToDelete(null)}>
+                  {t("common.cancel")}
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={() => {
+                    if (collectionToDelete && onDeleteCollection) {
+                      onDeleteCollection(collectionToDelete.id);
+                      setCollectionToDelete(null);
+                    }
+                  }}
+                >
+                  {t("common.delete")}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+
           <Separator className="my-3" />
 
           {/* Tags */}
@@ -254,7 +310,7 @@ export function Sidebar({
                 type="button"
                 onClick={() => onTagClick?.(tag)}
                 className={cn(
-                  "cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                  "focus-visible:ring-ring cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
                   activeTag === tag
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",

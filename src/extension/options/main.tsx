@@ -10,6 +10,14 @@ import { TemplateGrid } from "../components/dashboard/TemplateGrid";
 import { ProTipBanner } from "../components/dashboard/ProTipBanner";
 import { TemplateEditorView } from "../components/editor/TemplateEditorView";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
@@ -63,6 +71,7 @@ function App() {
     { id: "col-coding", label: "Coding Help" },
     { id: "col-writing", label: "Creative Writing" },
   ]);
+  const [templateToDeleteId, setTemplateToDeleteId] = React.useState<string | null>(null);
 
   const handleCreateCollection = React.useCallback((label: string) => {
     const trimmed = label.trim();
@@ -79,6 +88,18 @@ function App() {
       while (ids.has(id)) id = `${baseId}-${++n}`;
       return [...prev, { id, label: trimmed }];
     });
+  }, []);
+
+  const handleDeleteCollection = React.useCallback((id: string) => {
+    setCollections((prev) => prev.filter((c) => c.id !== id));
+    setCollectionMap((prev) => {
+      const next = { ...prev };
+      for (const tid of Object.keys(next)) {
+        next[tid] = (next[tid] ?? []).filter((cid) => cid !== id);
+      }
+      return next;
+    });
+    setActiveSection((current) => (current === id ? "all" : current));
   }, []);
 
   // Filter templates based on search and active section
@@ -165,8 +186,15 @@ function App() {
   );
 
   const handleDelete = React.useCallback((id: string) => {
-    setTemplates((prev) => prev.filter((t) => t.id !== id));
+    setTemplateToDeleteId(id);
   }, []);
+
+  const confirmDeleteTemplate = React.useCallback(() => {
+    if (templateToDeleteId) {
+      setTemplates((prev) => prev.filter((t) => t.id !== templateToDeleteId));
+      setTemplateToDeleteId(null);
+    }
+  }, [templateToDeleteId, setTemplates]);
 
   const handleToggleFavorite = React.useCallback((id: string) => {
     setTemplates((prev) =>
@@ -254,6 +282,7 @@ function App() {
             onDropOnCollection={handleDropOnCollection}
             collections={collections}
             onCreateCollection={handleCreateCollection}
+            onDeleteCollection={handleDeleteCollection}
           />
 
           <div className="flex flex-1 flex-col overflow-hidden">
@@ -294,6 +323,26 @@ function App() {
                     <ProTipBanner />
                   </main>
                 </ScrollArea>
+
+                <Dialog
+                  open={!!templateToDeleteId}
+                  onOpenChange={(open) => !open && setTemplateToDeleteId(null)}
+                >
+                  <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                      <DialogTitle>{t("dashboard.deleteTemplate")}</DialogTitle>
+                      <DialogDescription>{t("dashboard.deleteTemplateWarning")}</DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                      <Button variant="outline" onClick={() => setTemplateToDeleteId(null)}>
+                        {t("common.cancel")}
+                      </Button>
+                      <Button variant="destructive" onClick={confirmDeleteTemplate}>
+                        {t("common.delete")}
+                      </Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
 
                 {/* FABs */}
                 <div className="fixed right-6 bottom-6 flex flex-col gap-2">

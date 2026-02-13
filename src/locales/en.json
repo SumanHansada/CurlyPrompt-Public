@@ -4,6 +4,7 @@
     "loading": "Loading templates...",
     "cancel": "Cancel",
     "create": "Create",
+    "delete": "Delete",
     "import": "Import",
     "yes": "Yes",
     "no": "No"
@@ -54,7 +55,11 @@
     "proMember": "Pro Member",
     "navLabel": "Main navigation",
     "userProfile": "User profile",
-    "settings": "Settings"
+    "settings": "Settings",
+    "deleteCollection": "Delete collection",
+    "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
+    "deleteTemplate": "Delete template",
+    "deleteTemplateWarning": "This cannot be undone."
   },
   "editor": {
     "templates": "Templates",
