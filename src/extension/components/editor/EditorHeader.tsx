@@ -15,7 +15,7 @@ export function EditorHeader({ templateName, isNew, onCancel, onSave }: EditorHe
         <button
           type="button"
           onClick={onCancel}
-          className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
+          className="text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
         >
           Templates
         </button>

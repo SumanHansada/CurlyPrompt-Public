@@ -48,7 +48,7 @@ export function TemplateCard({
             <button
               type="button"
               onClick={() => onToggleFavorite?.(template.id)}
-              className="cursor-pointer shrink-0"
+              className="shrink-0 cursor-pointer"
             >
               <Star
                 className={cn(
