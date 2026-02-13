@@ -107,7 +107,7 @@ const templates = {
             <div class="mt-4 text-white">Best regards, <br/>Suman</div>
         `,
         variables: [
-            { label: 'sender_name', value: 'Alex' },
+            { label: 'sender_name', value: 'Suman Hansada' },
             { label: 'subject', value: 'Project X' },
             { label: 'answer', value: 'Yes, absolutely!' }
         ]
