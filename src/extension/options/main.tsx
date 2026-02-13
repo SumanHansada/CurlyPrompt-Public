@@ -16,10 +16,29 @@ import { Button } from "@/components/ui/button";
 
 type View = "dashboard" | "editor";
 
+function parseHash(): { view: View; editId: string | null } {
+  const hash = typeof window !== "undefined" ? window.location.hash.slice(1) || "/" : "/";
+  const parts = hash.split("/").filter(Boolean);
+  if (parts[0] === "edit") return { view: "editor", editId: parts[1] ?? null };
+  return { view: "dashboard", editId: null };
+}
+
+function updateHash(view: View, editId: string | null) {
+  if (typeof window === "undefined") return;
+  if (view === "editor") {
+    window.location.hash = editId ? `#/edit/${editId}` : "#/edit";
+  } else {
+    window.location.hash = "#/";
+  }
+}
+
 function App() {
   const [templates, setTemplates] = React.useState<Template[]>(sampleTemplates);
-  const [view, setView] = React.useState<View>("dashboard");
-  const [editingTemplate, setEditingTemplate] = React.useState<Template | null>(null);
+  const [view, setView] = React.useState<View>(() => parseHash().view);
+  const [editingTemplate, setEditingTemplate] = React.useState<Template | null>(() => {
+    const { editId } = parseHash();
+    return editId ? (sampleTemplates.find((t) => t.id === editId) ?? null) : null;
+  });
   const [searchQuery, setSearchQuery] = React.useState("");
   const [activeSection, setActiveSection] = React.useState("all");
   const [activeTag, setActiveTag] = React.useState<string | null>(null);
@@ -27,6 +46,29 @@ function App() {
 
   // Track collection assignments: templateId -> collectionId[]
   const [collectionMap, setCollectionMap] = React.useState<Record<string, string[]>>({});
+
+  const [collections, setCollections] = React.useState<Array<{ id: string; label: string }>>([
+    { id: "col-professional", label: "Professional" },
+    { id: "col-coding", label: "Coding Help" },
+    { id: "col-writing", label: "Creative Writing" },
+  ]);
+
+  const handleCreateCollection = React.useCallback((label: string) => {
+    const trimmed = label.trim();
+    if (!trimmed) return;
+    const slug = trimmed
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "");
+    const baseId = slug ? `col-${slug}` : `col-${crypto.randomUUID().slice(0, 8)}`;
+    setCollections((prev) => {
+      const ids = new Set(prev.map((c) => c.id));
+      let id = baseId;
+      let n = 1;
+      while (ids.has(id)) id = `${baseId}-${++n}`;
+      return [...prev, { id, label: trimmed }];
+    });
+  }, []);
 
   // Filter templates based on search and active section
   const filteredTemplates = React.useMemo(() => {
@@ -63,11 +105,22 @@ function App() {
     return result;
   }, [templates, activeSection, activeTag, searchQuery, collectionMap]);
 
+  React.useEffect(() => {
+    const onHashChange = () => {
+      const { view: nextView, editId } = parseHash();
+      setView(nextView);
+      setEditingTemplate(editId ? (templates.find((t) => t.id === editId) ?? null) : null);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [templates]);
+
   const handleEdit = React.useCallback(
     (id: string) => {
       const t = templates.find((tpl) => tpl.id === id) ?? null;
       setEditingTemplate(t);
       setView("editor");
+      updateHash("editor", id);
     },
     [templates],
   );
@@ -75,6 +128,7 @@ function App() {
   const handleCreateNew = React.useCallback(() => {
     setEditingTemplate(null);
     setView("editor");
+    updateHash("editor", null);
   }, []);
 
   const handleSave = React.useCallback((updated: Template) => {
@@ -89,6 +143,7 @@ function App() {
     });
     setView("dashboard");
     setEditingTemplate(null);
+    updateHash("dashboard", null);
   }, []);
 
   const handleDelete = React.useCallback((id: string) => {
@@ -147,11 +202,17 @@ function App() {
             onSectionChange={(id) => {
               setActiveSection(id);
               setActiveTag(null);
-              if (view === "editor") setView("dashboard");
+              if (view === "editor") {
+                setView("dashboard");
+                setEditingTemplate(null);
+                updateHash("dashboard", null);
+              }
             }}
             onTagClick={handleTagClick}
             activeTag={activeTag}
             onDropOnCollection={handleDropOnCollection}
+            collections={collections}
+            onCreateCollection={handleCreateCollection}
           />
 
           <div className="flex flex-1 flex-col overflow-hidden">
@@ -162,6 +223,7 @@ function App() {
                 onCancel={() => {
                   setView("dashboard");
                   setEditingTemplate(null);
+                  updateHash("dashboard", null);
                 }}
               />
             ) : (

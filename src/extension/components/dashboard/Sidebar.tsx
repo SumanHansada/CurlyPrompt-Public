@@ -7,7 +7,6 @@ import {
   PenLine,
   Code2,
   Briefcase,
-  Hash,
   Plus,
   Settings,
 } from "lucide-react";
@@ -15,6 +14,14 @@ import { Logo } from "../shared/Logo";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface SidebarItem {
@@ -29,11 +36,11 @@ const libraryItems: SidebarItem[] = [
   { id: "recent", label: "Recent", icon: <Clock className="h-4 w-4" /> },
 ];
 
-const defaultCollections: SidebarItem[] = [
-  { id: "col-professional", label: "Professional", icon: <Briefcase className="h-4 w-4" /> },
-  { id: "col-coding", label: "Coding Help", icon: <Code2 className="h-4 w-4" /> },
-  { id: "col-writing", label: "Creative Writing", icon: <PenLine className="h-4 w-4" /> },
-];
+const collectionIcons: Record<string, React.ReactNode> = {
+  "col-professional": <Briefcase className="h-4 w-4" />,
+  "col-coding": <Code2 className="h-4 w-4" />,
+  "col-writing": <PenLine className="h-4 w-4" />,
+};
 
 const defaultTags = ["#marketing", "#python", "#blog", "#debugging"];
 
@@ -43,6 +50,8 @@ interface SidebarProps {
   onTagClick?: (tag: string) => void;
   activeTag?: string | null;
   onDropOnCollection?: (collectionId: string, templateId: string) => void;
+  collections?: Array<{ id: string; label: string }>;
+  onCreateCollection?: (label: string) => void;
   className?: string;
 }
 
@@ -52,9 +61,22 @@ export function Sidebar({
   onTagClick,
   activeTag,
   onDropOnCollection,
+  collections = [],
+  onCreateCollection,
   className,
 }: SidebarProps) {
   const [dragOverId, setDragOverId] = React.useState<string | null>(null);
+  const [collectionDialogOpen, setCollectionDialogOpen] = React.useState(false);
+  const [newCollectionName, setNewCollectionName] = React.useState("");
+
+  const handleCreateCollection = React.useCallback(() => {
+    const name = newCollectionName.trim();
+    if (name && onCreateCollection) {
+      onCreateCollection(name);
+      setNewCollectionName("");
+      setCollectionDialogOpen(false);
+    }
+  }, [newCollectionName, onCreateCollection]);
 
   const handleDragOver = React.useCallback((e: React.DragEvent, collectionId: string) => {
     e.preventDefault();
@@ -81,10 +103,15 @@ export function Sidebar({
   return (
     <aside className={cn("bg-card flex h-full w-[220px] shrink-0 flex-col border-r", className)}>
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-4 py-5">
+      <button
+        type="button"
+        onClick={() => onSectionChange("all")}
+        className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90"
+        aria-label="Go to home"
+      >
         <Logo size="md" />
         <span className="text-base font-bold">CurlyPrompt</span>
-      </div>
+      </button>
 
       <ScrollArea className="flex-1">
         <div className="px-3 pb-4">
@@ -118,12 +145,18 @@ export function Sidebar({
             <span className="text-muted-foreground text-[10px] font-semibold tracking-wider uppercase">
               Collections
             </span>
-            <Button variant="ghost" size="icon-sm" className="h-5 w-5">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="h-5 w-5 cursor-pointer"
+              onClick={() => setCollectionDialogOpen(true)}
+              aria-label="New collection"
+            >
               <Plus className="h-3 w-3" />
             </Button>
           </div>
           <nav className="space-y-0.5">
-            {defaultCollections.map((col) => (
+            {collections.map((col) => (
               <button
                 key={col.id}
                 type="button"
@@ -139,11 +172,45 @@ export function Sidebar({
                   dragOverId === col.id && "ring-primary bg-primary/10 text-primary ring-2",
                 )}
               >
-                <FolderClosed className="h-4 w-4" />
+                {collectionIcons[col.id] ?? <FolderClosed className="h-4 w-4" />}
                 {col.label}
               </button>
             ))}
           </nav>
+
+          <Dialog open={collectionDialogOpen} onOpenChange={setCollectionDialogOpen}>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle>New collection</DialogTitle>
+              </DialogHeader>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleCreateCollection();
+                }}
+                className="flex flex-col gap-4"
+              >
+                <Input
+                  placeholder="Collection name"
+                  value={newCollectionName}
+                  onChange={(e) => setNewCollectionName(e.target.value)}
+                  autoFocus
+                />
+                <DialogFooter>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setCollectionDialogOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button type="submit" disabled={!newCollectionName.trim()}>
+                    Create
+                  </Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
 
           <Separator className="my-3" />
 

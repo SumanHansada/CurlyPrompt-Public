@@ -5,22 +5,23 @@ interface LogoProps {
   className?: string;
 }
 
+const sizeMap = {
+  sm: "h-6 w-6",
+  md: "h-8 w-8",
+  lg: "h-10 w-10",
+} as const;
+
 export function Logo({ size = "md", className }: LogoProps) {
-  const sizes = {
-    sm: "h-6 w-6 text-sm",
-    md: "h-8 w-8 text-base",
-    lg: "h-10 w-10 text-lg",
-  };
+  const logoSrc =
+    typeof chrome !== "undefined" && chrome.runtime?.getURL
+      ? chrome.runtime.getURL("icons/icon-32.png")
+      : "icons/icon-32.png";
 
   return (
-    <div
-      className={cn(
-        "bg-primary text-primary-foreground flex items-center justify-center rounded-lg",
-        sizes[size],
-        className,
-      )}
-    >
-      {"{ }"}
-    </div>
+    <img
+      src={logoSrc}
+      alt="CurlyPrompt"
+      className={cn("rounded-lg object-contain", sizeMap[size], className)}
+    />
   );
 }
