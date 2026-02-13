@@ -163,7 +163,7 @@ export function VariableForm({ variables, values, onChange }: VariableFormProps)
         </span>
       </div>
       <ScrollArea className="max-h-[320px]">
-        <div className="space-y-4 pr-2">
+        <div className="space-y-4">
           {variables.map((v) => (
             <VariableField
               key={v.key}

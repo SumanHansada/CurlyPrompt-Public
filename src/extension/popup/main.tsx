@@ -62,7 +62,7 @@ function PopupApp() {
   return (
     <ThemeProvider defaultTheme="dark">
       <TooltipProvider>
-        <div className="bg-background text-foreground relative flex w-[420px] flex-col">
+        <div className="bg-background text-foreground relative flex w-[420px] flex-col overflow-hidden">
           <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenTemplates} />
 
           <TemplateSelector

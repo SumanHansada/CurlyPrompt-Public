@@ -31,28 +31,29 @@ export function InjectActions({ prompt, onInjectChatGPT, onInjectClaude }: Injec
       <Button
         onClick={onInjectChatGPT}
         disabled={disabled}
-        className="bg-primary hover:bg-primary/90 flex-1 gap-2"
+        size="sm"
+        className="bg-primary hover:bg-primary/90 flex-1 gap-1.5"
       >
-        <Zap className="h-4 w-4" />
+        <Zap className="h-3.5 w-3.5" />
         {t("popup.injectChatGPT")}
       </Button>
       <Button
         variant="outline"
         onClick={onInjectClaude}
         disabled={disabled}
-        className="flex-1 gap-2"
+        size="sm"
+        className="flex-1 gap-1.5"
       >
-        <Sparkles className="h-4 w-4" />
+        <Sparkles className="h-3.5 w-3.5" />
         {t("popup.injectClaude")}
       </Button>
       <Button
         variant="outline"
-        size="icon"
         onClick={handleCopy}
         disabled={disabled}
-        className={cn(copied && "text-success border-success")}
+        className={cn("h-9 w-9 shrink-0 p-0", copied && "text-success border-success")}
       >
-        {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+        {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       </Button>
     </div>
   );

@@ -11,16 +11,16 @@ export function SuccessToast({ message, visible, onDismiss }: SuccessToastProps)
   return (
     <div
       className={cn(
-        "bg-success text-success-foreground fixed bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-lg transition-all duration-300",
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
+        "bg-success text-success-foreground absolute bottom-3 left-4 right-4 z-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium shadow-lg transition-all duration-300",
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
       )}
     >
-      <CheckCircle2 className="h-4 w-4" />
-      {message}
+      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+      <span className="truncate">{message}</span>
       <button
         type="button"
         onClick={onDismiss}
-        className="ml-1 cursor-pointer rounded-full p-0.5 transition-colors hover:bg-white/20"
+        className="ml-auto cursor-pointer rounded-full p-0.5 transition-colors hover:bg-white/20"
       >
         <X className="h-3 w-3" />
       </button>

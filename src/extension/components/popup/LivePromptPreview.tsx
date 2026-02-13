@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import React from "react";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 interface LivePromptPreviewProps {
@@ -39,15 +38,13 @@ export function LivePromptPreview({ prompt, className }: LivePromptPreviewProps)
         )}
       </button>
       {!collapsed && (
-        <ScrollArea className="max-h-[200px]">
-          <div className="px-4 pb-3">
-            <div className="bg-card rounded-lg border p-3">
-              <pre className="text-foreground/90 font-mono text-xs leading-relaxed whitespace-pre-wrap">
-                {prompt || t("popup.promptPlaceholder")}
-              </pre>
-            </div>
+        <div className="px-4 pb-3">
+          <div className="bg-card max-h-[180px] overflow-y-auto rounded-lg border p-3">
+            <pre className="text-foreground/90 font-mono text-xs leading-relaxed whitespace-pre-wrap">
+              {prompt || t("popup.promptPlaceholder")}
+            </pre>
           </div>
-        </ScrollArea>
+        </div>
       )}
     </div>
   );
