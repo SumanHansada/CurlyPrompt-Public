@@ -1,0 +1,31 @@
+---
+description: CurlyPrompt project overview and architecture context
+alwaysApply: true
+---
+
+# CurlyPrompt Project Overview
+
+CurlyPrompt is a Chrome extension (MV3) that lets users build reusable prompt templates with `{{variable}}` placeholders and inject them into AI tools (ChatGPT, Claude, Gemini).
+
+## Key Architecture
+
+- **Popup** (`extension/popup.html`): Overlay from extension icon click. Template selection, variable form, inject/copy.
+- **Dashboard** (`extension/index.html`): Full-page tab with sidebar, template library, collections, drag-and-drop.
+- **Editor**: Inline in dashboard. Template editing, variable config panel, live preview, multi-prompt generation.
+- **Background** (`src/extension/background.ts`): Service worker. Handles `OPEN_DASHBOARD` and `INJECT_PROMPT` messages.
+- **Content Script** (`src/extension/content-chatgpt.ts`): Injects prompts into ChatGPT.
+
+## Path Alias
+
+`@/*` maps to `./src/*` (configured in `tsconfig.json` and `vite.config.ts`).
+
+## Entry Points (Vite multi-entry)
+
+- `extension/popup.html` -> popup UI
+- `extension/index.html` -> dashboard/editor UI
+- `src/extension/background.ts` -> service worker
+- `src/extension/content-chatgpt.ts` -> content script
+
+## Landing Page
+
+`www/` is a standalone static site (no build step). Uses Tailwind CDN + GSAP. Not part of the Vite build.

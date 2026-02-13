@@ -1,0 +1,39 @@
+---
+description: Chrome extension MV3 patterns and constraints
+globs: "src/extension/**/*.ts,extension/manifest.json"
+alwaysApply: false
+---
+
+# Chrome Extension (MV3) Patterns
+
+## Manifest
+
+- Located at `extension/manifest.json`
+- Permissions: `storage`, `activeTab`, `scripting`
+- Host permissions: ChatGPT, Claude, Gemini domains
+- Popup via `action.default_popup`, dashboard via `options_page`
+
+## Messaging
+
+Background service worker handles messages by `type`:
+
+- `OPEN_DASHBOARD` -- opens full-page dashboard tab
+- `INJECT_PROMPT` -- injects prompt into active tab via `chrome.scripting.executeScript`
+- `PING` -- health check
+
+## Content Scripts
+
+- `content-chatgpt.ts` listens for `window.postMessage` from the injected script
+- Target: ChatGPT's textarea input
+
+## Build Output
+
+Vite outputs to `extension/dist/`. Entry file names:
+- `background.js` (not hashed)
+- `content-chatgpt.js` (not hashed)
+- UI bundles with hashed filenames in `assets/`
+
+## Storage
+
+- `LocalStorageProvider` wraps `chrome.storage.local` (production-ready)
+- `GoogleDriveStorageProvider` is a stub (not yet implemented)

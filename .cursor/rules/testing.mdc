@@ -1,0 +1,35 @@
+---
+description: Testing conventions and setup
+globs: "**/*.test.{ts,tsx},e2e/**/*.spec.ts"
+alwaysApply: false
+---
+
+# Testing Conventions
+
+## Unit & Integration (Vitest)
+
+- Config: `vitest.config.ts` (jsdom environment, `@testing-library/jest-dom`)
+- Setup file: `src/__tests__/setup.ts`
+- Test location: co-located `__tests__/` directories next to source
+- Pattern: `src/lib/__tests__/utils.test.ts` tests `src/lib/utils.ts`
+- Use `@testing-library/react` for component tests, `@testing-library/user-event` for interactions
+
+### Mocking
+
+- Mock `chrome.*` APIs with `vi.fn()` on `globalThis.chrome`
+- Mock `ResizeObserver` as a class (required by Radix UI components):
+
+```typescript
+window.ResizeObserver = class ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as unknown as typeof window.ResizeObserver;
+```
+
+## E2E (Playwright)
+
+- Config: `playwright.config.ts` (Chromium only, `baseURL: http://localhost:5173`)
+- Test location: `e2e/*.spec.ts`
+- Start dev server manually before running: `npx vite` then `npm run test:e2e`
+- Use `PLAYWRIGHT_BROWSERS_PATH=0` for local browser path

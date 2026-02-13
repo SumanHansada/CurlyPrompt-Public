@@ -1,0 +1,30 @@
+---
+description: React and component conventions for CurlyPrompt
+globs: src/**/*.tsx
+alwaysApply: false
+---
+
+# React Component Conventions
+
+## Stack
+
+- React 19 with functional components only
+- TypeScript strict mode
+- Radix UI primitives for accessible interactive components
+- `class-variance-authority` (CVA) for variant-based component APIs
+- `cn()` from `@/lib/utils` for conditional class merging (clsx + tailwind-merge)
+
+## Component Layers
+
+1. **Base UI** (`src/components/ui/`): shadcn/ui-style primitives (Button, Input, Card, Select, etc.). Reusable, no business logic.
+2. **Shared** (`src/extension/components/shared/`): Logo, ThemeToggle.
+3. **Feature** (`src/extension/components/{popup,dashboard,editor}/`): Feature-specific components.
+
+## Patterns
+
+- Use `React.forwardRef` for base UI components
+- Props interfaces named `{Component}Props`
+- Use `cursor-pointer` on all interactive `<button>` elements
+- Prefer the `Button` component from `@/components/ui/button` over raw `<button>` elements
+- Theme: light/dark via `ThemeProvider` context. Use CSS variables from `src/index.css`.
+- Icons: `lucide-react` only. Size with Tailwind classes (`h-4 w-4`).

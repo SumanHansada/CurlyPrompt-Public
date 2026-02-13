@@ -1,0 +1,36 @@
+---
+description: Tailwind CSS v4 styling conventions
+globs: "**/*.{tsx,css}"
+alwaysApply: false
+---
+
+# Tailwind CSS Conventions
+
+## Setup
+
+- Tailwind CSS v4 via `@tailwindcss/postcss`
+- Config in `tailwind.config.cjs` with `darkMode: "selector"` and content paths
+- CSS entry: `src/index.css` using `@import "tailwindcss"`, `@config`, `@theme`, `@variant dark`
+- PostCSS: `postcss.config.cjs` with `@tailwindcss/postcss` + `autoprefixer`
+
+## Theming
+
+- CSS variables defined in `src/index.css` under `:root` and `.dark`
+- Use `hsl(var(--variable))` pattern for colors
+- Color tokens: `--background`, `--foreground`, `--primary`, `--muted`, `--border`, `--card`, etc.
+
+## Class Utilities
+
+- Always use `cn()` from `@/lib/utils` for conditional/merged classes
+- Prettier auto-sorts Tailwind classes via `prettier-plugin-tailwindcss`
+- Use CVA (`class-variance-authority`) for component variants
+
+## Key Patterns
+
+```tsx
+// Conditional classes
+className={cn("base-classes", condition && "conditional-class")}
+
+// CVA variants
+const buttonVariants = cva("base", { variants: { ... } });
+```

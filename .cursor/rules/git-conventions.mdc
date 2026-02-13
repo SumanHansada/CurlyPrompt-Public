@@ -1,0 +1,33 @@
+---
+description: Git commit message and workflow conventions
+alwaysApply: true
+---
+
+# Git Conventions
+
+## Commit Message Format
+
+Use conventional commits with lowercase type prefix:
+
+```
+type: concise description of what and why
+
+Optional body with more detail on the approach.
+```
+
+## Types Used in This Project
+
+- `feat:` -- new feature or capability
+- `fix:` -- bug fix
+- `chore:` -- tooling, config, dependencies, non-feature work
+- `refactor:` -- code restructuring without behavior change
+- `test:` -- adding or updating tests
+- `docs:` -- documentation changes
+
+## Rules
+
+- Split logically distinct changes into separate commits
+- Keep commits focused on one concern
+- Body explains "why", not just "what"
+- No secrets or `.env` files in commits
+- Format code with `npm run format` before committing
