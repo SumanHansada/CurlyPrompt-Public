@@ -18,6 +18,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -196,6 +197,9 @@ export function Sidebar({
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
                 <DialogTitle>{t("dashboard.newCollection")}</DialogTitle>
+                <DialogDescription className="sr-only">
+                  {t("dashboard.newCollectionDescription")}
+                </DialogDescription>
               </DialogHeader>
               <form
                 onSubmit={(e) => {

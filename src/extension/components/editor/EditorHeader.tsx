@@ -2,7 +2,13 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronRight, History, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { TemplateVersion } from "@/lib/types";
 
@@ -71,6 +77,9 @@ export function EditorHeader({
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>{t("editor.versionHistory")}</DialogTitle>
+            <DialogDescription className="sr-only">
+              {t("editor.versionHistoryDescription")}
+            </DialogDescription>
           </DialogHeader>
           <ScrollArea className="max-h-[400px]">
             <div className="space-y-2 pr-3">
