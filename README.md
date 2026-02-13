@@ -1,179 +1,234 @@
-CurlyPrompt
-===========
+# CurlyPrompt
 
-CurlyPrompt is a **prompt template builder and injector** for AI tools, packaged as a Chrome extension and designed to grow into a full **Prompt Library Platform** (the "GitHub for prompts").
-
-The core idea: author prompts once using **`{{variable}}` placeholders**, then reuse them via a structured UI that renders variables as form fields and generates the final prompt dynamically.
-
-For detailed product requirements and platform vision, see the markdown documents in `docs/`.
-
----
-
-## Current Status
-
-- **Chrome extension (MVP, in progress)**
-  - **Template editor** with `{{variable}}` placeholder syntax.
-  - **Variable auto-detection** and simple value inputs.
-  - **Live preview** of the final prompt as variables are filled.
-  - **Extension UX** runs as a **full-page tab** when you click the toolbar icon.
-  - **Injection plumbing scaffolded** (background + ChatGPT content script); UI controls to trigger injection will be added next.
-  - Storage abstraction in place with `chrome.storage.local` as the first provider, and a stub for Google Drive.
-- **Future web platform (not yet implemented)**
-  - `curlyprompt.app` – public prompt library, search, categories, sharing, import into extension.
+CurlyPrompt is a **prompt template builder and injector** for AI tools, packaged as a Chrome extension (MV3). Author prompts once using **`{{variable}}` placeholders**, then reuse them via a structured UI that renders variables as form fields and generates the final prompt dynamically.
 
 ---
 
 ## Tech Stack
 
-- **Extension**
-  - Manifest V3 Chrome extension.
-  - React + TypeScript + Vite.
-  - Tailwind CSS (utility classes; shadcn/ui-style layout, ready for components from [shadcn/ui docs](https://ui.shadcn.com/docs/components)).
-  - Background service worker and content scripts in TypeScript.
-- **Styling**
-  - Tailwind CSS v4 via `@tailwindcss/postcss`.
-- **Build tooling**
-  - Vite multi-entry build producing `popup`, `options`, `background`, and `content-chatgpt` bundles.
-
----
-
-## Placeholder Syntax
-
-- **Syntax**: `{{variable_name}}`
-- Example:
-
-  ```text
-  Write a {{platform}} post about {{topic}} for {{audience}} in {{location}}.
-  ```
-
-- Variables are:
-  - Auto-detected from the template text.
-  - Turned into input fields in the UI.
-  - Used to generate the final prompt with appropriate fallbacks (user value → default value → empty).
+| Layer | Technology |
+|-------|-----------|
+| **UI Framework** | React 19 + TypeScript |
+| **Styling** | Tailwind CSS v4 (`@tailwindcss/postcss`) |
+| **Component Primitives** | Radix UI (via shadcn/ui pattern) |
+| **Component Utilities** | `class-variance-authority`, `clsx`, `tailwind-merge` |
+| **Icons** | `lucide-react` |
+| **Build** | Vite 7 + SWC (`@vitejs/plugin-react-swc`) |
+| **Extension** | Chrome Manifest V3 |
+| **Formatting** | Prettier + `prettier-plugin-tailwindcss` |
+| **Unit/Integration Tests** | Vitest + React Testing Library + jsdom |
+| **E2E Tests** | Playwright (Chromium) |
+| **Landing Page** | Static HTML + Tailwind CDN + GSAP (in `www/`) |
 
 ---
 
 ## Project Structure
 
-- **Root**
-  - `package.json` – scripts and dependencies.
-  - `tsconfig.json` – TypeScript configuration.
-  - `tailwind.config.cjs`, `postcss.config.cjs` – Tailwind + PostCSS setup.
-  - `vite.config.ts` – Vite build config for extension assets.
-  - `docs/` – product and architecture documents:
-    - `01-product-requirements.md`
-    - `02-platform-and-future-vision.md`
-    - `03-extension-architecture-and-data-model.md`
-- **Source (TypeScript/React)**
-  - `src/index.css` – Tailwind layers.
-  - `src/lib/types.ts` – shared types (`Template`, `VariableConfig`, etc.).
-  - `src/lib/templateParser.ts` – parses `{{variable}}` placeholders.
-  - `src/lib/promptGenerator.ts` – expands templates into final prompts.
-  - `src/lib/storage/*` – storage abstraction (`StorageProvider`, local + Google Drive stub).
-  - `src/extension/background.ts` – MV3 background service worker (full-page launcher + injection handling).
-  - `src/extension/content-chatgpt.ts` – ChatGPT content script to write the prompt into the input.
-  - `src/extension/popup/main.tsx` – main full-page CurlyPrompt UI.
-  - `src/extension/options/main.tsx` – options/settings UI scaffold.
-- **Extension bundle**
-  - `extension/manifest.json` – extension manifest.
-  - `extension/icons/` – extension icons.
-  - `extension/popup.html` – HTML shell for the popup/full-page UI (used as a Vite entry).
-  - `extension/options.html` – HTML shell for options page (Vite entry).
-  - `extension/popup.js` – thin wrapper that imports the built `dist/popup.js`.
-  - `extension/options.js` – thin wrapper that imports the built `dist/options.js`.
-  - `extension/dist/` – Vite build output (JS/CSS/HTML).
-  - `extension/assets/` – copied Vite asset files (JS/CSS) for the packed extension.
+```
+CurlyPrompt/
+├── extension/                  # Chrome extension bundle
+│   ├── manifest.json           # MV3 manifest
+│   ├── icons/                  # Extension icons (16/32/48/128 px)
+│   ├── favicon.ico             # Favicon for extension pages
+│   ├── index.html              # Dashboard/editor entry (full-page tab)
+│   ├── popup.html              # Popup overlay entry
+│   ├── popup.css               # Popup-specific styles
+│   └── dist/                   # Vite build output (gitignored)
+├── src/
+│   ├── index.css               # Tailwind v4 config (@theme, @variant, @layer)
+│   ├── components/
+│   │   ├── ui/                 # shadcn/ui base components (button, input, card, etc.)
+│   │   ├── theme-provider.tsx  # Theme context (light/dark/system)
+│   │   └── __tests__/          # Component integration tests
+│   ├── lib/
+│   │   ├── types.ts            # Core types (Template, VariableConfig, etc.)
+│   │   ├── templateParser.ts   # Parses {{variable}} placeholders
+│   │   ├── promptGenerator.ts  # Expands templates + multi-prompt generation
+│   │   ├── utils.ts            # cn() utility (clsx + tailwind-merge)
+│   │   ├── sampleData.ts      # Mock template data for development
+│   │   ├── storage/            # Storage abstraction (local + Google Drive stub)
+│   │   └── __tests__/          # Unit tests
+│   └── extension/
+│       ├── background.ts       # MV3 service worker
+│       ├── content-chatgpt.ts  # ChatGPT content script
+│       ├── popup/main.tsx      # Popup UI entry
+│       ├── options/main.tsx    # Dashboard/editor UI entry
+│       └── components/
+│           ├── shared/         # Logo, ThemeToggle
+│           ├── popup/          # PopupHeader, TemplateSelector, VariableForm, etc.
+│           ├── dashboard/      # Sidebar, TemplateGrid, TemplateCard, SearchBar, etc.
+│           ├── editor/         # TemplateEditorView, EditorPreview, VariableConfigPanel, etc.
+│           └── __tests__/      # Integration tests
+├── e2e/                        # Playwright e2e tests
+├── www/                        # Static landing page (deployable to Netlify/GitHub Pages)
+├── docs/                       # Product requirements and architecture docs
+├── vite.config.ts              # Vite build config (multi-entry)
+├── vitest.config.ts            # Vitest config (jsdom, coverage)
+├── playwright.config.ts        # Playwright config
+├── tailwind.config.cjs         # Tailwind v4 config (darkMode: "selector")
+├── postcss.config.cjs          # PostCSS (Tailwind + Autoprefixer)
+├── tsconfig.json               # TypeScript config (strict, path alias @/*)
+└── .prettierrc                 # Prettier config
+```
 
 ---
 
-## Development Workflow
+## Getting Started
 
-### Install dependencies
+### Prerequisites
+
+- Node.js >= 18
+- npm
+
+### Install
 
 ```bash
 npm install
 ```
 
-### Run the dev server (for UI development)
+### Development (UI hot-reload)
 
-- Start Vite:
+```bash
+npm run dev
+```
 
-  ```bash
-  npm run dev
-  ```
+Open in browser:
+- `http://localhost:5173/extension/index.html` -- Dashboard & Editor
+- `http://localhost:5173/extension/popup.html` -- Popup overlay
 
-- Open these URLs in a regular browser tab:
-  - `http://localhost:5173/extension/popup.html` – main CurlyPrompt UI.
-  - `http://localhost:5173/extension/options.html` – options page.
+### Build and Load in Chrome
 
-This mode gives you hot-reload and is ideal while iterating on React/Tailwind UI.
+1. Build extension assets:
 
----
+```bash
+npm run build:ext
+```
 
-## Building and Loading the Extension in Chrome
+This runs `vite build` (output into `extension/dist/`) and copies generated assets into `extension/assets/`.
 
-### 1. Build extension assets
+2. Load the extension in Chrome:
+   1. Open `chrome://extensions`
+   2. Enable **Developer mode** (top-right toggle)
+   3. Click **Load unpacked**
+   4. Select the `extension/` directory (the one containing `manifest.json`)
 
-There are two build commands:
-
-- **Plain Vite build** (mostly for local testing):
-
-  ```bash
-  npm run build
-  ```
-
-- **Extension-ready build** (recommended before loading/reloading in Chrome):
-
-  ```bash
-  npm run build:ext
-  ```
-
-`build:ext` will:
-
-- Run `vite build` (output into `extension/dist`).
-- Copy the generated `dist/assets/*` into `extension/assets/`, so the extension can load them under `/assets/...` URLs.
-
-### 2. Load the extension in Chrome
-
-1. Open `chrome://extensions`.
-2. Enable **Developer mode** (top-right toggle).
-3. Click **Load unpacked**.
-4. Select the `extension` directory (the one containing `manifest.json`).
-5. After making code changes, run `npm run build:ext` again and click **Reload** on the CurlyPrompt card in `chrome://extensions`.
+3. After making code changes, run `npm run build:ext` again and click **Reload** on the CurlyPrompt card in `chrome://extensions`.
 
 ---
 
-## Using the Extension (Current Behavior)
+## Scripts
 
-- **Launch**
-  - Click the CurlyPrompt icon in the Chrome toolbar.
-  - The background script opens a **full-page tab** pointing at `dist/extension/popup.html`.
-
-- **On the CurlyPrompt page**
-  - **Template editor**:
-    - Edit the template text with `{{variable}}` placeholders.
-  - **Variables section**:
-    - Automatically shows detected variable keys as inputs.
-  - **Preview section**:
-    - Displays the generated final prompt in real time as you type variable values.
-
-- **Injection**
-  - Background and ChatGPT content scripts are wired for injection via messaging.
-  - UI controls to trigger “Insert into ChatGPT” / “Copy prompt” will be implemented next; for now the main focus is template editing and preview.
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Build extension to `extension/dist/` |
+| `npm run build:ext` | Build + copy assets for Chrome loading |
+| `npm run typecheck` | Run TypeScript type checking |
+| `npm run test` | Run unit + integration tests (Vitest) |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run tests with V8 coverage |
+| `npm run test:e2e` | Run Playwright e2e tests |
+| `npm run test:all` | Run all tests (Vitest + Playwright) |
+| `npm run format` | Format code with Prettier |
+| `npm run format:check` | Check formatting without writing |
 
 ---
 
-## Notes for Contributors / Future Work
+## Extension Architecture
 
-- **Storage providers**
-  - `LocalStorageProvider` is production-ready for MVP using `chrome.storage.local`.
-  - `GoogleDriveStorageProvider` is a stub; it will eventually handle Google Account + Drive sync.
-- **Web platform**
-  - The `docs/02-platform-and-future-vision.md` file describes the future `curlyprompt.app` hub, public templates, search, and marketplace.
-- **UI components**
-  - The React/Tailwind UI is structured to be compatible with shadcn/ui components so we can progressively introduce richer components from [shadcn/ui](https://ui.shadcn.com/docs/components) without major refactoring.
+- **Popup** (`popup.html`): Overlay triggered by clicking the extension icon. Select a template, fill variables, preview and inject the prompt.
+- **Dashboard** (`index.html`): Full-page tab with sidebar navigation, template library, collections, drag-and-drop organization, and search.
+- **Editor**: Template editing with `{{variable}}` syntax highlighting, variable config panel, live preview, multi-prompt generation for select variables with multiple options.
+- **Background** (`background.ts`): Service worker handling `OPEN_DASHBOARD` and `INJECT_PROMPT` messages.
+- **Content Script** (`content-chatgpt.ts`): Injects prompts into ChatGPT's input field.
+
+### Placeholder Syntax
+
+```text
+Write a {{platform}} post about {{topic}} for {{audience}} in {{location}}.
+```
+
+Variables are auto-detected, rendered as form fields, and support types: text, textarea, select, number, boolean.
+
+### Launch Behavior
+
+- Clicking the extension icon opens the **popup overlay** (`default_popup` in manifest).
+- The popup's "Templates" button sends an `OPEN_DASHBOARD` message to the background worker, which opens the full-page dashboard in a new tab.
+
+### Injection
+
+- Background worker receives `INJECT_PROMPT` messages and uses `chrome.scripting.executeScript` to post the prompt into the active tab.
+- ChatGPT content script (`content-chatgpt.ts`) listens for `window.postMessage` events and writes the prompt into ChatGPT's textarea.
+- UI controls for "Insert into ChatGPT" and "Copy Prompt" are wired in the popup.
+
+### Storage Providers
+
+- **`LocalStorageProvider`**: Production-ready, wraps `chrome.storage.local` for template CRUD.
+- **`GoogleDriveStorageProvider`**: Stub implementation. Will handle Google Account auth + Drive sync for cross-device template library.
+- Storage abstraction in `src/lib/storage/` with a common `StorageProvider` interface so providers are swappable.
 
 ---
 
-© Suman Hansada. All rights reserved.
+## Current Status
 
+### Done
+
+- [x] Chrome extension MV3 scaffold (manifest, background worker, content script)
+- [x] Template editor with `{{variable}}` placeholder syntax and auto-detection
+- [x] Variable config panel (type, label, default value, options)
+- [x] Live preview of generated prompt
+- [x] Multi-prompt generation for select variables with multiple options
+- [x] Popup overlay with template selector, variable form, and inject/copy actions
+- [x] Full-page dashboard with sidebar, template grid, search, and collections
+- [x] Drag-and-drop templates into collections
+- [x] Delete templates from cards
+- [x] Resizable preview panel
+- [x] Light/dark theme with system detection
+- [x] shadcn/ui component library (Button, Input, Card, Select, Badge, Dialog, etc.)
+- [x] ChatGPT content script injection plumbing
+- [x] `LocalStorageProvider` with `chrome.storage.local`
+- [x] Prettier + Tailwind plugin for code formatting
+- [x] Unit tests (templateParser, promptGenerator, utils)
+- [x] Integration tests (ThemeProvider, TemplateCard, EditorPreview, VariableForm)
+- [x] E2E tests with Playwright (dashboard, editor, popup flows)
+- [x] Favicon and extension icons
+- [x] Static landing page (`www/`)
+
+### Pending / Future Work
+
+- [ ] Wire real template persistence (currently uses sample data in state)
+- [ ] Google Drive storage provider (cross-device sync)
+- [ ] Content scripts for Claude and Gemini (host permissions already declared)
+- [ ] Template version history
+- [ ] Template import/export (JSON)
+- [ ] Keyboard shortcuts for common actions
+- [ ] Extension options/settings page
+- [ ] Public prompt library web platform (`curlyprompt.app`)
+- [ ] Template sharing, search, categories, marketplace
+
+---
+
+## Theming
+
+Light and dark modes via `darkMode: "selector"`. Theme state managed by `ThemeProvider` context. CSS variables defined in `src/index.css` under `@theme` and `@layer base`.
+
+---
+
+## Landing Page
+
+The `www/` folder contains a standalone static landing page. Deploy to Netlify or GitHub Pages:
+
+- **Netlify**: Connect repo, set publish directory to `www`, leave build command empty.
+- **GitHub Pages**: Use `git subtree push --prefix www origin gh-pages` or a GitHub Actions workflow.
+
+---
+
+## Docs
+
+- `docs/01-product-requirements.md` -- Product requirements
+- `docs/02-platform-and-future-vision.md` -- Platform vision (curlyprompt.app)
+- `docs/03-extension-architecture-and-data-model.md` -- Architecture and data model
+
+---
+
+(c) Suman Hansada. All rights reserved.
