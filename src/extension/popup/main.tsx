@@ -89,10 +89,7 @@ function PopupApp() {
             </>
           )}
 
-          <ProTip
-            title={t("popup.proTipTitle")}
-            description={t("popup.proTipDescription")}
-          />
+          <ProTip title={t("popup.proTipTitle")} description={t("popup.proTipDescription")} />
 
           <SuccessToast
             message={t("popup.promptInjected")}

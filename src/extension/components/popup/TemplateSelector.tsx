@@ -24,7 +24,7 @@ export function TemplateSelector({ templates, selectedId, onSelect }: TemplateSe
           id="template-select"
           value={selectedId ?? ""}
           onChange={(e) => onSelect(e.target.value)}
-          className="border-input bg-background placeholder:text-muted-foreground invalid:text-muted-foreground w-full cursor-pointer appearance-none rounded-md border px-3 py-2 pr-8 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset disabled:cursor-not-allowed disabled:opacity-50"
+          className="border-input bg-background placeholder:text-muted-foreground invalid:text-muted-foreground focus:ring-ring w-full cursor-pointer appearance-none rounded-md border px-3 py-2 pr-8 text-sm shadow-sm focus:ring-2 focus:outline-none focus:ring-inset disabled:cursor-not-allowed disabled:opacity-50"
           aria-label={t("popup.activeTemplate")}
           style={{ height: "2.5rem" }}
         >

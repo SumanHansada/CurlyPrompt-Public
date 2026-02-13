@@ -11,7 +11,7 @@ export function SuccessToast({ message, visible, onDismiss }: SuccessToastProps)
   return (
     <div
       className={cn(
-        "bg-success text-success-foreground absolute bottom-3 left-4 right-4 z-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium shadow-lg transition-all duration-300",
+        "bg-success text-success-foreground absolute right-4 bottom-3 left-4 z-50 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium shadow-lg transition-all duration-300",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
       )}
     >
