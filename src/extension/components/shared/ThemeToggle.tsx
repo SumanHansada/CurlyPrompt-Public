@@ -3,14 +3,18 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  size?: "default" | "sm";
+}
+
+export function ThemeToggle({ size = "default" }: ThemeToggleProps) {
   const { t } = useTranslation();
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <Button
       variant="ghost"
-      size="icon"
+      size={size === "sm" ? "icon-sm" : "icon"}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label={t("theme.toggle")}
     >

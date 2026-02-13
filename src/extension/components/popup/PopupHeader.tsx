@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { FileText, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "../shared/Logo";
+import { ThemeToggle } from "../shared/ThemeToggle";
 
 interface PopupHeaderProps {
   onOpenTemplates?: () => void;
@@ -23,6 +24,7 @@ export function PopupHeader({ onOpenTemplates, onOpenSettings }: PopupHeaderProp
         </div>
       </div>
       <div className="flex items-center gap-1">
+        <ThemeToggle size="sm" />
         <Button variant="ghost" size="icon-sm" onClick={onOpenTemplates}>
           <FileText className="h-4 w-4" />
         </Button>
