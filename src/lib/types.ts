@@ -27,6 +27,16 @@ export interface Template {
   updatedAt: string;
 }
 
+export interface TemplateVersion {
+  id: string;
+  templateId: string;
+  name: string;
+  template: string;
+  variables: VariableConfig[];
+  savedAt: string;
+}
+
 export interface TemplateStore {
   templates: Template[];
+  versions?: Record<string, TemplateVersion[]>;
 }

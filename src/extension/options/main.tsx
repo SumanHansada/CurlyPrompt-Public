@@ -9,7 +9,9 @@ import { TemplateGrid } from "../components/dashboard/TemplateGrid";
 import { ProTipBanner } from "../components/dashboard/ProTipBanner";
 import { TemplateEditorView } from "../components/editor/TemplateEditorView";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { sampleTemplates } from "@/lib/sampleData";
+import { useTemplateStore } from "@/lib/useTemplateStore";
+import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
+import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
 import { HelpCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,12 +35,18 @@ function updateHash(view: View, editId: string | null) {
 }
 
 function App() {
-  const [templates, setTemplates] = React.useState<Template[]>(sampleTemplates);
+  const { templates, setTemplates, loading, saveTemplate, getVersions } = useTemplateStore();
   const [view, setView] = React.useState<View>(() => parseHash().view);
-  const [editingTemplate, setEditingTemplate] = React.useState<Template | null>(() => {
-    const { editId } = parseHash();
-    return editId ? (sampleTemplates.find((t) => t.id === editId) ?? null) : null;
-  });
+  const [editingTemplate, setEditingTemplate] = React.useState<Template | null>(null);
+
+  // Resolve editing template from hash once templates are loaded
+  React.useEffect(() => {
+    if (loading) return;
+    const { editId, view: hashView } = parseHash();
+    if (hashView === "editor" && editId) {
+      setEditingTemplate(templates.find((t) => t.id === editId) ?? null);
+    }
+  }, [loading, templates]);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [activeSection, setActiveSection] = React.useState("all");
   const [activeTag, setActiveTag] = React.useState<string | null>(null);
@@ -131,20 +139,27 @@ function App() {
     updateHash("editor", null);
   }, []);
 
-  const handleSave = React.useCallback((updated: Template) => {
-    setTemplates((prev) => {
-      const idx = prev.findIndex((t) => t.id === updated.id);
-      if (idx >= 0) {
-        const next = [...prev];
-        next[idx] = updated;
-        return next;
-      }
-      return [...prev, updated];
-    });
-    setView("dashboard");
-    setEditingTemplate(null);
-    updateHash("dashboard", null);
-  }, []);
+  const handleSave = React.useCallback(
+    (updated: Template) => {
+      saveTemplate(updated, editingTemplate);
+      setView("dashboard");
+      setEditingTemplate(null);
+      updateHash("dashboard", null);
+    },
+    [saveTemplate, editingTemplate],
+  );
+
+  const handleExport = React.useCallback(() => {
+    exportTemplatesAsJSON(templates);
+  }, [templates]);
+
+  const handleImport = React.useCallback(
+    async (file: File) => {
+      const imported = await importTemplatesFromJSON(file);
+      setTemplates((prev) => [...prev, ...imported]);
+    },
+    [setTemplates],
+  );
 
   const handleDelete = React.useCallback((id: string) => {
     setTemplates((prev) => prev.filter((t) => t.id !== id));
@@ -192,6 +207,29 @@ function App() {
     });
   }, []);
 
+  // Keyboard shortcuts (dashboard only — editor handles its own)
+  useKeyboardShortcuts(
+    React.useMemo(
+      () =>
+        view === "dashboard"
+          ? {
+              "mod+n": handleCreateNew,
+            }
+          : {},
+      [view, handleCreateNew],
+    ),
+  );
+
+  if (loading) {
+    return (
+      <ThemeProvider defaultTheme="dark">
+        <div className="bg-background text-foreground flex h-screen items-center justify-center">
+          <p className="text-muted-foreground text-sm">Loading templates...</p>
+        </div>
+      </ThemeProvider>
+    );
+  }
+
   return (
     <ThemeProvider defaultTheme="dark">
       <TooltipProvider>
@@ -219,6 +257,7 @@ function App() {
             {view === "editor" ? (
               <TemplateEditorView
                 template={editingTemplate}
+                versions={editingTemplate ? getVersions(editingTemplate.id) : []}
                 onSave={handleSave}
                 onCancel={() => {
                   setView("dashboard");
@@ -232,6 +271,8 @@ function App() {
                   searchQuery={searchQuery}
                   onSearchChange={setSearchQuery}
                   onCreateNew={handleCreateNew}
+                  onExport={handleExport}
+                  onImport={handleImport}
                 />
 
                 <ScrollArea className="flex-1">

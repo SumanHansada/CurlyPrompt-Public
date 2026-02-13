@@ -4,8 +4,7 @@ import "../../index.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { generatePrompt } from "@/lib/promptGenerator";
-import { sampleTemplates } from "@/lib/sampleData";
-import type { Template } from "@/lib/types";
+import { useTemplateStore } from "@/lib/useTemplateStore";
 import { PopupHeader } from "../components/popup/PopupHeader";
 import { TemplateSelector } from "../components/popup/TemplateSelector";
 import { VariableForm } from "../components/popup/VariableForm";
@@ -15,10 +14,17 @@ import { ProTip } from "../components/popup/ProTip";
 import { SuccessToast } from "../components/popup/SuccessToast";
 
 function PopupApp() {
-  const [templates] = React.useState<Template[]>(sampleTemplates);
-  const [selectedId, setSelectedId] = React.useState<string>(sampleTemplates[0].id);
+  const { templates, loading } = useTemplateStore();
+  const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [values, setValues] = React.useState<Record<string, unknown>>({});
   const [toastVisible, setToastVisible] = React.useState(false);
+
+  // Auto-select first template once loaded
+  React.useEffect(() => {
+    if (!loading && templates.length > 0 && !selectedId) {
+      setSelectedId(templates[0].id);
+    }
+  }, [loading, templates, selectedId]);
 
   const selectedTemplate = React.useMemo(
     () => templates.find((t) => t.id === selectedId) ?? null,
