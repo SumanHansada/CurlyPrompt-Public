@@ -196,12 +196,12 @@ Variables are auto-detected, rendered as form fields, and support types: text, t
 
 ### Pending / Future Work
 
-- [ ] Wire real template persistence (currently uses sample data in state)
+- [x] Wire real template persistence (chrome.storage.local + localStorage fallback)
 - [ ] Google Drive storage provider (cross-device sync)
 - [ ] Content scripts for Claude and Gemini (host permissions already declared)
-- [ ] Template version history
-- [ ] Template import/export (JSON)
-- [ ] Keyboard shortcuts for common actions
+- [x] Template version history (last 20 per template, restore from editor)
+- [x] Template import/export (JSON)
+- [x] Keyboard shortcuts (Cmd/Ctrl+S save, Cmd/Ctrl+N new, Escape cancel)
 - [ ] Extension options/settings page
 - [ ] Public prompt library web platform (`curlyprompt.app`)
 - [ ] Template sharing, search, categories, marketplace
