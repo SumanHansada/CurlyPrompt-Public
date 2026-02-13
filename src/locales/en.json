@@ -49,7 +49,10 @@
     "importTemplates": "Import templates (JSON)",
     "exportTemplates": "Export templates (JSON)",
     "goHome": "Go to home",
-    "proMember": "Pro Member"
+    "proMember": "Pro Member",
+    "navLabel": "Main navigation",
+    "userProfile": "User profile",
+    "settings": "Settings"
   },
   "editor": {
     "templates": "Templates",

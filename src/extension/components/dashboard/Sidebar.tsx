@@ -103,12 +103,15 @@ export function Sidebar({
   );
 
   return (
-    <aside className={cn("bg-card flex h-full w-[220px] shrink-0 flex-col border-r", className)}>
+    <aside
+      className={cn("bg-card flex h-full w-[220px] shrink-0 flex-col border-r", className)}
+      aria-label={t("dashboard.navLabel")}
+    >
       {/* Logo */}
       <button
         type="button"
         onClick={() => onSectionChange("all")}
-        className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90"
+        className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
         aria-label={t("dashboard.goHome")}
       >
         <Logo size="md" />
@@ -118,24 +121,28 @@ export function Sidebar({
       <ScrollArea className="flex-1">
         <div className="px-3 pb-4">
           {/* Library */}
-          <div className="text-muted-foreground mb-1 px-2 text-[10px] font-semibold tracking-wider uppercase">
+          <div
+            className="text-muted-foreground mb-1 px-2 text-[10px] font-semibold tracking-wider uppercase"
+            id="sidebar-library-heading"
+          >
             {t("dashboard.library")}
           </div>
-          <nav className="space-y-0.5">
+          <nav className="space-y-0.5" aria-labelledby="sidebar-library-heading">
             {libraryItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSectionChange(item.id)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors",
+                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                   activeSection === item.id
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
+                aria-current={activeSection === item.id ? "page" : undefined}
               >
                 {item.icon}
-                {t(item.labelKey)}
+                <span>{t(item.labelKey)}</span>
               </button>
             ))}
           </nav>
@@ -143,7 +150,10 @@ export function Sidebar({
           <Separator className="my-3" />
 
           {/* Collections — drop targets */}
-          <div className="mb-1 flex items-center justify-between px-2">
+          <div
+            className="mb-1 flex items-center justify-between px-2"
+            id="sidebar-collections-heading"
+          >
             <span className="text-muted-foreground text-[10px] font-semibold tracking-wider uppercase">
               {t("dashboard.collections")}
             </span>
@@ -157,7 +167,7 @@ export function Sidebar({
               <Plus className="h-3 w-3" />
             </Button>
           </div>
-          <nav className="space-y-0.5">
+          <nav className="space-y-0.5" aria-labelledby="sidebar-collections-heading">
             {collections.map((col) => (
               <button
                 key={col.id}
@@ -167,15 +177,17 @@ export function Sidebar({
                 onDragLeave={handleDragLeave}
                 onDrop={(e) => handleDrop(e, col.id)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-all",
+                  "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                   activeSection === col.id
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   dragOverId === col.id && "ring-primary bg-primary/10 text-primary ring-2",
                 )}
+                aria-current={activeSection === col.id ? "page" : undefined}
+                aria-label={col.label}
               >
                 {collectionIcons[col.id] ?? <FolderClosed className="h-4 w-4" />}
-                {col.label}
+                <span>{col.label}</span>
               </button>
             ))}
           </nav>
@@ -192,7 +204,11 @@ export function Sidebar({
                 }}
                 className="flex flex-col gap-4"
               >
+                <label htmlFor="new-collection-name" className="sr-only">
+                  {t("dashboard.collectionName")}
+                </label>
                 <Input
+                  id="new-collection-name"
                   placeholder={t("dashboard.collectionName")}
                   value={newCollectionName}
                   onChange={(e) => setNewCollectionName(e.target.value)}
@@ -217,21 +233,30 @@ export function Sidebar({
           <Separator className="my-3" />
 
           {/* Tags */}
-          <div className="text-muted-foreground mb-2 px-2 text-[10px] font-semibold tracking-wider uppercase">
+          <div
+            className="text-muted-foreground mb-2 px-2 text-[10px] font-semibold tracking-wider uppercase"
+            id="sidebar-tags-heading"
+          >
             {t("dashboard.tags")}
           </div>
-          <div className="flex flex-wrap gap-1.5 px-2">
+          <div
+            className="flex flex-wrap gap-1.5 px-2"
+            role="group"
+            aria-labelledby="sidebar-tags-heading"
+          >
             {defaultTags.map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => onTagClick?.(tag)}
                 className={cn(
-                  "cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors",
+                  "cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                   activeTag === tag
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
                 )}
+                aria-current={activeTag === tag ? "true" : undefined}
+                aria-label={tag}
               >
                 {tag}
               </button>
@@ -241,16 +266,28 @@ export function Sidebar({
       </ScrollArea>
 
       {/* User profile */}
-      <div className="mt-auto border-t px-3 py-3">
+      <div
+        className="mt-auto border-t px-3 py-3"
+        role="region"
+        aria-label={t("dashboard.userProfile")}
+      >
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/20 text-sm font-semibold text-amber-500">
-            AR
+          <div
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/20 text-sm font-semibold text-amber-500"
+            aria-hidden
+          >
+            SH
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">Alex Rivera</p>
+            <p className="truncate text-sm font-medium">Suman Hansada</p>
             <p className="text-muted-foreground truncate text-[11px]">{t("dashboard.proMember")}</p>
           </div>
-          <Button variant="ghost" size="icon-sm" className="h-7 w-7">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="h-7 w-7"
+            aria-label={t("dashboard.settings")}
+          >
             <Settings className="h-3.5 w-3.5" />
           </Button>
         </div>
