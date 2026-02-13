@@ -53,7 +53,12 @@ export function DashboardHeader({
           onChange={handleFileChange}
           className="hidden"
         />
-        <Button variant="outline" size="icon" onClick={onExport} title={t("dashboard.exportTemplates")}>
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={onExport}
+          title={t("dashboard.exportTemplates")}
+        >
           <Download className="h-4 w-4" />
         </Button>
         <ThemeToggle />

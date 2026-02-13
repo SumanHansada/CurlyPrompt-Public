@@ -37,9 +37,7 @@ export function TemplateGrid({
       <div className="mb-6 flex items-end justify-between">
         <div>
           <h1 className="text-2xl font-bold">{t("dashboard.templateLibrary")}</h1>
-          <p className="text-muted-foreground mt-1 text-sm">
-            {t("dashboard.templateLibraryDesc")}
-          </p>
+          <p className="text-muted-foreground mt-1 text-sm">{t("dashboard.templateLibraryDesc")}</p>
         </div>
         <ToggleGroup
           type="single"
@@ -77,7 +75,7 @@ export function TemplateGrid({
           <Card
             role="button"
             tabIndex={0}
-            className="hover:border-primary hover:bg-primary/5 flex cursor-pointer items-center justify-center border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="hover:border-primary hover:bg-primary/5 focus-visible:ring-ring flex cursor-pointer items-center justify-center border-dashed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
             onClick={onCreateNew}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
