@@ -27,7 +27,8 @@ Optional body with more detail on the approach.
 ## Rules
 
 - Split logically distinct changes into separate commits
-- Keep commits focused on one concern
+- Use **`fix:`** for bug fixes only; do not mix fixes with `feat:` or `chore:` in the same commit
+- Keep commits focused on one concern (one type per commit)
 - Body explains "why", not just "what"
 - No secrets or `.env` files in commits
 - Format code with `npm run format` before committing
