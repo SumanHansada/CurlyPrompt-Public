@@ -13,11 +13,11 @@ export function LivePromptPreview({ prompt, className }: LivePromptPreviewProps)
   const [collapsed, setCollapsed] = React.useState(false);
 
   return (
-    <div className={cn("border-t", className)}>
+    <div className={cn("border-t px-4", className)}>
       <button
         type="button"
         onClick={() => setCollapsed(!collapsed)}
-        className="hover:bg-muted/50 flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left transition-colors"
+        className="hover:bg-muted/50 flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         <div className="flex items-center gap-1.5">
           <span className="inline-block h-2 w-2 rounded-full bg-red-500" />
@@ -38,7 +38,7 @@ export function LivePromptPreview({ prompt, className }: LivePromptPreviewProps)
         )}
       </button>
       {!collapsed && (
-        <div className="px-4 pb-3">
+        <div className="pb-3">
           <div className="bg-card max-h-[180px] overflow-y-auto rounded-lg border p-3">
             <pre className="text-foreground/90 font-mono text-xs leading-relaxed whitespace-pre-wrap">
               {prompt || t("popup.promptPlaceholder")}
