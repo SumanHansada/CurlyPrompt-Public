@@ -47,4 +47,18 @@ Line 2: {{var2}}
 Line 3: {{var1}}`;
     expect(parseVariables(tpl)).toEqual(["var1", "var2"]);
   });
+
+  it("extracts variable from {{#if var}}", () => {
+    expect(parseVariables("{{#if active}}yes{{/if}}")).toEqual(["active"]);
+  });
+
+  it("extracts variables from {{#if}} and {{else if}}", () => {
+    const tpl = "{{#if a}}X{{else if b}}Y{{else}}Z{{/if}}";
+    expect(parseVariables(tpl)).toEqual(["a", "b"]);
+  });
+
+  it("mixes plain variables with conditional variables", () => {
+    const tpl = "Hi {{name}}. {{#if verbose}}Details: {{detail}}{{/if}}";
+    expect(parseVariables(tpl)).toEqual(["name", "verbose", "detail"]);
+  });
 });

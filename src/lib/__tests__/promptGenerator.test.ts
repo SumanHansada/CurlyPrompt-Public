@@ -71,6 +71,40 @@ describe("generatePrompt", () => {
     const result = generatePrompt("Hello {{name}}", vars, { name: "" });
     expect(result).toBe("Hello default");
   });
+
+  it("resolves {{#if var}} when truthy", () => {
+    const tpl = "A {{#if x}}B{{/if}} C";
+    const vars = [makeVar({ key: "x" })];
+    expect(generatePrompt(tpl, vars, { x: "yes" })).toBe("A B C");
+  });
+
+  it("resolves {{#if var}} when falsy (skips content)", () => {
+    const tpl = "A {{#if x}}B{{/if}} C";
+    const vars = [makeVar({ key: "x" })];
+    expect(generatePrompt(tpl, vars, {})).toBe("A  C");
+  });
+
+  it("resolves {{#if}}...{{else}} chain", () => {
+    const tpl = "A {{#if x}}B{{else}}C{{/if}} D";
+    const vars = [makeVar({ key: "x" })];
+    expect(generatePrompt(tpl, vars, { x: "yes" })).toBe("A B D");
+    expect(generatePrompt(tpl, vars, {})).toBe("A C D");
+  });
+
+  it("resolves {{#if}}...{{else if}}...{{else}} chain", () => {
+    const tpl = "{{#if a}}X{{else if b}}Y{{else}}Z{{/if}}";
+    const vars = [makeVar({ key: "a" }), makeVar({ key: "b" })];
+    expect(generatePrompt(tpl, vars, { a: "1" })).toBe("X");
+    expect(generatePrompt(tpl, vars, { b: "1" })).toBe("Y");
+    expect(generatePrompt(tpl, vars, {})).toBe("Z");
+  });
+
+  it("substitutes variables inside conditional branch", () => {
+    const tpl = "{{#if show}}Hello {{name}}{{/if}}";
+    const vars = [makeVar({ key: "show" }), makeVar({ key: "name" })];
+    expect(generatePrompt(tpl, vars, { show: "yes", name: "World" })).toBe("Hello World");
+    expect(generatePrompt(tpl, vars, { name: "World" })).toBe("");
+  });
 });
 
 describe("generateMultiplePrompts", () => {
