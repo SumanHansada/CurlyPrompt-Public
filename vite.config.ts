@@ -34,12 +34,12 @@ export default defineConfig({
         popup: resolve(__dirname, "extension/popup.html"),
         index: resolve(__dirname, "extension/index.html"),
         background: resolve(__dirname, "src/extension/background.ts"),
-        contentChatGPT: resolve(__dirname, "src/extension/content-chatgpt.ts")
+        contentScript: resolve(__dirname, "src/extension/content-script.ts")
       },
       output: {
         entryFileNames: (chunk) => {
           if (chunk.name === "background") return "background.js";
-          if (chunk.name === "contentChatGPT") return "content-chatgpt.js";
+          if (chunk.name === "contentScript") return "content-script.js";
           return "[name].js";
         }
       }
