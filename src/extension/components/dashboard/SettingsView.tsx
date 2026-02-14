@@ -12,9 +12,17 @@ import {
   BarChart3,
   Download,
   Trash2,
+  Globe,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -26,6 +34,7 @@ import {
 import { useTheme } from "@/components/theme-provider";
 import { LIBRARY_VIEW, type LibraryView } from "@/lib/constants";
 import { getSettings, saveSettings, type AppSettings } from "@/lib/settings";
+import { LOCALE_OPTIONS } from "@/lib/localeOptions";
 import { exportTemplatesAsJSON } from "@/lib/templateIO";
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { cn } from "@/lib/utils";
@@ -55,6 +64,7 @@ export function SettingsView({
         browserLocalStorageEnabled: true,
         anonymousAnalytics: false,
         googleDriveConnected: false,
+        userLocale: undefined,
       },
   );
   const [saveStatus, setSaveStatus] = React.useState<"idle" | "saving" | "saved">("idle");
@@ -123,6 +133,7 @@ export function SettingsView({
       browserLocalStorageEnabled: true,
       anonymousAnalytics: false,
       googleDriveConnected: false,
+      userLocale: undefined,
     });
     window.location.reload();
   }, []);
@@ -216,6 +227,42 @@ export function SettingsView({
                     <List className="h-4 w-4" />
                     {t("settings.list")}
                   </button>
+                </div>
+              </div>
+              <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="flex min-w-0 flex-1 items-start gap-3">
+                  <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
+                    <Globe className="text-muted-foreground h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{t("settings.localization")}</p>
+                    <p className="text-muted-foreground text-xs">
+                      {t("settings.localizationDescription")}
+                    </p>
+                  </div>
+                </div>
+                <div className="shrink-0 self-end">
+                  <Select
+                    value={settings.userLocale ?? "auto"}
+                    onValueChange={(value) =>
+                      setSettings((prev) => ({
+                        ...prev,
+                        userLocale: value === "auto" ? undefined : value,
+                      }))
+                    }
+                  >
+                    <SelectTrigger className="border-input min-w-[220px]">
+                      <SelectValue placeholder={t("settings.selectLanguage")} />
+                    </SelectTrigger>
+                    <SelectContent align="end">
+                      <SelectItem value="auto">{t("settings.localeAuto")}</SelectItem>
+                      {LOCALE_OPTIONS.map((opt) => (
+                        <SelectItem key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
             </div>

@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import "../../index.css";
 import "../../i18n";
+import { applyLocaleFromSettings } from "../../i18n";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Sidebar } from "../components/dashboard/Sidebar";
@@ -76,12 +77,16 @@ function App() {
             browserLocalStorageEnabled: true,
             anonymousAnalytics: false,
             googleDriveConnected: false,
+            userLocale: undefined,
           },
     );
   }, []);
 
   React.useEffect(() => {
-    getSettings().then(setAppSettings);
+    getSettings().then((s) => {
+      setAppSettings(s);
+      applyLocaleFromSettings(s);
+    });
   }, []);
 
   // Track collection assignments: templateId -> collectionId[]
@@ -319,7 +324,10 @@ function App() {
             {view === VIEW.SETTINGS ? (
               <SettingsView
                 initialSettings={appSettings}
-                onSettingsChange={setAppSettings}
+                onSettingsChange={(s) => {
+                  setAppSettings(s);
+                  applyLocaleFromSettings(s);
+                }}
                 onExport={handleExport}
                 onAfterSave={() => {
                   setView(VIEW.DASHBOARD);

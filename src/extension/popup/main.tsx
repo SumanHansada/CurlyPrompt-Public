@@ -3,6 +3,8 @@ import ReactDOM from "react-dom/client";
 import "../../index.css";
 import "../../i18n";
 import { useTranslation } from "react-i18next";
+import { getSettings } from "@/lib/settings";
+import { applyLocaleFromSettings } from "../../i18n";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { generatePrompt } from "@/lib/promptGenerator";
@@ -41,6 +43,10 @@ function PopupApp() {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       setInjectTarget(getInjectTargetFromUrl(tabs[0]?.url));
     });
+  }, []);
+
+  React.useEffect(() => {
+    getSettings().then(applyLocaleFromSettings);
   }, []);
 
   React.useEffect(() => {

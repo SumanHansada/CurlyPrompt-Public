@@ -9,6 +9,8 @@ export interface AppSettings {
   browserLocalStorageEnabled: boolean;
   anonymousAnalytics: boolean;
   googleDriveConnected: boolean;
+  /** When set, use this locale; when undefined, use browser then system then English. */
+  userLocale: string | undefined;
 }
 
 const defaults: AppSettings = {
@@ -16,6 +18,7 @@ const defaults: AppSettings = {
   browserLocalStorageEnabled: true,
   anonymousAnalytics: false,
   googleDriveConnected: false,
+  userLocale: undefined,
 };
 
 function useChrome(): boolean {
