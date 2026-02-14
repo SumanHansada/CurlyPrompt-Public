@@ -4,6 +4,13 @@ import { Settings2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -37,20 +44,18 @@ function VariableField({
               {`{{${variable.key}}}`}
             </Badge>
           </div>
-          <ToggleGroup
-            type="single"
-            value={stringValue}
-            onValueChange={(v) => {
-              if (v) onChange(v);
-            }}
-            className="justify-start"
-          >
-            {variable.options?.map((opt) => (
-              <ToggleGroupItem key={opt} value={opt} size="sm" className="text-xs">
-                {opt}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+          <Select value={stringValue || undefined} onValueChange={(v) => onChange(v)}>
+            <SelectTrigger className="h-9 text-sm">
+              <SelectValue placeholder={`Select ${variable.label.toLowerCase()}...`} />
+            </SelectTrigger>
+            <SelectContent>
+              {variable.options?.map((opt) => (
+                <SelectItem key={opt} value={opt} className="text-sm">
+                  {opt}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       );
 
