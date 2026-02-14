@@ -1,14 +1,18 @@
+import { LIBRARY_VIEW, type LibraryView } from "./constants";
+
 const SETTINGS_KEY = "curlyprompt.settings";
 
+export type { LibraryView };
+
 export interface AppSettings {
-  libraryView: "grid" | "list";
+  libraryView: LibraryView;
   browserLocalStorageEnabled: boolean;
   anonymousAnalytics: boolean;
   googleDriveConnected: boolean;
 }
 
 const defaults: AppSettings = {
-  libraryView: "grid",
+  libraryView: LIBRARY_VIEW.GRID,
   browserLocalStorageEnabled: true,
   anonymousAnalytics: false,
   googleDriveConnected: false,

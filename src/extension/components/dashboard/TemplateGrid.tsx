@@ -3,13 +3,14 @@ import { Plus, LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { TemplateCard } from "./TemplateCard";
+import { LIBRARY_VIEW, type LibraryView } from "@/lib/constants";
 import type { Template } from "@/lib/types";
+import { TemplateCard } from "./TemplateCard";
 
 interface TemplateGridProps {
   templates: Template[];
-  viewMode: "grid" | "list";
-  onViewModeChange: (mode: "grid" | "list") => void;
+  viewMode: LibraryView;
+  onViewModeChange: (mode: LibraryView) => void;
   onEdit?: (id: string) => void;
   onCopy?: (id: string) => void;
   onDelete?: (id: string) => void;
@@ -43,21 +44,21 @@ export function TemplateGrid({
           type="single"
           value={viewMode}
           onValueChange={(v) => {
-            if (v === "grid" || v === "list") onViewModeChange(v);
+            if (v === LIBRARY_VIEW.GRID || v === LIBRARY_VIEW.LIST) onViewModeChange(v);
           }}
           className="bg-muted/50"
         >
-          <ToggleGroupItem value="grid" size="sm">
+          <ToggleGroupItem value={LIBRARY_VIEW.GRID} size="sm">
             <LayoutGrid className="h-4 w-4" />
           </ToggleGroupItem>
-          <ToggleGroupItem value="list" size="sm">
+          <ToggleGroupItem value={LIBRARY_VIEW.LIST} size="sm">
             <List className="h-4 w-4" />
           </ToggleGroupItem>
         </ToggleGroup>
       </div>
 
       {/* Grid */}
-      {viewMode === "grid" ? (
+      {viewMode === LIBRARY_VIEW.GRID ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {templates.map((tpl) => (
             <TemplateCard

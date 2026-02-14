@@ -27,7 +27,7 @@ import { useTranslation } from "react-i18next";
 import { HelpCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SettingsView } from "../components/dashboard/SettingsView";
-import { HASH, PATH, VIEW, type View } from "./constants";
+import { HASH, LIBRARY_VIEW, PATH, VIEW, type LibraryView, type View } from "./constants";
 
 function parseHash(): { view: View; editId: string | null } {
   const hash = typeof window !== "undefined" ? window.location.hash.slice(1) || "/" : "/";
@@ -66,8 +66,8 @@ function App() {
   const [activeSection, setActiveSection] = React.useState("all");
   const [activeTag, setActiveTag] = React.useState<string | null>(null);
   const [appSettings, setAppSettings] = React.useState<AppSettings | null>(null);
-  const viewMode = appSettings?.libraryView ?? "grid";
-  const setViewMode = React.useCallback((mode: "grid" | "list") => {
+  const viewMode = appSettings?.libraryView ?? LIBRARY_VIEW.GRID;
+  const setViewMode = React.useCallback((mode: LibraryView) => {
     setAppSettings((prev) =>
       prev
         ? { ...prev, libraryView: mode }

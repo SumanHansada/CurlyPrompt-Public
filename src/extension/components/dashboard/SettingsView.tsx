@@ -24,6 +24,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useTheme } from "@/components/theme-provider";
+import { LIBRARY_VIEW, type LibraryView } from "@/lib/constants";
 import { getSettings, saveSettings, type AppSettings } from "@/lib/settings";
 import { exportTemplatesAsJSON } from "@/lib/templateIO";
 import { useTemplateStore } from "@/lib/useTemplateStore";
@@ -50,7 +51,7 @@ export function SettingsView({
   const [settings, setSettings] = React.useState<AppSettings>(
     () =>
       initialSettings ?? {
-        libraryView: "grid",
+        libraryView: LIBRARY_VIEW.GRID,
         browserLocalStorageEnabled: true,
         anonymousAnalytics: false,
         googleDriveConnected: false,
@@ -83,7 +84,7 @@ export function SettingsView({
     }
   }, [settings, onSettingsChange, onAfterSave]);
 
-  const handleLibraryViewChange = React.useCallback((view: "grid" | "list") => {
+  const handleLibraryViewChange = React.useCallback((view: LibraryView) => {
     setSettings((prev) => ({ ...prev, libraryView: view }));
   }, []);
 
@@ -118,7 +119,7 @@ export function SettingsView({
       /* empty */
     }
     setSettings({
-      libraryView: "grid",
+      libraryView: LIBRARY_VIEW.GRID,
       browserLocalStorageEnabled: true,
       anonymousAnalytics: false,
       googleDriveConnected: false,
@@ -191,10 +192,10 @@ export function SettingsView({
                 <div className="border-input bg-muted/30 flex shrink-0 gap-0.5 rounded-lg border p-0.5">
                   <button
                     type="button"
-                    onClick={() => handleLibraryViewChange("grid")}
+                    onClick={() => handleLibraryViewChange(LIBRARY_VIEW.GRID)}
                     className={cn(
                       "flex h-9 min-w-[72px] items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors",
-                      settings.libraryView === "grid"
+                      settings.libraryView === LIBRARY_VIEW.GRID
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground",
                     )}
@@ -204,10 +205,10 @@ export function SettingsView({
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleLibraryViewChange("list")}
+                    onClick={() => handleLibraryViewChange(LIBRARY_VIEW.LIST)}
                     className={cn(
                       "flex h-9 min-w-[72px] items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors",
-                      settings.libraryView === "list"
+                      settings.libraryView === LIBRARY_VIEW.LIST
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground",
                     )}
