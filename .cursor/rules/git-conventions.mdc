@@ -26,6 +26,7 @@ Optional body with more detail on the approach.
 
 ## Rules
 
+- **Break down into multiple commits by type.** Do not squash unrelated changes into one commit. One logical change (or closely related set of file changes) per commit, with the appropriate type: `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`.
 - Split logically distinct changes into separate commits
 - Use **`fix:`** for bug fixes only; do not mix fixes with `feat:` or `chore:` in the same commit
 - Keep commits focused on one concern (one type per commit)
