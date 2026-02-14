@@ -1,6 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Zap, Sparkles, Bot, Copy, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ChatGptIcon, ClaudeIcon, GoogleGeminiIcon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,9 +24,9 @@ const INJECT_ICONS: Record<
   NonNullable<InjectTarget>,
   React.ComponentType<{ className?: string }>
 > = {
-  chatgpt: Zap,
-  claude: Sparkles,
-  gemini: Bot,
+  chatgpt: (props) => <HugeiconsIcon icon={ChatGptIcon} size={14} {...props} />,
+  claude: (props) => <HugeiconsIcon icon={ClaudeIcon} size={14} {...props} />,
+  gemini: (props) => <HugeiconsIcon icon={GoogleGeminiIcon} size={14} {...props} />,
 };
 
 export function InjectActions({ prompt, injectTarget, onInject }: InjectActionsProps) {
@@ -42,20 +44,20 @@ export function InjectActions({ prompt, injectTarget, onInject }: InjectActionsP
   };
 
   const disabled = !prompt.trim();
-  const injectDisabled = disabled || !injectTarget;
-  const Icon = injectTarget ? INJECT_ICONS[injectTarget] : Zap;
+  const isUnsupported = !injectTarget;
+  const Icon = injectTarget ? INJECT_ICONS[injectTarget] : Copy;
 
   return (
     <div className="flex items-center gap-2 border-t px-4 py-3">
       <Button
-        onClick={() => injectTarget && onInject(prompt)}
-        disabled={injectDisabled}
+        onClick={() => (isUnsupported ? handleCopy() : onInject(prompt))}
+        disabled={disabled}
         size="sm"
         className="bg-primary hover:bg-primary/90 flex-1 gap-1.5"
-        title={!injectTarget ? t("popup.injectUnsupported") : undefined}
+        title={isUnsupported ? t("popup.copyPromptToClipboard") : undefined}
       >
         <Icon className="h-3.5 w-3.5" />
-        {injectTarget ? t(INJECT_LABEL_KEYS[injectTarget]) : t("popup.injectUnsupported")}
+        {injectTarget ? t(INJECT_LABEL_KEYS[injectTarget]) : t("popup.copyPromptToClipboard")}
       </Button>
       <Button
         variant="outline"

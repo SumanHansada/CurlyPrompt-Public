@@ -29,6 +29,7 @@
     "injectClaude": "Inject into Claude",
     "injectGemini": "Inject into Gemini",
     "injectUnsupported": "Open ChatGPT, Claude, or Gemini to inject",
+    "copyPromptToClipboard": "Copy Prompt to Clipboard",
     "proTipTitle": "Pro Tip: Shortcuts",
     "proTipDescription": "Press Cmd + Enter to quickly inject into your last used AI tool.",
     "promptInjected": "Prompt successfully injected!"
