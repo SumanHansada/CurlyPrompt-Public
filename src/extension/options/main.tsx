@@ -19,28 +19,32 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useTemplateStore } from "@/lib/useTemplateStore";
+import { getSettings, type AppSettings } from "@/lib/settings";
 import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
 import { useTranslation } from "react-i18next";
 import { HelpCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-type View = "dashboard" | "editor";
+import { SettingsView } from "../components/dashboard/SettingsView";
+import { HASH, PATH, VIEW, type View } from "./constants";
 
 function parseHash(): { view: View; editId: string | null } {
   const hash = typeof window !== "undefined" ? window.location.hash.slice(1) || "/" : "/";
   const parts = hash.split("/").filter(Boolean);
-  if (parts[0] === "edit") return { view: "editor", editId: parts[1] ?? null };
-  return { view: "dashboard", editId: null };
+  if (parts[0] === PATH.SETTINGS) return { view: VIEW.SETTINGS, editId: null };
+  if (parts[0] === PATH.EDIT) return { view: VIEW.EDITOR, editId: parts[1] ?? null };
+  return { view: VIEW.DASHBOARD, editId: null };
 }
 
 function updateHash(view: View, editId: string | null) {
   if (typeof window === "undefined") return;
-  if (view === "editor") {
-    window.location.hash = editId ? `#/edit/${editId}` : "#/edit";
+  if (view === VIEW.EDITOR) {
+    window.location.hash = editId ? `${HASH.EDIT}/${editId}` : HASH.EDIT;
+  } else if (view === VIEW.SETTINGS) {
+    window.location.hash = HASH.SETTINGS;
   } else {
-    window.location.hash = "#/";
+    window.location.hash = HASH.DASHBOARD;
   }
 }
 
@@ -54,14 +58,31 @@ function App() {
   React.useEffect(() => {
     if (loading) return;
     const { editId, view: hashView } = parseHash();
-    if (hashView === "editor" && editId) {
+    if (hashView === VIEW.EDITOR && editId) {
       setEditingTemplate(templates.find((t) => t.id === editId) ?? null);
     }
   }, [loading, templates]);
   const [searchQuery, setSearchQuery] = React.useState("");
   const [activeSection, setActiveSection] = React.useState("all");
   const [activeTag, setActiveTag] = React.useState<string | null>(null);
-  const [viewMode, setViewMode] = React.useState<"grid" | "list">("grid");
+  const [appSettings, setAppSettings] = React.useState<AppSettings | null>(null);
+  const viewMode = appSettings?.libraryView ?? "grid";
+  const setViewMode = React.useCallback((mode: "grid" | "list") => {
+    setAppSettings((prev) =>
+      prev
+        ? { ...prev, libraryView: mode }
+        : {
+            libraryView: mode,
+            browserLocalStorageEnabled: true,
+            anonymousAnalytics: false,
+            googleDriveConnected: false,
+          },
+    );
+  }, []);
+
+  React.useEffect(() => {
+    getSettings().then(setAppSettings);
+  }, []);
 
   // Track collection assignments: templateId -> collectionId[]
   const [collectionMap, setCollectionMap] = React.useState<Record<string, string[]>>({});
@@ -141,7 +162,11 @@ function App() {
     const onHashChange = () => {
       const { view: nextView, editId } = parseHash();
       setView(nextView);
-      setEditingTemplate(editId ? (templates.find((t) => t.id === editId) ?? null) : null);
+      setEditingTemplate(
+        nextView === VIEW.EDITOR && editId
+          ? (templates.find((t) => t.id === editId) ?? null)
+          : null,
+      );
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -151,24 +176,24 @@ function App() {
     (id: string) => {
       const t = templates.find((tpl) => tpl.id === id) ?? null;
       setEditingTemplate(t);
-      setView("editor");
-      updateHash("editor", id);
+      setView(VIEW.EDITOR);
+      updateHash(VIEW.EDITOR, id);
     },
     [templates],
   );
 
   const handleCreateNew = React.useCallback(() => {
     setEditingTemplate(null);
-    setView("editor");
-    updateHash("editor", null);
+    setView(VIEW.EDITOR);
+    updateHash(VIEW.EDITOR, null);
   }, []);
 
   const handleSave = React.useCallback(
     (updated: Template) => {
       saveTemplate(updated, editingTemplate);
-      setView("dashboard");
+      setView(VIEW.DASHBOARD);
       setEditingTemplate(null);
-      updateHash("dashboard", null);
+      updateHash(VIEW.DASHBOARD, null);
     },
     [saveTemplate, editingTemplate],
   );
@@ -242,7 +267,7 @@ function App() {
   useKeyboardShortcuts(
     React.useMemo(
       () =>
-        view === "dashboard"
+        view === VIEW.DASHBOARD
           ? {
               "mod+n": handleCreateNew,
             }
@@ -271,10 +296,10 @@ function App() {
             onSectionChange={(id) => {
               setActiveSection(id);
               setActiveTag(null);
-              if (view === "editor") {
-                setView("dashboard");
+              if (view === VIEW.EDITOR || view === VIEW.SETTINGS) {
+                setView(VIEW.DASHBOARD);
                 setEditingTemplate(null);
-                updateHash("dashboard", null);
+                updateHash(VIEW.DASHBOARD, null);
               }
             }}
             onTagClick={handleTagClick}
@@ -283,18 +308,33 @@ function App() {
             collections={collections}
             onCreateCollection={handleCreateCollection}
             onDeleteCollection={handleDeleteCollection}
+            onOpenSettings={() => {
+              setView(VIEW.SETTINGS);
+              updateHash(VIEW.SETTINGS, null);
+            }}
+            settingsActive={view === VIEW.SETTINGS}
           />
 
           <div className="flex flex-1 flex-col overflow-hidden">
-            {view === "editor" ? (
+            {view === VIEW.SETTINGS ? (
+              <SettingsView
+                initialSettings={appSettings}
+                onSettingsChange={setAppSettings}
+                onExport={handleExport}
+                onAfterSave={() => {
+                  setView(VIEW.DASHBOARD);
+                  updateHash(VIEW.DASHBOARD, null);
+                }}
+              />
+            ) : view === VIEW.EDITOR ? (
               <TemplateEditorView
                 template={editingTemplate}
                 versions={editingTemplate ? getVersions(editingTemplate.id) : []}
                 onSave={handleSave}
                 onCancel={() => {
-                  setView("dashboard");
+                  setView(VIEW.DASHBOARD);
                   setEditingTemplate(null);
-                  updateHash("dashboard", null);
+                  updateHash(VIEW.DASHBOARD, null);
                 }}
               />
             ) : (

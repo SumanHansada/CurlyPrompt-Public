@@ -19,6 +19,12 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return;
   }
 
+  if (message.type === "OPEN_SETTINGS") {
+    const url = chrome.runtime.getURL("dist/extension/index.html#/settings");
+    chrome.tabs.create({ url });
+    return;
+  }
+
   if (message.type === "INJECT_PROMPT") {
     const { prompt } = message as { prompt: string };
 

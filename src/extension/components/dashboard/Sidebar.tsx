@@ -56,6 +56,8 @@ interface SidebarProps {
   collections?: Array<{ id: string; label: string }>;
   onCreateCollection?: (label: string) => void;
   onDeleteCollection?: (id: string) => void;
+  onOpenSettings?: () => void;
+  settingsActive?: boolean;
   className?: string;
 }
 
@@ -68,6 +70,8 @@ export function Sidebar({
   collections = [],
   onCreateCollection,
   onDeleteCollection,
+  onOpenSettings,
+  settingsActive = false,
   className,
 }: SidebarProps) {
   const { t } = useTranslation();
@@ -345,8 +349,10 @@ export function Sidebar({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="h-7 w-7"
+            className={cn("h-7 w-7", settingsActive && "bg-primary/10 text-primary")}
             aria-label={t("dashboard.settings")}
+            aria-current={settingsActive ? "page" : undefined}
+            onClick={onOpenSettings}
           >
             <Settings className="h-3.5 w-3.5" />
           </Button>

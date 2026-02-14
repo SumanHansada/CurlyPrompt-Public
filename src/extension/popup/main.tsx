@@ -103,11 +103,17 @@ function PopupApp() {
     }
   }, []);
 
+  const handleOpenSettings = React.useCallback(() => {
+    if (chrome?.runtime?.sendMessage) {
+      chrome.runtime.sendMessage({ type: "OPEN_SETTINGS" });
+    }
+  }, []);
+
   return (
     <ThemeProvider defaultTheme="dark">
       <TooltipProvider>
         <div className="bg-background text-foreground relative flex min-h-0 w-full max-w-full min-w-[280px] flex-1 flex-col overflow-auto">
-          <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenTemplates} />
+          <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenSettings} />
 
           <TemplateSelector
             templates={templates}
