@@ -50,9 +50,11 @@ CurlyPrompt/
 │   │   └── __tests__/          # Unit tests
 │   └── extension/
 │       ├── background.ts       # MV3 service worker
-│       ├── content-chatgpt.ts  # ChatGPT content script
-│       ├── popup/main.tsx      # Popup UI entry
-│       ├── options/main.tsx    # Dashboard/editor UI entry
+│       ├── content-script.ts   # Content script (ChatGPT, Claude, Gemini)
+│       ├── popup/main.tsx      # Popup/side panel UI entry
+│       ├── options/
+│       │   ├── main.tsx        # Dashboard/editor/settings UI entry
+│       │   └── constants.ts    # View types, hash routes, path segments
 │       └── components/
 │           ├── shared/         # Logo, ThemeToggle
 │           ├── popup/          # PopupHeader, TemplateSelector, VariableForm, etc.
@@ -139,8 +141,8 @@ This runs `vite build` (output into `extension/dist/`) and copies generated asse
 - **Popup** (`popup.html`): Overlay triggered by clicking the extension icon. Select a template, fill variables, preview and inject the prompt.
 - **Dashboard** (`index.html`): Full-page tab with sidebar navigation, template library, collections, drag-and-drop organization, and search.
 - **Editor**: Template editing with `{{variable}}` syntax highlighting, variable config panel, live preview, multi-prompt generation for select variables with multiple options.
-- **Background** (`background.ts`): Service worker handling `OPEN_DASHBOARD` and `INJECT_PROMPT` messages.
-- **Content Script** (`content-chatgpt.ts`): Injects prompts into ChatGPT's input field.
+- **Background** (`background.ts`): Service worker handling `OPEN_DASHBOARD`, `OPEN_SETTINGS`, and `INJECT_PROMPT` messages.
+- **Content Script** (`content-script.ts`): Injects prompts into ChatGPT, Claude, and Gemini (contenteditable/textarea).
 
 ### Placeholder Syntax
 
@@ -158,7 +160,7 @@ Variables are auto-detected, rendered as form fields, and support types: text, t
 ### Injection
 
 - Background worker receives `INJECT_PROMPT` messages and uses `chrome.scripting.executeScript` to post the prompt into the active tab.
-- ChatGPT content script (`content-chatgpt.ts`) listens for `window.postMessage` events and writes the prompt into ChatGPT's textarea.
+- Content script (`content-script.ts`) listens for `window.postMessage` events and writes the prompt into the active AI site's input (ChatGPT, Claude, Gemini).
 - UI controls for "Insert into ChatGPT" and "Copy Prompt" are wired in the popup.
 
 ### Storage Providers
@@ -169,23 +171,27 @@ Variables are auto-detected, rendered as form fields, and support types: text, t
 
 ---
 
-## Current Status
+## Progress till now
 
 ### Done
 
 - [x] Chrome extension MV3 scaffold (manifest, background worker, content script)
+- [x] **Side panel** UI (extension opens in side panel; responsive layout)
 - [x] Template editor with `{{variable}}` placeholder syntax and auto-detection
-- [x] Variable config panel (type, label, default value, options)
+- [x] Variable config panel (type, label, default value, options); select variables use dropdown (Select)
 - [x] Live preview of generated prompt
 - [x] Multi-prompt generation for select variables with multiple options
-- [x] Popup overlay with template selector, variable form, and inject/copy actions
+- [x] Popup/side panel with **searchable template combobox**, variable form, and inject/copy actions
+- [x] **Contextual inject button** by site (ChatGPT / Claude / Gemini label + icon; Hugeicons); unsupported sites show "Copy Prompt to Clipboard"
 - [x] Full-page dashboard with sidebar, template grid, search, and collections
 - [x] Drag-and-drop templates into collections
 - [x] Delete templates from cards
 - [x] Resizable preview panel
 - [x] Light/dark theme with system detection
-- [x] shadcn/ui component library (Button, Input, Card, Select, Badge, Dialog, etc.)
-- [x] ChatGPT content script injection plumbing
+- [x] shadcn/ui component library (Button, Input, Card, Select, Badge, Dialog, Switch, Combobox, etc.)
+- [x] **Single content script** for ChatGPT, Claude, Gemini (contenteditable/textarea); chrome:// URL guard in background for inject
+- [x] **Settings page** (General, Sync & Storage, Privacy & Data); Save Settings; toast + redirect; Browser Local Storage warning; Google Drive Connect UI
+- [x] **Options constants** (View, VIEW, HASH, PATH in `src/extension/options/constants.ts`)
 - [x] `LocalStorageProvider` with `chrome.storage.local`
 - [x] Prettier + Tailwind plugin for code formatting
 - [x] Unit tests (templateParser, promptGenerator, utils)
@@ -198,11 +204,11 @@ Variables are auto-detected, rendered as form fields, and support types: text, t
 
 - [x] Wire real template persistence (chrome.storage.local + localStorage fallback)
 - [ ] Google Drive storage provider (cross-device sync)
-- [ ] Content scripts for Claude and Gemini (host permissions already declared)
+- [x] Content script supports ChatGPT, Claude, Gemini (single entry; URL detection)
 - [x] Template version history (last 20 per template, restore from editor)
 - [x] Template import/export (JSON)
 - [x] Keyboard shortcuts (Cmd/Ctrl+S save, Cmd/Ctrl+N new, Escape cancel)
-- [ ] Extension options/settings page
+- [x] Extension settings (dashboard view; open via popup Settings icon → OPEN_SETTINGS)
 - [ ] Public prompt library web platform (`curlyprompt.app`)
 - [ ] Template sharing, search, categories, marketplace
 
