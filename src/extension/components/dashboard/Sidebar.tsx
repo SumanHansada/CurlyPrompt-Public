@@ -116,7 +116,10 @@ export function Sidebar({
 
   return (
     <aside
-      className={cn("bg-card flex h-full w-[220px] shrink-0 flex-col border-r", className)}
+      className={cn(
+        "bg-card flex h-screen min-h-0 w-[220px] shrink-0 flex-col border-r",
+        className,
+      )}
       aria-label={t("dashboard.navLabel")}
     >
       {/* Logo */}
@@ -331,7 +334,7 @@ export function Sidebar({
 
       {/* User profile */}
       <div
-        className="mt-auto border-t px-3 py-3"
+        className="mt-auto min-h-16 border-t px-3 py-4"
         role="region"
         aria-label={t("dashboard.userProfile")}
       >

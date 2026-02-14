@@ -108,6 +108,11 @@
   * {
     border-color: hsl(var(--border));
   }
+  html,
+  body,
+  #app-root {
+    height: 100%;
+  }
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
