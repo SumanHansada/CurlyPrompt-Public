@@ -122,6 +122,16 @@
     "localizationDescription": "拡張機能の表示言語を選択します。",
     "localeAuto": "自動（ブラウザ／システム）",
     "selectLanguage": "言語を選択",
+    "globalUserVariables": "グローバルユーザー変数",
+    "globalUserVariablesDescription": "一度定義して全テンプレートで使用。例: {{default_tone}}, {{brand_voice}}, {{company_name}}。",
+    "addVariable": "追加",
+    "addGlobalVariable": "グローバル変数を追加",
+    "addGlobalVariableDescription": "全テンプレートで使用する変数を作成します。",
+    "variableKey": "変数キー",
+    "variableValue": "値",
+    "variableValuePlaceholder": "値を入力...",
+    "saveVariable": "保存",
+    "variableSaved": "変数を保存しました。",
     "syncAndStorage": "Sync & Storage",
     "syncAndStorageDescription": "Sync templates across your Chrome browsers.",
     "googleDriveAutoSync": "Google Drive Auto Sync",
@@ -141,10 +151,6 @@
     "clearAllLocalData": "Clear All Local Data",
     "lastSynced": "Last synced",
     "syncNow": "Sync Now",
-    "defaultOn": "Default on",
-    "active": "Active",
-    "backToDashboard": "Back to Dashboard",
-    "documentation": "Documentation",
-    "needHelp": "Need help with setup?"
+    "active": "Active"
   }
 }

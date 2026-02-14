@@ -122,6 +122,16 @@
     "localizationDescription": "Escolha o idioma da extensão.",
     "localeAuto": "Auto (navegador / sistema)",
     "selectLanguage": "Selecionar idioma",
+    "globalUserVariables": "Variáveis globais do usuário",
+    "globalUserVariablesDescription": "Defina uma vez, use em todos os modelos. Ex: {{default_tone}}, {{brand_voice}}, {{company_name}}.",
+    "addVariable": "Adicionar",
+    "addGlobalVariable": "Adicionar variável global",
+    "addGlobalVariableDescription": "Crie uma variável para usar em todos os modelos.",
+    "variableKey": "Chave da variável",
+    "variableValue": "Valor",
+    "variableValuePlaceholder": "Digite o valor...",
+    "saveVariable": "Salvar",
+    "variableSaved": "Variável salva.",
     "syncAndStorage": "Sync & Storage",
     "syncAndStorageDescription": "Sync templates across your Chrome browsers.",
     "googleDriveAutoSync": "Google Drive Auto Sync",
@@ -141,10 +151,6 @@
     "clearAllLocalData": "Clear All Local Data",
     "lastSynced": "Last synced",
     "syncNow": "Sync Now",
-    "defaultOn": "Default on",
-    "active": "Active",
-    "backToDashboard": "Back to Dashboard",
-    "documentation": "Documentation",
-    "needHelp": "Need help with setup?"
+    "active": "Active"
   }
 }

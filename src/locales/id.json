@@ -122,6 +122,16 @@
     "localizationDescription": "Pilih bahasa ekstensi.",
     "localeAuto": "Otomatis (browser / sistem)",
     "selectLanguage": "Pilih bahasa",
+    "globalUserVariables": "Variabel pengguna global",
+    "globalUserVariablesDescription": "Tentukan sekali, gunakan di semua templat. Mis: {{default_tone}}, {{brand_voice}}, {{company_name}}.",
+    "addVariable": "Tambah",
+    "addGlobalVariable": "Tambah variabel global",
+    "addGlobalVariableDescription": "Buat variabel untuk digunakan di semua templat.",
+    "variableKey": "Kunci variabel",
+    "variableValue": "Nilai",
+    "variableValuePlaceholder": "Masukkan nilai...",
+    "saveVariable": "Simpan",
+    "variableSaved": "Variabel disimpan.",
     "syncAndStorage": "Sync & Storage",
     "syncAndStorageDescription": "Sync templates across your Chrome browsers.",
     "googleDriveAutoSync": "Google Drive Auto Sync",
@@ -141,10 +151,6 @@
     "clearAllLocalData": "Clear All Local Data",
     "lastSynced": "Last synced",
     "syncNow": "Sync Now",
-    "defaultOn": "Default on",
-    "active": "Active",
-    "backToDashboard": "Back to Dashboard",
-    "documentation": "Documentation",
-    "needHelp": "Need help with setup?"
+    "active": "Active"
   }
 }
