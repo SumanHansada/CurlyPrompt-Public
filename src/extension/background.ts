@@ -23,8 +23,12 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     const { prompt } = message as { prompt: string };
 
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      const tabId = tabs[0]?.id;
-      if (!tabId) return;
+      const tab = tabs[0];
+      const tabId = tab?.id;
+      const url = tab?.url;
+      if (!tabId || !url) return;
+      // Scripting is not allowed on chrome://, edge://, or other restricted URLs
+      if (!url.startsWith("http://") && !url.startsWith("https://")) return;
 
       chrome.scripting.executeScript({
         target: { tabId },
