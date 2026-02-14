@@ -5,6 +5,15 @@ alwaysApply: true
 
 # Git Conventions
 
+## ⚠️ Multiple commits by type (required)
+
+**Before committing:** Split your work into **separate commits by type**. One type per commit. Do **not** put unrelated changes in a single commit.
+
+- **Wrong:** One commit mixing `feat:` (new feature) + `refactor:` (constants) + `chore:` (UI tidy).
+- **Right:** Commit 1 `refactor: ...`, Commit 2 `feat: ...`, Commit 3 `chore: ...` (each with only the files/lines for that concern).
+
+When in doubt, make **more, smaller commits** rather than one big one.
+
 ## Commit Message Format
 
 Use conventional commits with lowercase type prefix:
@@ -27,9 +36,9 @@ Optional body with more detail on the approach.
 ## Rules
 
 - **Break down into multiple commits by type.** Do not squash unrelated changes into one commit. One logical change (or closely related set of file changes) per commit, with the appropriate type: `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`.
-- Split logically distinct changes into separate commits
-- Use **`fix:`** for bug fixes only; do not mix fixes with `feat:` or `chore:` in the same commit
-- Keep commits focused on one concern (one type per commit)
-- Body explains "why", not just "what"
-- No secrets or `.env` files in commits
-- Format code with `npm run format` before committing
+- Split logically distinct changes into separate commits.
+- Use **`fix:`** for bug fixes only; do not mix fixes with `feat:` or `chore:` in the same commit.
+- Keep commits focused on one concern (one type per commit).
+- Body explains "why", not just "what".
+- No secrets or `.env` files in commits.
+- Format code with `npm run format` before committing.
