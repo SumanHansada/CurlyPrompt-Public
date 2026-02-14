@@ -13,6 +13,8 @@
     "version": "Extension v{{version}}",
     "activeTemplate": "Active Template",
     "selectTemplate": "Select a template...",
+    "searchTemplate": "Search templates...",
+    "noTemplatesFound": "No templates found.",
     "configureVariables": "Configure Variables",
     "variablesDetected_one": "{{count}} variable detected",
     "variablesDetected_other": "{{count}} variables detected",
@@ -25,6 +27,8 @@
     "promptPlaceholder": "Configure variables to generate a prompt preview...",
     "injectChatGPT": "Inject into ChatGPT",
     "injectClaude": "Inject into Claude",
+    "injectGemini": "Inject into Gemini",
+    "injectUnsupported": "Open ChatGPT, Claude, or Gemini to inject",
     "proTipTitle": "Pro Tip: Shortcuts",
     "proTipDescription": "Press Cmd + Enter to quickly inject into your last used AI tool.",
     "promptInjected": "Prompt successfully injected!"

@@ -11,9 +11,22 @@ import { PopupHeader } from "../components/popup/PopupHeader";
 import { TemplateSelector } from "../components/popup/TemplateSelector";
 import { VariableForm } from "../components/popup/VariableForm";
 import { LivePromptPreview } from "../components/popup/LivePromptPreview";
-import { InjectActions } from "../components/popup/InjectActions";
+import { InjectActions, type InjectTarget } from "../components/popup/InjectActions";
 import { ProTip } from "../components/popup/ProTip";
 import { SuccessToast } from "../components/popup/SuccessToast";
+
+function getInjectTargetFromUrl(url: string | undefined): InjectTarget {
+  if (!url) return null;
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    if (host.includes("chatgpt.com") || host.includes("openai.com")) return "chatgpt";
+    if (host.includes("claude.ai")) return "claude";
+    if (host.includes("gemini.google.com")) return "gemini";
+  } catch {
+    // ignore
+  }
+  return null;
+}
 
 function PopupApp() {
   const { t } = useTranslation();
@@ -21,6 +34,14 @@ function PopupApp() {
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [values, setValues] = React.useState<Record<string, unknown>>({});
   const [toastVisible, setToastVisible] = React.useState(false);
+  const [injectTarget, setInjectTarget] = React.useState<InjectTarget>(null);
+
+  React.useEffect(() => {
+    if (typeof chrome?.tabs?.query !== "function") return;
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      setInjectTarget(getInjectTargetFromUrl(tabs[0]?.url));
+    });
+  }, []);
 
   // Auto-select first template once loaded
   React.useEffect(() => {
@@ -48,7 +69,10 @@ function PopupApp() {
     setValues((prev) => ({ ...prev, [key]: value }));
   }, []);
 
-  const handleInject = React.useCallback(() => {
+  const handleInject = React.useCallback((promptToInject: string) => {
+    if (chrome?.runtime?.sendMessage && promptToInject.trim()) {
+      chrome.runtime.sendMessage({ type: "INJECT_PROMPT", prompt: promptToInject });
+    }
     setToastVisible(true);
     setTimeout(() => setToastVisible(false), 3000);
   }, []);
@@ -62,7 +86,7 @@ function PopupApp() {
   return (
     <ThemeProvider defaultTheme="dark">
       <TooltipProvider>
-        <div className="bg-background text-foreground relative flex w-[420px] flex-col overflow-hidden">
+        <div className="bg-background text-foreground relative flex min-h-0 w-full max-w-full min-w-[280px] flex-1 flex-col overflow-auto">
           <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenTemplates} />
 
           <TemplateSelector
@@ -81,11 +105,7 @@ function PopupApp() {
 
               <LivePromptPreview prompt={prompt} />
 
-              <InjectActions
-                prompt={prompt}
-                onInjectChatGPT={handleInject}
-                onInjectClaude={handleInject}
-              />
+              <InjectActions prompt={prompt} injectTarget={injectTarget} onInject={handleInject} />
             </>
           )}
 
