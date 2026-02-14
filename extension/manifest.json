@@ -4,19 +4,17 @@
   "description": "Build reusable prompt templates with variables and inject them into AI tools like ChatGPT.",
   "version": "0.1.0",
   "action": {
-    "default_title": "CurlyPrompt",
-    "default_popup": "dist/extension/popup.html"
+    "default_title": "CurlyPrompt"
+  },
+  "side_panel": {
+    "default_path": "dist/extension/popup.html"
   },
   "options_page": "dist/extension/index.html",
   "background": {
     "service_worker": "dist/background.js",
     "type": "module"
   },
-  "permissions": [
-    "storage",
-    "activeTab",
-    "scripting"
-  ],
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
   "host_permissions": [
     "https://chat.openai.com/*",
     "https://claude.ai/*",
@@ -35,4 +33,3 @@
     }
   ]
 }
-

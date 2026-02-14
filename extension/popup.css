@@ -1,15 +1,23 @@
-/* Temporary minimal styling for the popup until Tailwind + shadcn/ui are wired up. */
+/* Side panel layout: fill viewport and allow user-resized width. */
 
 html,
 body {
   margin: 0;
   padding: 0;
+  height: 100%;
+  width: 100%;
 }
 
 body {
-  min-width: 320px;
-  max-width: 480px;
+  min-width: 280px;
   background: #0b1120;
   color: #e5e7eb;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  min-width: 0;
 }
 

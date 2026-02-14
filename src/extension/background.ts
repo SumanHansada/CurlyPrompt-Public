@@ -1,7 +1,9 @@
 // MV3 background service worker.
-// - The popup appears as an overlay when clicking the extension icon (via manifest default_popup).
-// - Clicking "Templates" in the popup opens the full-page dashboard.
+// - Clicking the extension icon opens the side panel (setPanelBehavior).
+// - Clicking "Templates" in the side panel opens the full-page dashboard.
 // - Handles messages from the UI to inject prompts into AI sites.
+
+chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!message || typeof message !== "object") return;
