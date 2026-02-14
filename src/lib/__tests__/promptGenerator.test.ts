@@ -105,6 +105,26 @@ describe("generatePrompt", () => {
     expect(generatePrompt(tpl, vars, { show: "yes", name: "World" })).toBe("Hello World");
     expect(generatePrompt(tpl, vars, { name: "World" })).toBe("");
   });
+
+  it("resolves system variables (current_date, timezone, etc.)", () => {
+    const tpl = "Today is {{current_date}}. Year: {{current_year}}. Platform: {{platform}}.";
+    const result = generatePrompt(tpl, [], {});
+    expect(result).toMatch(/Today is \d{4}-\d{2}-\d{2}\./);
+    expect(result).toMatch(/Year: \d{4}\./);
+    expect(result).toContain("Platform:");
+  });
+
+  it("resolves global user variables from options", () => {
+    const tpl = "Write in {{default_tone}} tone for {{company_name}}.";
+    const options = {
+      globalUserVariables: {
+        default_tone: "Professional",
+        company_name: "Acme Inc",
+      },
+    };
+    const result = generatePrompt(tpl, [], {}, options);
+    expect(result).toBe("Write in Professional tone for Acme Inc.");
+  });
 });
 
 describe("generateMultiplePrompts", () => {

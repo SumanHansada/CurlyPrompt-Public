@@ -78,6 +78,7 @@ function App() {
             anonymousAnalytics: false,
             googleDriveConnected: false,
             userLocale: undefined,
+            globalUserVariables: {},
           },
     );
   }, []);
@@ -320,7 +321,7 @@ function App() {
             settingsActive={view === VIEW.SETTINGS}
           />
 
-          <div className="flex flex-1 flex-col overflow-hidden">
+          <div className="flex h-screen min-h-0 flex-1 flex-col overflow-hidden">
             {view === VIEW.SETTINGS ? (
               <SettingsView
                 initialSettings={appSettings}
@@ -344,6 +345,7 @@ function App() {
                   setEditingTemplate(null);
                   updateHash(VIEW.DASHBOARD, null);
                 }}
+                globalUserVariables={appSettings?.globalUserVariables}
               />
             ) : (
               <>

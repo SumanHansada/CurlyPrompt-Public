@@ -1,5 +1,8 @@
 import type { VariableConfig } from "./types";
 import { findConditionalTokens } from "./conditionals";
+import { resolveSystemVariable, isSystemVariable } from "./systemVariables";
+import { getGlobalValuesFromSettings } from "./globalUserVariables";
+import type { GlobalUserVariables } from "./settings";
 
 function isTruthy(value: unknown): boolean {
   if (value === undefined || value === null) return false;
@@ -63,18 +66,25 @@ function resolveConditionals(template: string, getValue: (key: string) => unknow
   return result;
 }
 
+export interface GeneratePromptOptions {
+  /** Global user variables from settings ({{default_tone}}, {{brand_voice}}, etc.). */
+  globalUserVariables?: GlobalUserVariables;
+}
+
 /**
  * Generate a prompt from a template, variable configs, and user-provided values.
  *
  * - Placeholders use `{{key}}` syntax.
+ * - System variables auto-resolve: {{current_date}}, {{current_year}}, {{timezone}}, etc.
+ * - Global user variables from settings: {{default_tone}}, {{brand_voice}}, {{company_name}}, {{bio}}
  * - Conditionals: {{#if var}}...{{else}}...{{else if var}}...{{/if}}
- * - If a value is missing, falls back to the variable's defaultValue if present.
- * - Otherwise, replaces with an empty string.
+ * - Resolution order: values > defaults > globalUserVariables > systemVariables
  */
 export function generatePrompt(
   template: string,
   variables: VariableConfig[],
   values: Record<string, unknown>,
+  options?: GeneratePromptOptions,
 ): string {
   if (!template) return "";
 
@@ -85,6 +95,10 @@ export function generatePrompt(
     }
   }
 
+  const globalValues = options?.globalUserVariables
+    ? getGlobalValuesFromSettings(options.globalUserVariables)
+    : {};
+
   const getValue = (key: string): unknown => {
     const v = values[key];
     if (v !== undefined && v !== null && String(v).length > 0) return v;
@@ -92,6 +106,8 @@ export function generatePrompt(
       const d = defaults.get(key);
       return d === undefined || d === null ? "" : d;
     }
+    if (key in globalValues) return String(globalValues[key]);
+    if (isSystemVariable(key)) return resolveSystemVariable(key);
     return "";
   };
 
@@ -110,6 +126,8 @@ export function generatePrompt(
       const def = defaults.get(key);
       return def === undefined || def === null ? "" : String(def);
     }
+    if (key in globalValues) return String(globalValues[key]);
+    if (isSystemVariable(key)) return resolveSystemVariable(key);
     return "";
   });
 }
@@ -129,6 +147,7 @@ export function generateMultiplePrompts(
   template: string,
   variables: VariableConfig[],
   values: Record<string, unknown>,
+  options?: GeneratePromptOptions,
 ): MultiPromptResult[] {
   if (!template) return [];
 
@@ -142,7 +161,7 @@ export function generateMultiplePrompts(
   for (const sv of selectVars) {
     for (const option of sv.options!) {
       const overrides = { ...values, [sv.key]: option };
-      const prompt = generatePrompt(template, variables, overrides);
+      const prompt = generatePrompt(template, variables, overrides, options);
       results.push({
         label: `${sv.label}: ${option}`,
         prompt,

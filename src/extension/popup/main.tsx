@@ -37,6 +37,9 @@ function PopupApp() {
   const [values, setValues] = React.useState<Record<string, unknown>>({});
   const [toastVisible, setToastVisible] = React.useState(false);
   const [injectTarget, setInjectTarget] = React.useState<InjectTarget>(null);
+  const [settings, setSettings] = React.useState<Awaited<ReturnType<typeof getSettings>> | null>(
+    null,
+  );
 
   const refreshInjectTarget = React.useCallback(() => {
     if (typeof chrome?.tabs?.query !== "function") return;
@@ -46,7 +49,10 @@ function PopupApp() {
   }, []);
 
   React.useEffect(() => {
-    getSettings().then(applyLocaleFromSettings);
+    getSettings().then((s) => {
+      applyLocaleFromSettings(s);
+      setSettings(s);
+    });
   }, []);
 
   React.useEffect(() => {
@@ -83,8 +89,11 @@ function PopupApp() {
 
   const prompt = React.useMemo(() => {
     if (!selectedTemplate) return "";
-    return generatePrompt(selectedTemplate.template, selectedTemplate.variables, values);
-  }, [selectedTemplate, values]);
+    const options = settings?.globalUserVariables
+      ? { globalUserVariables: settings.globalUserVariables }
+      : undefined;
+    return generatePrompt(selectedTemplate.template, selectedTemplate.variables, values, options);
+  }, [selectedTemplate, values, settings]);
 
   const handleSelectTemplate = React.useCallback((id: string) => {
     setSelectedId(id);

@@ -4,6 +4,9 @@ const SETTINGS_KEY = "curlyprompt.settings";
 
 export type { LibraryView };
 
+/** Global user variables: key-value pairs for use in templates ({{default_tone}}, {{brand_voice}}, etc.). */
+export type GlobalUserVariables = Record<string, string>;
+
 export interface AppSettings {
   libraryView: LibraryView;
   browserLocalStorageEnabled: boolean;
@@ -11,6 +14,8 @@ export interface AppSettings {
   googleDriveConnected: boolean;
   /** When set, use this locale; when undefined, use browser then system then English. */
   userLocale: string | undefined;
+  /** Global user variables used in templates. Keys: default_tone, brand_voice, company_name, etc. */
+  globalUserVariables: GlobalUserVariables;
 }
 
 const defaults: AppSettings = {
@@ -19,6 +24,7 @@ const defaults: AppSettings = {
   anonymousAnalytics: false,
   googleDriveConnected: false,
   userLocale: undefined,
+  globalUserVariables: {},
 };
 
 function useChrome(): boolean {
@@ -34,13 +40,19 @@ export async function getSettings(): Promise<AppSettings> {
           return;
         }
         const raw = items[SETTINGS_KEY];
-        resolve(raw ? { ...defaults, ...raw } : { ...defaults });
+        const merged = raw ? { ...defaults, ...raw } : { ...defaults };
+        merged.globalUserVariables = merged.globalUserVariables ?? {};
+        resolve(merged);
       });
     });
   }
   try {
     const raw = window.localStorage.getItem(SETTINGS_KEY);
-    if (raw) return { ...defaults, ...JSON.parse(raw) };
+    if (raw) {
+      const merged = { ...defaults, ...JSON.parse(raw) };
+      merged.globalUserVariables = merged.globalUserVariables ?? {};
+      return merged;
+    }
   } catch {
     /* empty */
   }
@@ -50,6 +62,9 @@ export async function getSettings(): Promise<AppSettings> {
 export async function saveSettings(settings: Partial<AppSettings>): Promise<void> {
   const current = await getSettings();
   const next: AppSettings = { ...current, ...settings };
+  if (!next.globalUserVariables || typeof next.globalUserVariables !== "object") {
+    next.globalUserVariables = {};
+  }
   if (useChrome()) {
     return new Promise((resolve, reject) => {
       chrome.storage.local.set({ [SETTINGS_KEY]: next }, () => {

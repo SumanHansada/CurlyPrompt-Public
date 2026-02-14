@@ -9,13 +9,18 @@ import { AutoSaveIndicator } from "./AutoSaveIndicator";
 import { parseVariables } from "@/lib/templateParser";
 import { generatePrompt, generateMultiplePrompts } from "@/lib/promptGenerator";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
+import { isSystemVariable } from "@/lib/systemVariables";
+import { isGlobalUserVariable } from "@/lib/globalUserVariables";
 import type { Template, TemplateVersion, VariableConfig } from "@/lib/types";
+import type { GlobalUserVariables } from "@/lib/settings";
 
 interface TemplateEditorViewProps {
   template: Template | null;
   versions?: TemplateVersion[];
   onSave: (template: Template) => void;
   onCancel: () => void;
+  /** Global user variables from settings for prompt preview. */
+  globalUserVariables?: GlobalUserVariables;
 }
 
 export function TemplateEditorView({
@@ -23,6 +28,7 @@ export function TemplateEditorView({
   versions = [],
   onSave,
   onCancel,
+  globalUserVariables,
 }: TemplateEditorViewProps) {
   const { t } = useTranslation();
   const isNew = !template;
@@ -32,8 +38,13 @@ export function TemplateEditorView({
   const [variables, setVariables] = React.useState<VariableConfig[]>(template?.variables ?? []);
   const [lastSaved, setLastSaved] = React.useState<Date | null>(isNew ? null : new Date());
 
-  // Auto-detect variables from template text
-  const detectedKeys = React.useMemo(() => parseVariables(templateText), [templateText]);
+  const globalVars = globalUserVariables ?? {};
+
+  // Auto-detect variables from template text (exclude system and global vars - they auto-resolve)
+  const detectedKeys = React.useMemo(() => {
+    const keys = parseVariables(templateText);
+    return keys.filter((k) => !isSystemVariable(k) && !isGlobalUserVariable(k, globalVars));
+  }, [templateText, globalVars]);
 
   // Sync variable configs with detected keys
   React.useEffect(() => {
@@ -59,16 +70,21 @@ export function TemplateEditorView({
 
   const charCount = templateText.length;
 
+  const promptOptions = React.useMemo(
+    () => (globalUserVariables ? { globalUserVariables } : undefined),
+    [globalUserVariables],
+  );
+
   // Live preview
   const previewPrompt = React.useMemo(
-    () => generatePrompt(templateText, variables, {}),
-    [templateText, variables],
+    () => generatePrompt(templateText, variables, {}, promptOptions),
+    [templateText, variables, promptOptions],
   );
 
   // Multi-prompt variants for select variables
   const multiPrompts = React.useMemo(
-    () => generateMultiplePrompts(templateText, variables, {}),
-    [templateText, variables],
+    () => generateMultiplePrompts(templateText, variables, {}, promptOptions),
+    [templateText, variables, promptOptions],
   );
 
   const handleUpdateVariable = React.useCallback(
