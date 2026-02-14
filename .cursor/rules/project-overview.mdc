@@ -13,7 +13,7 @@ CurlyPrompt is a Chrome extension (MV3) that lets users build reusable prompt te
 - **Dashboard** (`extension/index.html`): Full-page tab with sidebar, template library, collections, drag-and-drop.
 - **Editor**: Inline in dashboard. Template editing, variable config panel, live preview, multi-prompt generation.
 - **Background** (`src/extension/background.ts`): Service worker. Handles `OPEN_DASHBOARD` and `INJECT_PROMPT` messages.
-- **Content Script** (`src/extension/content-chatgpt.ts`): Injects prompts into ChatGPT.
+- **Content Script** (`src/extension/content-script.ts`): Injects prompts into ChatGPT, Claude, and Gemini (contenteditable/textarea).
 
 ## Path Alias
 
@@ -24,7 +24,11 @@ CurlyPrompt is a Chrome extension (MV3) that lets users build reusable prompt te
 - `extension/popup.html` -> popup UI
 - `extension/index.html` -> dashboard/editor UI
 - `src/extension/background.ts` -> service worker
-- `src/extension/content-chatgpt.ts` -> content script
+- `src/extension/content-script.ts` -> content script
+
+## Code Conventions
+
+- **Constants**: Move shared constants (view types, route hashes, path segments, etc.) into a dedicated constants file (e.g. `src/extension/options/constants.ts`) instead of defining them inline. Use named exports (`VIEW`, `HASH`, `PATH`) and import where needed.
 
 ## Landing Page
 

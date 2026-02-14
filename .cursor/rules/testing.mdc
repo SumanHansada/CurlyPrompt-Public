@@ -11,8 +11,9 @@ alwaysApply: false
 - Config: `vitest.config.ts` (jsdom environment, `@testing-library/jest-dom`)
 - Setup file: `src/__tests__/setup.ts`
 - Test location: co-located `__tests__/` directories next to source
-- Pattern: `src/lib/__tests__/utils.test.ts` tests `src/lib/utils.ts`
+- Pattern: `src/lib/__tests__/utils.test.ts` tests `src/lib/utils.ts`; `src/extension/options/__tests__/constants.test.ts` tests `src/extension/options/constants.ts`
 - Use `@testing-library/react` for component tests, `@testing-library/user-event` for interactions
+- Constants files: add a small unit test that exports and asserts expected values (e.g. VIEW, HASH, PATH)
 
 ### Mocking
 
