@@ -36,12 +36,32 @@ function PopupApp() {
   const [toastVisible, setToastVisible] = React.useState(false);
   const [injectTarget, setInjectTarget] = React.useState<InjectTarget>(null);
 
-  React.useEffect(() => {
+  const refreshInjectTarget = React.useCallback(() => {
     if (typeof chrome?.tabs?.query !== "function") return;
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       setInjectTarget(getInjectTargetFromUrl(tabs[0]?.url));
     });
   }, []);
+
+  React.useEffect(() => {
+    refreshInjectTarget();
+  }, [refreshInjectTarget]);
+
+  React.useEffect(() => {
+    if (typeof chrome?.tabs?.onActivated?.addListener !== "function") return;
+    const listener = () => refreshInjectTarget();
+    chrome.tabs.onActivated.addListener(listener);
+    return () => chrome.tabs.onActivated.removeListener(listener);
+  }, [refreshInjectTarget]);
+
+  React.useEffect(() => {
+    if (typeof chrome?.tabs?.onUpdated?.addListener !== "function") return;
+    const listener = (_tabId: number, changeInfo: { url?: string }) => {
+      if (changeInfo.url) refreshInjectTarget();
+    };
+    chrome.tabs.onUpdated.addListener(listener);
+    return () => chrome.tabs.onUpdated.removeListener(listener);
+  }, [refreshInjectTarget]);
 
   // Auto-select first template once loaded
   React.useEffect(() => {
