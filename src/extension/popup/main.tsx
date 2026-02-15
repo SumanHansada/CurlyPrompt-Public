@@ -14,7 +14,6 @@ import { TemplateSelector } from "../components/popup/TemplateSelector";
 import { VariableForm } from "../components/popup/VariableForm";
 import { LivePromptPreview } from "../components/popup/LivePromptPreview";
 import { InjectActions, type InjectTarget } from "../components/popup/InjectActions";
-import { ProTip } from "../components/popup/ProTip";
 import { SuccessToast } from "../components/popup/SuccessToast";
 
 function getInjectTargetFromUrl(url: string | undefined): InjectTarget {
@@ -127,30 +126,32 @@ function PopupApp() {
   return (
     <ThemeProvider defaultTheme="dark">
       <TooltipProvider>
-        <div className="bg-background text-foreground relative flex min-h-0 w-full max-w-full min-w-[280px] flex-1 flex-col overflow-auto">
-          <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenSettings} />
-
-          <TemplateSelector
-            templates={templates}
-            selectedId={selectedId}
-            onSelect={handleSelectTemplate}
-          />
-
-          {selectedTemplate && (
-            <>
+        <div className="bg-background text-foreground relative flex h-full min-h-0 w-full max-w-full min-w-[280px] flex-col overflow-hidden">
+          <div className="scrollbar-theme min-h-0 flex-1 overflow-y-auto">
+            <PopupHeader
+              onOpenTemplates={handleOpenTemplates}
+              onOpenSettings={handleOpenSettings}
+            />
+            <TemplateSelector
+              templates={templates}
+              selectedId={selectedId}
+              onSelect={handleSelectTemplate}
+            />
+            {selectedTemplate && (
               <VariableForm
                 variables={selectedTemplate.variables}
                 values={values}
                 onChange={handleVariableChange}
               />
+            )}
+          </div>
 
+          {selectedTemplate && (
+            <div className="flex shrink-0 flex-col border-t">
               <LivePromptPreview prompt={prompt} />
-
               <InjectActions prompt={prompt} injectTarget={injectTarget} onInject={handleInject} />
-            </>
+            </div>
           )}
-
-          <ProTip title={t("popup.proTipTitle")} description={t("popup.proTipDescription")} />
 
           <SuccessToast
             message={t("popup.promptInjected")}

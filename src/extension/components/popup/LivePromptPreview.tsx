@@ -39,7 +39,7 @@ export function LivePromptPreview({ prompt, className }: LivePromptPreviewProps)
       </button>
       {!collapsed && (
         <div className="pb-3">
-          <div className="bg-card max-h-[180px] overflow-y-auto rounded-lg border p-3">
+          <div className="scrollbar-theme bg-card max-h-[180px] overflow-y-auto rounded-lg border p-3">
             <pre className="text-foreground/90 font-mono text-xs leading-relaxed whitespace-pre-wrap">
               {prompt || t("popup.promptPlaceholder")}
             </pre>
