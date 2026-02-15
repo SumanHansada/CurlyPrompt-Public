@@ -440,6 +440,8 @@ function App() {
                       <MarketplaceView
                         searchQuery={searchQuery}
                         onAddToLibrary={handleAddCommunityTemplate}
+                        viewMode={viewMode}
+                        onViewModeChange={setViewMode}
                       />
                     ) : (
                       <>
@@ -447,6 +449,7 @@ function App() {
                           templates={filteredTemplates}
                           viewMode={viewMode}
                           onViewModeChange={setViewMode}
+                          activeSection={activeSection}
                           onEdit={handleEdit}
                           onCopy={handleCopy}
                           onDelete={handleDelete}

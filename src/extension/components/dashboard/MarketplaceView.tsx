@@ -1,8 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Users } from "lucide-react";
+import { LayoutGrid, List, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LIBRARY_VIEW, type LibraryView } from "@/lib/constants";
 import { MARKETPLACE_SORT, type MarketplaceSort } from "@/extension/options/constants";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { parseVariables } from "@/lib/templateParser";
 import { MOCK_COMMUNITY_TEMPLATES } from "@/lib/mockCommunityTemplates";
 import type { CommunityTemplate, Template, VariableConfig } from "@/lib/types";
@@ -50,9 +52,16 @@ function communityToTemplate(ct: CommunityTemplate): Template {
 interface MarketplaceViewProps {
   searchQuery: string;
   onAddToLibrary: (template: Template) => void;
+  viewMode: LibraryView;
+  onViewModeChange: (mode: LibraryView) => void;
 }
 
-export function MarketplaceView({ searchQuery, onAddToLibrary }: MarketplaceViewProps) {
+export function MarketplaceView({
+  searchQuery,
+  onAddToLibrary,
+  viewMode,
+  onViewModeChange,
+}: MarketplaceViewProps) {
   const { t } = useTranslation();
   const [sortMode, setSortMode] = React.useState<MarketplaceSort>(MARKETPLACE_SORT.TRENDING);
 
@@ -85,47 +94,74 @@ export function MarketplaceView({ searchQuery, onAddToLibrary }: MarketplaceView
   ];
 
   return (
-    <div className="relative">
-      {/* Coming Soon overlay */}
-      <div
-        className="bg-background/25 absolute inset-0 z-10 flex items-center justify-center rounded-xl backdrop-blur-xs"
-        aria-hidden="true"
-      >
-        <span className="text-foreground/90 text-3xl font-bold tracking-wide">
-          {t("dashboard.marketplaceComingSoon")}
-        </span>
-      </div>
-
-      {/* Header */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      {/* Header — structure matches TemplateGrid for consistent padding */}
+      <div className="mb-6 flex items-end justify-between">
         <div>
           <h1 className="text-2xl font-bold">{t("dashboard.marketplaceTitle")}</h1>
           <p className="text-muted-foreground mt-1 text-sm">{t("dashboard.marketplaceDesc")}</p>
         </div>
-        <div className="bg-muted/50 flex gap-1 rounded-md p-1">
-          {sortButtons.map(({ value, labelKey }) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setSortMode(value)}
-              className={cn(
-                "cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-                sortMode === value
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
-            >
-              {t(labelKey)}
-            </button>
-          ))}
+        <div className="flex items-center gap-3">
+          <div className="bg-muted/50 flex gap-1 rounded-md p-1">
+            {sortButtons.map(({ value, labelKey }) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setSortMode(value)}
+                className={cn(
+                  "cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+                  sortMode === value
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                {t(labelKey)}
+              </button>
+            ))}
+          </div>
+          <ToggleGroup
+            type="single"
+            value={viewMode}
+            onValueChange={(v) => {
+              if (v === LIBRARY_VIEW.GRID || v === LIBRARY_VIEW.LIST) onViewModeChange(v);
+            }}
+            className="bg-muted/50"
+          >
+            <ToggleGroupItem value={LIBRARY_VIEW.GRID} size="sm">
+              <LayoutGrid className="h-4 w-4" />
+            </ToggleGroupItem>
+            <ToggleGroupItem value={LIBRARY_VIEW.LIST} size="sm">
+              <List className="h-4 w-4" />
+            </ToggleGroupItem>
+          </ToggleGroup>
         </div>
       </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((ct) => (
-          <CommunityTemplateCard key={ct.id} template={ct} onAddToLibrary={handleAddToLibrary} />
-        ))}
+      {/* Grid / List */}
+      <div>
+        {viewMode === LIBRARY_VIEW.GRID ? (
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 2xl:grid-cols-4">
+            {filtered.map((ct) => (
+              <CommunityTemplateCard
+                key={ct.id}
+                template={ct}
+                onAddToLibrary={handleAddToLibrary}
+                variant="grid"
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {filtered.map((ct) => (
+              <CommunityTemplateCard
+                key={ct.id}
+                template={ct}
+                onAddToLibrary={handleAddToLibrary}
+                variant="list"
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {filtered.length === 0 && (
