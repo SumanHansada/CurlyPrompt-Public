@@ -138,7 +138,7 @@ export function MarketplaceView({
       </div>
 
       {/* Grid / List */}
-      <div>
+      <div className="relative">
         {viewMode === LIBRARY_VIEW.GRID ? (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {filtered.map((ct) => (
@@ -162,6 +162,17 @@ export function MarketplaceView({
             ))}
           </div>
         )}
+        <div
+          className={cn(
+            "absolute inset-0 flex items-center justify-center rounded-lg backdrop-blur-xs",
+            "bg-background/50",
+          )}
+          aria-hidden
+        >
+          <span className="text-foreground text-xl font-semibold drop-shadow-sm">
+            {t("dashboard.marketplaceComingSoon")}
+          </span>
+        </div>
       </div>
 
       {filtered.length === 0 && (
