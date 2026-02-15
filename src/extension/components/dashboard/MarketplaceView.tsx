@@ -2,23 +2,18 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MARKETPLACE_SORT, type MarketplaceSort } from "@/extension/options/constants";
 import { parseVariables } from "@/lib/templateParser";
 import { MOCK_COMMUNITY_TEMPLATES } from "@/lib/mockCommunityTemplates";
 import type { CommunityTemplate, Template, VariableConfig } from "@/lib/types";
 import { CommunityTemplateCard } from "./CommunityTemplateCard";
 
-const SORT_TRENDING = "trending";
-const SORT_MOST_UPVOTED = "mostUpvoted";
-const SORT_RECENT = "recent";
-
-type SortMode = typeof SORT_TRENDING | typeof SORT_MOST_UPVOTED | typeof SORT_RECENT;
-
-function sortTemplates(templates: CommunityTemplate[], sort: SortMode): CommunityTemplate[] {
+function sortTemplates(templates: CommunityTemplate[], sort: MarketplaceSort): CommunityTemplate[] {
   const copy = [...templates];
-  if (sort === SORT_MOST_UPVOTED) {
+  if (sort === MARKETPLACE_SORT.MOST_UPVOTED) {
     return copy.sort((a, b) => b.upvotes - a.upvotes);
   }
-  if (sort === SORT_RECENT) {
+  if (sort === MARKETPLACE_SORT.RECENT) {
     return copy.sort(
       (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
     );
@@ -59,7 +54,7 @@ interface MarketplaceViewProps {
 
 export function MarketplaceView({ searchQuery, onAddToLibrary }: MarketplaceViewProps) {
   const { t } = useTranslation();
-  const [sortMode, setSortMode] = React.useState<SortMode>(SORT_TRENDING);
+  const [sortMode, setSortMode] = React.useState<MarketplaceSort>(MARKETPLACE_SORT.TRENDING);
 
   const filtered = React.useMemo(() => {
     let list = MOCK_COMMUNITY_TEMPLATES;
@@ -83,10 +78,10 @@ export function MarketplaceView({ searchQuery, onAddToLibrary }: MarketplaceView
     [onAddToLibrary],
   );
 
-  const sortButtons: { value: SortMode; labelKey: string }[] = [
-    { value: SORT_TRENDING, labelKey: "dashboard.marketplaceTrending" },
-    { value: SORT_MOST_UPVOTED, labelKey: "dashboard.marketplaceMostUpvoted" },
-    { value: SORT_RECENT, labelKey: "dashboard.marketplaceRecent" },
+  const sortButtons: { value: MarketplaceSort; labelKey: string }[] = [
+    { value: MARKETPLACE_SORT.TRENDING, labelKey: "dashboard.marketplaceTrending" },
+    { value: MARKETPLACE_SORT.MOST_UPVOTED, labelKey: "dashboard.marketplaceMostUpvoted" },
+    { value: MARKETPLACE_SORT.RECENT, labelKey: "dashboard.marketplaceRecent" },
   ];
 
   return (

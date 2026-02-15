@@ -30,10 +30,12 @@ import { HelpCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SettingsView } from "../components/dashboard/SettingsView";
 import {
+  COLLECTION_ID_PREFIX,
   DASHBOARD_HASH,
   HASH,
   LIBRARY_VIEW,
   PATH,
+  SECTION,
   VIEW,
   type LibraryView,
   type View,
@@ -50,19 +52,19 @@ function parseHash(): ParsedHash {
   const hash = typeof window !== "undefined" ? window.location.hash.slice(1) || "/" : "/";
   const parts = hash.split("/").filter(Boolean);
   if (parts[0] === PATH.SETTINGS) {
-    return { view: VIEW.SETTINGS, editId: null, section: "all", tagId: null };
+    return { view: VIEW.SETTINGS, editId: null, section: SECTION.ALL, tagId: null };
   }
   if (parts[0] === PATH.EDIT) {
-    return { view: VIEW.EDITOR, editId: parts[1] ?? null, section: "all", tagId: null };
+    return { view: VIEW.EDITOR, editId: parts[1] ?? null, section: SECTION.ALL, tagId: null };
   }
   if (parts[0] === PATH.MARKETPLACE) {
-    return { view: VIEW.DASHBOARD, editId: null, section: "marketplace", tagId: null };
+    return { view: VIEW.DASHBOARD, editId: null, section: SECTION.MARKETPLACE, tagId: null };
   }
   if (parts[0] === PATH.FAVORITES) {
-    return { view: VIEW.DASHBOARD, editId: null, section: "favorites", tagId: null };
+    return { view: VIEW.DASHBOARD, editId: null, section: SECTION.FAVORITES, tagId: null };
   }
   if (parts[0] === PATH.RECENT) {
-    return { view: VIEW.DASHBOARD, editId: null, section: "recent", tagId: null };
+    return { view: VIEW.DASHBOARD, editId: null, section: SECTION.RECENT, tagId: null };
   }
   if (parts[0] === PATH.COLLECTION && parts[1]) {
     return {
@@ -76,11 +78,11 @@ function parseHash(): ParsedHash {
     return {
       view: VIEW.DASHBOARD,
       editId: null,
-      section: "all",
+      section: SECTION.ALL,
       tagId: decodeURIComponent(parts[1]),
     };
   }
-  return { view: VIEW.DASHBOARD, editId: null, section: "all", tagId: null };
+  return { view: VIEW.DASHBOARD, editId: null, section: SECTION.ALL, tagId: null };
 }
 
 function updateHash(view: View, editId: string | null, section?: string, tagId?: string | null) {
@@ -89,13 +91,13 @@ function updateHash(view: View, editId: string | null, section?: string, tagId?:
     window.location.hash = editId ? `${HASH.EDIT}/${editId}` : HASH.EDIT;
   } else if (view === VIEW.SETTINGS) {
     window.location.hash = HASH.SETTINGS;
-  } else if (section === "marketplace") {
+  } else if (section === SECTION.MARKETPLACE) {
     window.location.hash = DASHBOARD_HASH.MARKETPLACE;
-  } else if (section === "favorites") {
+  } else if (section === SECTION.FAVORITES) {
     window.location.hash = DASHBOARD_HASH.FAVORITES;
-  } else if (section === "recent") {
+  } else if (section === SECTION.RECENT) {
     window.location.hash = DASHBOARD_HASH.RECENT;
-  } else if (section?.startsWith("col-")) {
+  } else if (section?.startsWith(COLLECTION_ID_PREFIX)) {
     window.location.hash = DASHBOARD_HASH.collection(section);
   } else if (tagId) {
     window.location.hash = DASHBOARD_HASH.tag(tagId);
@@ -149,9 +151,9 @@ function App() {
   const [collectionMap, setCollectionMap] = React.useState<Record<string, string[]>>({});
 
   const [collections, setCollections] = React.useState<Array<{ id: string; label: string }>>([
-    { id: "col-professional", label: "Professional" },
-    { id: "col-coding", label: "Coding Help" },
-    { id: "col-writing", label: "Creative Writing" },
+    { id: `${COLLECTION_ID_PREFIX}professional`, label: "Professional" },
+    { id: `${COLLECTION_ID_PREFIX}coding`, label: "Coding Help" },
+    { id: `${COLLECTION_ID_PREFIX}writing`, label: "Creative Writing" },
   ]);
   const [templateToDeleteId, setTemplateToDeleteId] = React.useState<string | null>(null);
 
@@ -162,7 +164,9 @@ function App() {
       .toLowerCase()
       .replace(/\s+/g, "-")
       .replace(/[^a-z0-9-]/g, "");
-    const baseId = slug ? `col-${slug}` : `col-${crypto.randomUUID().slice(0, 8)}`;
+    const baseId = slug
+      ? `${COLLECTION_ID_PREFIX}${slug}`
+      : `${COLLECTION_ID_PREFIX}${crypto.randomUUID().slice(0, 8)}`;
     setCollections((prev) => {
       const ids = new Set(prev.map((c) => c.id));
       let id = baseId;
@@ -181,20 +185,20 @@ function App() {
       }
       return next;
     });
-    setActiveSection((current) => (current === id ? "all" : current));
+    setActiveSection((current) => (current === id ? SECTION.ALL : current));
   }, []);
 
   // Filter templates based on search and active section
   const filteredTemplates = React.useMemo(() => {
     let result = templates;
 
-    if (activeSection === "favorites") {
+    if (activeSection === SECTION.FAVORITES) {
       result = result.filter((t) => t.isFavorite);
-    } else if (activeSection === "recent") {
+    } else if (activeSection === SECTION.RECENT) {
       result = [...result].sort(
         (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
       );
-    } else if (activeSection.startsWith("col-")) {
+    } else if (activeSection.startsWith(COLLECTION_ID_PREFIX)) {
       result = result.filter((t) => (collectionMap[t.id] ?? []).includes(activeSection));
     }
 
@@ -256,7 +260,7 @@ function App() {
       saveTemplate(updated, editingTemplate);
       setView(VIEW.DASHBOARD);
       setEditingTemplate(null);
-      updateHash(VIEW.DASHBOARD, null, "all", null);
+      updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
     },
     [saveTemplate, editingTemplate],
   );
@@ -399,7 +403,7 @@ function App() {
                 onExport={handleExport}
                 onAfterSave={() => {
                   setView(VIEW.DASHBOARD);
-                  updateHash(VIEW.DASHBOARD, null, "all", null);
+                  updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
                 }}
               />
             ) : view === VIEW.EDITOR ? (
@@ -410,7 +414,7 @@ function App() {
                 onCancel={() => {
                   setView(VIEW.DASHBOARD);
                   setEditingTemplate(null);
-                  updateHash(VIEW.DASHBOARD, null, "all", null);
+                  updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
                 }}
                 globalUserVariables={appSettings?.globalUserVariables}
               />
@@ -422,9 +426,9 @@ function App() {
                   onCreateNew={handleCreateNew}
                   onExport={handleExport}
                   onImport={handleImport}
-                  isMarketplace={activeSection === "marketplace"}
+                  isMarketplace={activeSection === SECTION.MARKETPLACE}
                   searchPlaceholderKey={
-                    activeSection === "marketplace"
+                    activeSection === SECTION.MARKETPLACE
                       ? "dashboard.marketplaceSearchPlaceholder"
                       : undefined
                   }
@@ -432,7 +436,7 @@ function App() {
 
                 <ScrollArea className="flex-1">
                   <main className="p-6">
-                    {activeSection === "marketplace" ? (
+                    {activeSection === SECTION.MARKETPLACE ? (
                       <MarketplaceView
                         searchQuery={searchQuery}
                         onAddToLibrary={handleAddCommunityTemplate}

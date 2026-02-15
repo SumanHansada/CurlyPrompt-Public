@@ -27,21 +27,21 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { DASHBOARD_HASH } from "@/extension/options/constants";
+import { COLLECTION_ID_PREFIX, DASHBOARD_HASH, SECTION } from "@/extension/options/constants";
 
 function getLibraryHref(id: string): string {
-  if (id === "all") return DASHBOARD_HASH.ALL;
-  if (id === "marketplace") return DASHBOARD_HASH.MARKETPLACE;
-  if (id === "favorites") return DASHBOARD_HASH.FAVORITES;
-  if (id === "recent") return DASHBOARD_HASH.RECENT;
+  if (id === SECTION.ALL) return DASHBOARD_HASH.ALL;
+  if (id === SECTION.MARKETPLACE) return DASHBOARD_HASH.MARKETPLACE;
+  if (id === SECTION.FAVORITES) return DASHBOARD_HASH.FAVORITES;
+  if (id === SECTION.RECENT) return DASHBOARD_HASH.RECENT;
   return DASHBOARD_HASH.ALL;
 }
 
 function getSectionOnlyHref(section: string): string {
-  if (section === "marketplace") return DASHBOARD_HASH.MARKETPLACE;
-  if (section === "favorites") return DASHBOARD_HASH.FAVORITES;
-  if (section === "recent") return DASHBOARD_HASH.RECENT;
-  if (section.startsWith("col-")) return DASHBOARD_HASH.collection(section);
+  if (section === SECTION.MARKETPLACE) return DASHBOARD_HASH.MARKETPLACE;
+  if (section === SECTION.FAVORITES) return DASHBOARD_HASH.FAVORITES;
+  if (section === SECTION.RECENT) return DASHBOARD_HASH.RECENT;
+  if (section.startsWith(COLLECTION_ID_PREFIX)) return DASHBOARD_HASH.collection(section);
   return DASHBOARD_HASH.ALL;
 }
 
@@ -56,16 +56,24 @@ interface SidebarItem {
 }
 
 const libraryItems: SidebarItem[] = [
-  { id: "all", labelKey: "dashboard.allTemplates", icon: <LayoutGrid className="h-4 w-4" /> },
-  { id: "marketplace", labelKey: "dashboard.marketplace", icon: <Store className="h-4 w-4" /> },
-  { id: "favorites", labelKey: "dashboard.favorites", icon: <Star className="h-4 w-4" /> },
-  { id: "recent", labelKey: "dashboard.recent", icon: <Clock className="h-4 w-4" /> },
+  { id: SECTION.ALL, labelKey: "dashboard.allTemplates", icon: <LayoutGrid className="h-4 w-4" /> },
+  {
+    id: SECTION.MARKETPLACE,
+    labelKey: "dashboard.marketplace",
+    icon: <Store className="h-4 w-4" />,
+  },
+  {
+    id: SECTION.FAVORITES,
+    labelKey: "dashboard.favorites",
+    icon: <Star className="h-4 w-4" />,
+  },
+  { id: SECTION.RECENT, labelKey: "dashboard.recent", icon: <Clock className="h-4 w-4" /> },
 ];
 
 const collectionIcons: Record<string, React.ReactNode> = {
-  "col-professional": <Briefcase className="h-4 w-4" />,
-  "col-coding": <Code2 className="h-4 w-4" />,
-  "col-writing": <PenLine className="h-4 w-4" />,
+  [`${COLLECTION_ID_PREFIX}professional`]: <Briefcase className="h-4 w-4" />,
+  [`${COLLECTION_ID_PREFIX}coding`]: <Code2 className="h-4 w-4" />,
+  [`${COLLECTION_ID_PREFIX}writing`]: <PenLine className="h-4 w-4" />,
 };
 
 const defaultTags = ["#marketing", "#python", "#blog", "#debugging"];
