@@ -77,7 +77,8 @@ function VariableField({
         </div>
       );
 
-    case "number":
+    case "number": {
+      const numValue = Number(value) || Number(variable.defaultValue) || 500;
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -86,13 +87,20 @@ function VariableField({
               {`{{${variable.key}}}`}
             </Badge>
           </div>
-          <Slider
-            value={[Number(value) || Number(variable.defaultValue) || 500]}
-            onValueChange={([v]) => onChange(v)}
-            min={100}
-            max={2000}
-            step={100}
-          />
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <Slider
+                value={[numValue]}
+                onValueChange={([v]) => onChange(v)}
+                min={100}
+                max={2000}
+                step={100}
+              />
+            </div>
+            <span className="text-muted-foreground w-14 shrink-0 text-right text-sm tabular-nums">
+              {numValue}
+            </span>
+          </div>
           <div className="text-muted-foreground flex justify-between text-xs">
             <span>{t("popup.sliderShort")}</span>
             <span>{t("popup.sliderMedium")}</span>
@@ -100,6 +108,7 @@ function VariableField({
           </div>
         </div>
       );
+    }
 
     case "boolean":
       return (
