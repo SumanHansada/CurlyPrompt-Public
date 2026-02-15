@@ -38,7 +38,10 @@ export function TemplateCard({
 }: TemplateCardProps) {
   return (
     <Card
-      className="group focus-within:ring-ring relative flex flex-col overflow-hidden transition-shadow focus-within:ring-2 focus-within:outline-none focus-within:ring-inset hover:shadow-md"
+      className={cn(
+        "group focus-within:ring-ring relative flex flex-col overflow-hidden transition-shadow focus-within:ring-2 focus-within:outline-none focus-within:ring-inset hover:shadow-md",
+        draggable && "cursor-grab",
+      )}
       draggable={draggable}
       onDragStart={(e) => onDragStart?.(e, template.id)}
     >
