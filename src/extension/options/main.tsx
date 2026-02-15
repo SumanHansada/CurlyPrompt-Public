@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Sidebar } from "../components/dashboard/Sidebar";
 import { DashboardHeader } from "../components/dashboard/DashboardHeader";
 import { TemplateGrid } from "../components/dashboard/TemplateGrid";
+import { MarketplaceView } from "../components/dashboard/MarketplaceView";
 import { ProTipBanner } from "../components/dashboard/ProTipBanner";
 import { TemplateEditorView } from "../components/editor/TemplateEditorView";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -254,6 +255,13 @@ function App() {
     setActiveTag((prev) => (prev === tag ? null : tag));
   }, []);
 
+  const handleAddCommunityTemplate = React.useCallback(
+    (template: Template) => {
+      setTemplates((prev) => [...prev, template]);
+    },
+    [setTemplates],
+  );
+
   // Drag & drop: start dragging a template card
   const handleDragStart = React.useCallback((e: React.DragEvent, templateId: string) => {
     e.dataTransfer.setData("text/plain", templateId);
@@ -355,22 +363,37 @@ function App() {
                   onCreateNew={handleCreateNew}
                   onExport={handleExport}
                   onImport={handleImport}
+                  isMarketplace={activeSection === "marketplace"}
+                  searchPlaceholderKey={
+                    activeSection === "marketplace"
+                      ? "dashboard.marketplaceSearchPlaceholder"
+                      : undefined
+                  }
                 />
 
                 <ScrollArea className="flex-1">
                   <main className="p-6">
-                    <TemplateGrid
-                      templates={filteredTemplates}
-                      viewMode={viewMode}
-                      onViewModeChange={setViewMode}
-                      onEdit={handleEdit}
-                      onCopy={handleCopy}
-                      onDelete={handleDelete}
-                      onToggleFavorite={handleToggleFavorite}
-                      onCreateNew={handleCreateNew}
-                      onDragStart={handleDragStart}
-                    />
-                    <ProTipBanner />
+                    {activeSection === "marketplace" ? (
+                      <MarketplaceView
+                        searchQuery={searchQuery}
+                        onAddToLibrary={handleAddCommunityTemplate}
+                      />
+                    ) : (
+                      <>
+                        <TemplateGrid
+                          templates={filteredTemplates}
+                          viewMode={viewMode}
+                          onViewModeChange={setViewMode}
+                          onEdit={handleEdit}
+                          onCopy={handleCopy}
+                          onDelete={handleDelete}
+                          onToggleFavorite={handleToggleFavorite}
+                          onCreateNew={handleCreateNew}
+                          onDragStart={handleDragStart}
+                        />
+                        <ProTipBanner />
+                      </>
+                    )}
                   </main>
                 </ScrollArea>
 

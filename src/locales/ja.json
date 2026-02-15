@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "Library",
     "allTemplates": "All Templates",
+    "marketplace": "マーケットプレイス",
     "favorites": "Favorites",
     "recent": "Recent",
     "collections": "Collections",
@@ -64,7 +65,20 @@
     "deleteCollection": "Delete collection",
     "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
     "deleteTemplate": "Delete template",
-    "deleteTemplateWarning": "This cannot be undone."
+    "deleteTemplateWarning": "This cannot be undone.",
+    "marketplaceTitle": "コミュニティマーケットプレイス",
+    "marketplaceDesc": "コミュニティの強力なプロンプトテンプレートを発見、共有、フォークできます。",
+    "marketplaceSearchPlaceholder": "コミュニティテンプレートを検索...",
+    "marketplaceTrending": "トレンド",
+    "marketplaceMostUpvoted": "最多いいね",
+    "marketplaceRecent": "最近",
+    "marketplacePublish": "テンプレートを公開",
+    "marketplaceJoinTitle": "コミュニティに参加",
+    "marketplaceJoinDesc": "マーケットプレイスにテンプレートを公開して、他の人を助け、バッジを獲得しましょう。共有されたすべてのテンプレートは自動的にバージョン管理されます。",
+    "marketplaceLearnMore": "共有について詳しく",
+    "marketplaceAddToLibrary": "ライブラリに追加",
+    "marketplaceBy": "作成者",
+    "marketplaceComingSoon": "近日公開！"
   },
   "editor": {
     "templates": "Templates",

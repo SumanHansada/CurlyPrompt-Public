@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "Library",
     "allTemplates": "All Templates",
+    "marketplace": "마켓플레이스",
     "favorites": "Favorites",
     "recent": "Recent",
     "collections": "Collections",
@@ -64,7 +65,20 @@
     "deleteCollection": "Delete collection",
     "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
     "deleteTemplate": "Delete template",
-    "deleteTemplateWarning": "This cannot be undone."
+    "deleteTemplateWarning": "This cannot be undone.",
+    "marketplaceTitle": "커뮤니티 마켓플레이스",
+    "marketplaceDesc": "커뮤니티의 강력한 프롬프트 템플릿을 발견하고 공유하고 포크하세요.",
+    "marketplaceSearchPlaceholder": "커뮤니티 템플릿 검색...",
+    "marketplaceTrending": "인기",
+    "marketplaceMostUpvoted": "최다 추천",
+    "marketplaceRecent": "최신",
+    "marketplacePublish": "템플릿 게시",
+    "marketplaceJoinTitle": "커뮤니티에 참여",
+    "marketplaceJoinDesc": "마켓플레이스에 템플릿을 게시하여 다른 사람을 돕고 배지를 획득하세요. 공유된 모든 템플릿은 자동으로 버전 관리됩니다.",
+    "marketplaceLearnMore": "공유에 대해 자세히 알아보기",
+    "marketplaceAddToLibrary": "라이브러리에 추가",
+    "marketplaceBy": "작성자",
+    "marketplaceComingSoon": "곧 출시!"
   },
   "editor": {
     "templates": "Templates",

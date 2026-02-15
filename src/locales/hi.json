@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "लाइब्रेरी",
     "allTemplates": "सभी टेम्पलेट",
+    "marketplace": "मार्केटप्लेस",
     "favorites": "पसंदीदा",
     "recent": "हाल के",
     "collections": "कलेक्शन",
@@ -64,7 +65,20 @@
     "deleteCollection": "कलेक्शन हटाएं",
     "deleteCollectionWarning": "कलेक्शन हट जाएगा। इसमें के टेम्पलेट नहीं हटेंगे।",
     "deleteTemplate": "टेम्पलेट हटाएं",
-    "deleteTemplateWarning": "इसको पूर्ववत नहीं किया जा सकता।"
+    "deleteTemplateWarning": "इसको पूर्ववत नहीं किया जा सकता।",
+    "marketplaceTitle": "कम्युनिटी मार्केटप्लेस",
+    "marketplaceDesc": "कम्युनिटी के शक्तिशाली प्रॉम्प्ट टेम्पलेट खोजें, शेयर करें और फ़ॉर्क करें।",
+    "marketplaceSearchPlaceholder": "कम्युनिटी टेम्पलेट खोजें...",
+    "marketplaceTrending": "ट्रेंडिंग",
+    "marketplaceMostUpvoted": "सबसे ज्यादा वोट",
+    "marketplaceRecent": "हाल के",
+    "marketplacePublish": "टेम्पलेट प्रकाशित करें",
+    "marketplaceJoinTitle": "कम्युनिटी में शामिल हों",
+    "marketplaceJoinDesc": "दूसरों की मदद करने और बैज कमाने के लिए अपने टेम्पलेट मार्केटप्लेस में प्रकाशित करें। सभी शेयर किए गए टेम्पलेट स्वचालित रूप से वर्जन कंट्रोल होते हैं।",
+    "marketplaceLearnMore": "शेयर करने के बारे में और जानें",
+    "marketplaceAddToLibrary": "लाइब्रेरी में जोड़ें",
+    "marketplaceBy": "द्वारा",
+    "marketplaceComingSoon": "जल्द आ रहा है!"
   },
   "editor": {
     "templates": "टेम्पलेट",

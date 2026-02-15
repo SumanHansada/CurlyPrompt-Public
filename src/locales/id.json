@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "Library",
     "allTemplates": "All Templates",
+    "marketplace": "Pasar",
     "favorites": "Favorites",
     "recent": "Recent",
     "collections": "Collections",
@@ -64,7 +65,20 @@
     "deleteCollection": "Delete collection",
     "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
     "deleteTemplate": "Delete template",
-    "deleteTemplateWarning": "This cannot be undone."
+    "deleteTemplateWarning": "This cannot be undone.",
+    "marketplaceTitle": "Pasar Komunitas",
+    "marketplaceDesc": "Temukan, bagikan, dan fork template prompt berkualitas dari komunitas.",
+    "marketplaceSearchPlaceholder": "Cari template komunitas...",
+    "marketplaceTrending": "Trending",
+    "marketplaceMostUpvoted": "Paling Banyak Suara",
+    "marketplaceRecent": "Terbaru",
+    "marketplacePublish": "Publikasikan Template",
+    "marketplaceJoinTitle": "Bergabung dengan Komunitas",
+    "marketplaceJoinDesc": "Publikasikan template Anda ke Pasar untuk membantu orang lain dan dapatkan lencana. Semua template yang dibagikan otomatis dikontrol versi.",
+    "marketplaceLearnMore": "Pelajari lebih lanjut tentang berbagi",
+    "marketplaceAddToLibrary": "Tambah ke Perpustakaan",
+    "marketplaceBy": "oleh",
+    "marketplaceComingSoon": "Segera Hadir!"
   },
   "editor": {
     "templates": "Templates",

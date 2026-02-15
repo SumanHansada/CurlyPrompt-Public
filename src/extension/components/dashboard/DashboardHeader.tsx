@@ -11,6 +11,11 @@ interface DashboardHeaderProps {
   onCreateNew: () => void;
   onExport?: () => void;
   onImport?: (file: File) => void;
+  /** When true, shows marketplace-specific header (Publish Template, community search). */
+  isMarketplace?: boolean;
+  onPublishTemplate?: () => void;
+  /** Override search placeholder for marketplace. */
+  searchPlaceholderKey?: string;
 }
 
 export function DashboardHeader({
@@ -19,6 +24,9 @@ export function DashboardHeader({
   onCreateNew,
   onExport,
   onImport,
+  isMarketplace = false,
+  onPublishTemplate,
+  searchPlaceholderKey,
 }: DashboardHeaderProps) {
   const { t } = useTranslation();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -36,36 +44,53 @@ export function DashboardHeader({
 
   return (
     <header className="bg-background flex items-center gap-4 border-b px-6 py-3">
-      <SearchBar value={searchQuery} onChange={onSearchChange} className="max-w-md flex-1" />
+      <SearchBar
+        value={searchQuery}
+        onChange={onSearchChange}
+        className="max-w-md flex-1"
+        placeholder={searchPlaceholderKey ? t(searchPlaceholderKey) : undefined}
+      />
       <div className="ml-auto flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => fileInputRef.current?.click()}
-          title={t("dashboard.importTemplates")}
-        >
-          <Upload className="h-4 w-4" />
-        </Button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".json"
-          onChange={handleFileChange}
-          className="hidden"
-        />
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={onExport}
-          title={t("dashboard.exportTemplates")}
-        >
-          <Download className="h-4 w-4" />
-        </Button>
-        <ThemeToggle />
-        <Button onClick={onCreateNew} className="gap-2">
-          <Plus className="h-4 w-4" />
-          {t("dashboard.createNew")}
-        </Button>
+        {isMarketplace ? (
+          <>
+            <ThemeToggle />
+            <Button onClick={onPublishTemplate ?? onCreateNew} className="gap-2">
+              <Upload className="h-4 w-4" />
+              {t("dashboard.marketplacePublish")}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => fileInputRef.current?.click()}
+              title={t("dashboard.importTemplates")}
+            >
+              <Upload className="h-4 w-4" />
+            </Button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={onExport}
+              title={t("dashboard.exportTemplates")}
+            >
+              <Download className="h-4 w-4" />
+            </Button>
+            <ThemeToggle />
+            <Button onClick={onCreateNew} className="gap-2">
+              <Plus className="h-4 w-4" />
+              {t("dashboard.createNew")}
+            </Button>
+          </>
+        )}
       </div>
     </header>
   );

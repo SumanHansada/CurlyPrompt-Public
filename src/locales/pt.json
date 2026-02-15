@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "Library",
     "allTemplates": "All Templates",
+    "marketplace": "Mercado",
     "favorites": "Favorites",
     "recent": "Recent",
     "collections": "Collections",
@@ -64,7 +65,20 @@
     "deleteCollection": "Delete collection",
     "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
     "deleteTemplate": "Delete template",
-    "deleteTemplateWarning": "This cannot be undone."
+    "deleteTemplateWarning": "This cannot be undone.",
+    "marketplaceTitle": "Mercado da Comunidade",
+    "marketplaceDesc": "Descubra, compartilhe e faça fork de templates de prompt poderosos da comunidade.",
+    "marketplaceSearchPlaceholder": "Pesquisar templates da comunidade...",
+    "marketplaceTrending": "Em alta",
+    "marketplaceMostUpvoted": "Mais votados",
+    "marketplaceRecent": "Recentes",
+    "marketplacePublish": "Publicar template",
+    "marketplaceJoinTitle": "Junte-se à comunidade",
+    "marketplaceJoinDesc": "Publique seus templates no Mercado para ajudar outros e ganhar distintivos. Todos os templates compartilhados são controlados automaticamente por versão.",
+    "marketplaceLearnMore": "Saiba mais sobre compartilhar",
+    "marketplaceAddToLibrary": "Adicionar à biblioteca",
+    "marketplaceBy": "por",
+    "marketplaceComingSoon": "Em breve!"
   },
   "editor": {
     "templates": "Templates",

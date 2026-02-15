@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import {
   LayoutGrid,
+  Store,
   Star,
   Clock,
   FolderClosed,
@@ -35,6 +36,7 @@ interface SidebarItem {
 
 const libraryItems: SidebarItem[] = [
   { id: "all", labelKey: "dashboard.allTemplates", icon: <LayoutGrid className="h-4 w-4" /> },
+  { id: "marketplace", labelKey: "dashboard.marketplace", icon: <Store className="h-4 w-4" /> },
   { id: "favorites", labelKey: "dashboard.favorites", icon: <Star className="h-4 w-4" /> },
   { id: "recent", labelKey: "dashboard.recent", icon: <Clock className="h-4 w-4" /> },
 ];

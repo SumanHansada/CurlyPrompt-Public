@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "Library",
     "allTemplates": "All Templates",
+    "marketplace": "Marketplace",
     "favorites": "Favorites",
     "recent": "Recent",
     "collections": "Collections",
@@ -64,7 +65,20 @@
     "deleteCollection": "Delete collection",
     "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
     "deleteTemplate": "Delete template",
-    "deleteTemplateWarning": "This cannot be undone."
+    "deleteTemplateWarning": "This cannot be undone.",
+    "marketplaceTitle": "Community Marketplace",
+    "marketplaceDesc": "Discover, share, and fork powerful prompt templates from the community.",
+    "marketplaceSearchPlaceholder": "Search community templates...",
+    "marketplaceTrending": "Trending",
+    "marketplaceMostUpvoted": "Most Upvoted",
+    "marketplaceRecent": "Recent",
+    "marketplacePublish": "Publish Template",
+    "marketplaceJoinTitle": "Join the Community",
+    "marketplaceJoinDesc": "Publish your own templates to the Marketplace to help others and earn badges. All shared templates are automatically version-controlled.",
+    "marketplaceLearnMore": "Learn more about sharing",
+    "marketplaceAddToLibrary": "Add to Library",
+    "marketplaceBy": "by",
+    "marketplaceComingSoon": "Coming Soon!"
   },
   "editor": {
     "templates": "Templates",

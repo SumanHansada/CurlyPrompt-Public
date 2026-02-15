@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "Library",
     "allTemplates": "All Templates",
+    "marketplace": "Маркетплейс",
     "favorites": "Favorites",
     "recent": "Recent",
     "collections": "Collections",
@@ -64,7 +65,20 @@
     "deleteCollection": "Delete collection",
     "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
     "deleteTemplate": "Delete template",
-    "deleteTemplateWarning": "This cannot be undone."
+    "deleteTemplateWarning": "This cannot be undone.",
+    "marketplaceTitle": "Сообщество Маркетплейс",
+    "marketplaceDesc": "Открывайте, делитесь и форкайте мощные шаблоны промптов от сообщества.",
+    "marketplaceSearchPlaceholder": "Поиск шаблонов сообщества...",
+    "marketplaceTrending": "В тренде",
+    "marketplaceMostUpvoted": "С наибольшим рейтингом",
+    "marketplaceRecent": "Недавние",
+    "marketplacePublish": "Опубликовать шаблон",
+    "marketplaceJoinTitle": "Присоединяйтесь к сообществу",
+    "marketplaceJoinDesc": "Публикуйте свои шаблоны в Маркетплейсе, чтобы помогать другим и получать значки. Все опубликованные шаблоны автоматически версионируются.",
+    "marketplaceLearnMore": "Подробнее о публикации",
+    "marketplaceAddToLibrary": "Добавить в библиотеку",
+    "marketplaceBy": "от",
+    "marketplaceComingSoon": "Скоро!"
   },
   "editor": {
     "templates": "Templates",

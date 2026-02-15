@@ -37,6 +37,7 @@
   "dashboard": {
     "library": "Library",
     "allTemplates": "All Templates",
+    "marketplace": "Marktplatz",
     "favorites": "Favorites",
     "recent": "Recent",
     "collections": "Collections",
@@ -64,7 +65,20 @@
     "deleteCollection": "Delete collection",
     "deleteCollectionWarning": "This will remove the collection. Templates in it will not be deleted.",
     "deleteTemplate": "Delete template",
-    "deleteTemplateWarning": "This cannot be undone."
+    "deleteTemplateWarning": "This cannot be undone.",
+    "marketplaceTitle": "Community-Marktplatz",
+    "marketplaceDesc": "Entdecke, teile und forke starke Prompt-Vorlagen von der Community.",
+    "marketplaceSearchPlaceholder": "Community-Vorlagen suchen...",
+    "marketplaceTrending": "Trend",
+    "marketplaceMostUpvoted": "Meiste Bewertungen",
+    "marketplaceRecent": "Neueste",
+    "marketplacePublish": "Vorlage veröffentlichen",
+    "marketplaceJoinTitle": "Community beitreten",
+    "marketplaceJoinDesc": "Publiziere deine eigenen Vorlagen im Marktplatz, um anderen zu helfen und Abzeichen zu verdienen. Alle geteilten Vorlagen werden automatisch versionskontrolliert.",
+    "marketplaceLearnMore": "Mehr über das Teilen erfahren",
+    "marketplaceAddToLibrary": "Zur Bibliothek hinzufügen",
+    "marketplaceBy": "von",
+    "marketplaceComingSoon": "Demnächst!"
   },
   "editor": {
     "templates": "Templates",

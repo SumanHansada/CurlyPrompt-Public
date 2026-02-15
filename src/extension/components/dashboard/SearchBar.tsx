@@ -13,9 +13,11 @@ interface SearchBarProps {
   value: string;
   onChange: (value: string) => void;
   className?: string;
+  /** Override default placeholder (otherwise uses dashboard.searchPlaceholder). */
+  placeholder?: string;
 }
 
-export function SearchBar({ value, onChange, className }: SearchBarProps) {
+export function SearchBar({ value, onChange, className, placeholder }: SearchBarProps) {
   const { t } = useTranslation();
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -41,7 +43,7 @@ export function SearchBar({ value, onChange, className }: SearchBarProps) {
         ref={inputRef}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={t("dashboard.searchPlaceholder")}
+        placeholder={placeholder ?? t("dashboard.searchPlaceholder")}
         className="pr-16 pl-9"
       />
       <kbd className="bg-muted text-muted-foreground pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border px-1.5 py-0.5 text-[10px] font-medium">

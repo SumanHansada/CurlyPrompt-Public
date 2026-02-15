@@ -40,3 +40,15 @@ export interface TemplateStore {
   templates: Template[];
   versions?: Record<string, TemplateVersion[]>;
 }
+
+/** Community template from the marketplace (published by other users). */
+export interface CommunityTemplate {
+  id: string;
+  name: string;
+  template: string;
+  tags: string[];
+  authorHandle: string;
+  authorAvatar?: string;
+  upvotes: number;
+  publishedAt: string;
+}
