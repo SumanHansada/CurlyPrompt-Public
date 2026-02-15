@@ -3,13 +3,15 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 
 export interface ComboboxOption {
   value: string;
   label: string;
 }
+
+/** Approximate height per option item (px) for scroll area sizing. */
+const OPTION_ITEM_HEIGHT = 36;
 
 interface ComboboxProps {
   options: ComboboxOption[];
@@ -18,6 +20,8 @@ interface ComboboxProps {
   placeholder?: string;
   searchPlaceholder?: string;
   emptyMessage?: string;
+  /** Max visible items before scrollbar. Default 5. */
+  maxItemsToShow?: number;
   id?: string;
   "aria-label"?: string;
   className?: string;
@@ -32,6 +36,7 @@ export function Combobox({
   placeholder = "Select...",
   searchPlaceholder = "Search...",
   emptyMessage = "No results found.",
+  maxItemsToShow = 5,
   id,
   "aria-label": ariaLabel,
   className,
@@ -100,7 +105,10 @@ export function Combobox({
             onKeyDown={(e) => e.stopPropagation()}
           />
         </div>
-        <ScrollArea className="max-h-[280px]">
+        <div
+          className="scrollbar-theme overflow-y-auto overscroll-contain"
+          style={{ maxHeight: maxItemsToShow * OPTION_ITEM_HEIGHT }}
+        >
           <div className="p-1">
             {filteredOptions.length === 0 ? (
               <div className="text-muted-foreground py-6 text-center text-sm">{emptyMessage}</div>
@@ -125,7 +133,7 @@ export function Combobox({
               ))
             )}
           </div>
-        </ScrollArea>
+        </div>
       </PopoverContent>
     </Popover>
   );
