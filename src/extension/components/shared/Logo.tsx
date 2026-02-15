@@ -14,8 +14,8 @@ const sizeMap = {
 export function Logo({ size = "md", className }: LogoProps) {
   const logoSrc =
     typeof chrome !== "undefined" && chrome.runtime?.getURL
-      ? chrome.runtime.getURL("icons/icon-32.png")
-      : "icons/icon-32.png";
+      ? chrome.runtime.getURL("icons/icon-128.png")
+      : "icons/icon-48.png";
 
   return (
     <img

@@ -15,7 +15,7 @@ export function PopupHeader({ onOpenTemplates, onOpenSettings }: PopupHeaderProp
   return (
     <header className="flex items-center justify-between border-b px-4 py-3">
       <div className="flex items-center gap-2.5">
-        <Logo size="sm" />
+        <Logo size="md" />
         <div>
           <h1 className="text-sm leading-tight font-bold">{t("common.appName")}</h1>
           <span className="text-primary text-[10px] font-medium tracking-wider uppercase">
