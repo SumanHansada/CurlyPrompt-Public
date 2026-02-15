@@ -3,6 +3,7 @@ import { Share2, ThumbsUp, Plus } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { highlightVariables } from "@/lib/templateParser";
 import type { CommunityTemplate } from "@/lib/types";
 
 const TAG_VARIANT_MAP: Record<string, "coding" | "marketing" | "content" | "security" | "info"> = {
@@ -18,11 +19,6 @@ const TAG_VARIANT_MAP: Record<string, "coding" | "marketing" | "content" | "secu
   DEBUGGING: "coding",
   QA: "security",
 };
-
-function highlightVariables(text: string, maxLength = 160): string {
-  const truncated = text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
-  return truncated.replace(/\{\{([^}]+)\}\}/g, '<span class="text-primary font-medium">$&</span>');
-}
 
 interface CommunityTemplateCardProps {
   template: CommunityTemplate;
@@ -56,8 +52,8 @@ export function CommunityTemplateCard({
       >
         {variant === "list" ? (
           <>
-            <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <div className="flex min-h-8 items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="mb-2 flex min-h-10 items-center justify-between gap-2">
                 <h3 className="min-w-0 flex-1 truncate text-sm font-semibold" title={template.name}>
                   {template.name}
                 </h3>
@@ -74,7 +70,7 @@ export function CommunityTemplateCard({
                 </div>
               </div>
               <div
-                className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary line-clamp-2 flex-1 rounded-md p-2 font-mono text-xs leading-relaxed"
+                className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary mb-3 line-clamp-2 flex-1 rounded-md p-2.5 font-mono text-xs leading-relaxed"
                 dangerouslySetInnerHTML={{
                   __html: highlightVariables(template.template),
                 }}
@@ -140,7 +136,7 @@ export function CommunityTemplateCard({
 
             {/* Preview with variable highlights */}
             <div
-              className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary mb-3 line-clamp-4 min-h-[5rem] flex-1 rounded-md p-2.5 font-mono text-xs leading-relaxed"
+              className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary mb-3 line-clamp-5 flex-1 rounded-md p-2.5 font-mono text-xs leading-relaxed"
               dangerouslySetInnerHTML={{
                 __html: highlightVariables(template.template),
               }}

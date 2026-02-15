@@ -39,3 +39,12 @@ export function parseVariables(template: string): string[] {
 
   return result;
 }
+
+/**
+ * Trims template text, truncates to maxLength, and highlights {{variable}} placeholders.
+ */
+export function highlightVariables(text: string, maxLength = 160): string {
+  const trimmed = text.trim();
+  const truncated = trimmed.length > maxLength ? trimmed.slice(0, maxLength) + "..." : trimmed;
+  return truncated.replace(/\{\{([^}]+)\}\}/g, '<span class="text-primary font-medium">$&</span>');
+}

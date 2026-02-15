@@ -2,6 +2,7 @@ import { Star, Copy, Pencil, Trash2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { highlightVariables } from "@/lib/templateParser";
 import { cn } from "@/lib/utils";
 import type { Template } from "@/lib/types";
 
@@ -91,12 +92,13 @@ export function TemplateCard({
           </div>
         </div>
 
-        {/* Preview */}
-        <div className="bg-muted/50 mb-3 min-h-[5rem] flex-1 rounded-md p-2.5">
-          <p className="text-muted-foreground line-clamp-4 font-mono text-xs leading-relaxed">
-            {template.template.slice(0, 160)}...
-          </p>
-        </div>
+        {/* Preview with variable highlights */}
+        <div
+          className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary mb-3 line-clamp-5 flex-1 rounded-md p-2.5 font-mono text-xs leading-relaxed"
+          dangerouslySetInnerHTML={{
+            __html: highlightVariables(template.template),
+          }}
+        />
 
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
