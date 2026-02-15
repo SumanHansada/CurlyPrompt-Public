@@ -41,10 +41,10 @@ export function TemplateCard({
       draggable={draggable}
       onDragStart={(e) => onDragStart?.(e, template.id)}
     >
-      <CardContent className="flex flex-1 flex-col p-4">
+      <CardContent className="flex flex-1 flex-col px-4 pt-3 pb-4">
         {/* Header */}
-        <div className="mb-2 flex items-start justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="mb-2 flex min-h-10 items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               type="button"
               onClick={() => onToggleFavorite?.(template.id)}
@@ -59,7 +59,9 @@ export function TemplateCard({
                 )}
               />
             </button>
-            <h3 className="truncate text-sm font-semibold">{template.name}</h3>
+            <h3 className="min-w-0 truncate text-sm font-semibold" title={template.name}>
+              {template.name}
+            </h3>
           </div>
           <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
             <Button
@@ -90,7 +92,7 @@ export function TemplateCard({
         </div>
 
         {/* Preview */}
-        <div className="bg-muted/50 mb-3 flex-1 rounded-md p-2.5">
+        <div className="bg-muted/50 mb-3 min-h-[5rem] flex-1 rounded-md p-2.5">
           <p className="text-muted-foreground line-clamp-4 font-mono text-xs leading-relaxed">
             {template.template.slice(0, 160)}...
           </p>
