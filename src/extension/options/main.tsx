@@ -29,24 +29,78 @@ import { useTranslation } from "react-i18next";
 import { HelpCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SettingsView } from "../components/dashboard/SettingsView";
-import { HASH, LIBRARY_VIEW, PATH, VIEW, type LibraryView, type View } from "./constants";
+import {
+  DASHBOARD_HASH,
+  HASH,
+  LIBRARY_VIEW,
+  PATH,
+  VIEW,
+  type LibraryView,
+  type View,
+} from "./constants";
 
-function parseHash(): { view: View; editId: string | null } {
-  const hash = typeof window !== "undefined" ? window.location.hash.slice(1) || "/" : "/";
-  const parts = hash.split("/").filter(Boolean);
-  if (parts[0] === PATH.SETTINGS) return { view: VIEW.SETTINGS, editId: null };
-  if (parts[0] === PATH.EDIT) return { view: VIEW.EDITOR, editId: parts[1] ?? null };
-  return { view: VIEW.DASHBOARD, editId: null };
+interface ParsedHash {
+  view: View;
+  editId: string | null;
+  section: string;
+  tagId: string | null;
 }
 
-function updateHash(view: View, editId: string | null) {
+function parseHash(): ParsedHash {
+  const hash = typeof window !== "undefined" ? window.location.hash.slice(1) || "/" : "/";
+  const parts = hash.split("/").filter(Boolean);
+  if (parts[0] === PATH.SETTINGS) {
+    return { view: VIEW.SETTINGS, editId: null, section: "all", tagId: null };
+  }
+  if (parts[0] === PATH.EDIT) {
+    return { view: VIEW.EDITOR, editId: parts[1] ?? null, section: "all", tagId: null };
+  }
+  if (parts[0] === PATH.MARKETPLACE) {
+    return { view: VIEW.DASHBOARD, editId: null, section: "marketplace", tagId: null };
+  }
+  if (parts[0] === PATH.FAVORITES) {
+    return { view: VIEW.DASHBOARD, editId: null, section: "favorites", tagId: null };
+  }
+  if (parts[0] === PATH.RECENT) {
+    return { view: VIEW.DASHBOARD, editId: null, section: "recent", tagId: null };
+  }
+  if (parts[0] === PATH.COLLECTION && parts[1]) {
+    return {
+      view: VIEW.DASHBOARD,
+      editId: null,
+      section: decodeURIComponent(parts[1]),
+      tagId: null,
+    };
+  }
+  if (parts[0] === PATH.TAG && parts[1]) {
+    return {
+      view: VIEW.DASHBOARD,
+      editId: null,
+      section: "all",
+      tagId: decodeURIComponent(parts[1]),
+    };
+  }
+  return { view: VIEW.DASHBOARD, editId: null, section: "all", tagId: null };
+}
+
+function updateHash(view: View, editId: string | null, section?: string, tagId?: string | null) {
   if (typeof window === "undefined") return;
   if (view === VIEW.EDITOR) {
     window.location.hash = editId ? `${HASH.EDIT}/${editId}` : HASH.EDIT;
   } else if (view === VIEW.SETTINGS) {
     window.location.hash = HASH.SETTINGS;
+  } else if (section === "marketplace") {
+    window.location.hash = DASHBOARD_HASH.MARKETPLACE;
+  } else if (section === "favorites") {
+    window.location.hash = DASHBOARD_HASH.FAVORITES;
+  } else if (section === "recent") {
+    window.location.hash = DASHBOARD_HASH.RECENT;
+  } else if (section?.startsWith("col-")) {
+    window.location.hash = DASHBOARD_HASH.collection(section);
+  } else if (tagId) {
+    window.location.hash = DASHBOARD_HASH.tag(tagId);
   } else {
-    window.location.hash = HASH.DASHBOARD;
+    window.location.hash = DASHBOARD_HASH.ALL;
   }
 }
 
@@ -65,8 +119,8 @@ function App() {
     }
   }, [loading, templates]);
   const [searchQuery, setSearchQuery] = React.useState("");
-  const [activeSection, setActiveSection] = React.useState("all");
-  const [activeTag, setActiveTag] = React.useState<string | null>(null);
+  const [activeSection, setActiveSection] = React.useState(() => parseHash().section);
+  const [activeTag, setActiveTag] = React.useState<string | null>(() => parseHash().tagId);
   const [appSettings, setAppSettings] = React.useState<AppSettings | null>(null);
   const viewMode = appSettings?.libraryView ?? LIBRARY_VIEW.GRID;
   const setViewMode = React.useCallback((mode: LibraryView) => {
@@ -167,13 +221,15 @@ function App() {
 
   React.useEffect(() => {
     const onHashChange = () => {
-      const { view: nextView, editId } = parseHash();
+      const { view: nextView, editId, section, tagId } = parseHash();
       setView(nextView);
       setEditingTemplate(
         nextView === VIEW.EDITOR && editId
           ? (templates.find((t) => t.id === editId) ?? null)
           : null,
       );
+      setActiveSection(section);
+      setActiveTag(tagId ? `#${tagId}` : null);
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -200,7 +256,7 @@ function App() {
       saveTemplate(updated, editingTemplate);
       setView(VIEW.DASHBOARD);
       setEditingTemplate(null);
-      updateHash(VIEW.DASHBOARD, null);
+      updateHash(VIEW.DASHBOARD, null, "all", null);
     },
     [saveTemplate, editingTemplate],
   );
@@ -251,9 +307,14 @@ function App() {
     [templates],
   );
 
-  const handleTagClick = React.useCallback((tag: string) => {
-    setActiveTag((prev) => (prev === tag ? null : tag));
-  }, []);
+  const handleTagClick = React.useCallback(
+    (tag: string) => {
+      const tagSlug = tag.startsWith("#") ? tag.slice(1) : tag;
+      const isDeselect = activeTag === tag;
+      updateHash(VIEW.DASHBOARD, null, activeSection, isDeselect ? null : tagSlug);
+    },
+    [activeSection, activeTag],
+  );
 
   const handleAddCommunityTemplate = React.useCallback(
     (template: Template) => {
@@ -308,12 +369,10 @@ function App() {
           <Sidebar
             activeSection={activeSection}
             onSectionChange={(id) => {
-              setActiveSection(id);
-              setActiveTag(null);
               if (view === VIEW.EDITOR || view === VIEW.SETTINGS) {
                 setView(VIEW.DASHBOARD);
                 setEditingTemplate(null);
-                updateHash(VIEW.DASHBOARD, null);
+                updateHash(VIEW.DASHBOARD, null, id, null);
               }
             }}
             onTagClick={handleTagClick}
@@ -340,7 +399,7 @@ function App() {
                 onExport={handleExport}
                 onAfterSave={() => {
                   setView(VIEW.DASHBOARD);
-                  updateHash(VIEW.DASHBOARD, null);
+                  updateHash(VIEW.DASHBOARD, null, "all", null);
                 }}
               />
             ) : view === VIEW.EDITOR ? (
@@ -351,7 +410,7 @@ function App() {
                 onCancel={() => {
                   setView(VIEW.DASHBOARD);
                   setEditingTemplate(null);
-                  updateHash(VIEW.DASHBOARD, null);
+                  updateHash(VIEW.DASHBOARD, null, "all", null);
                 }}
                 globalUserVariables={appSettings?.globalUserVariables}
               />

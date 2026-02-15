@@ -27,6 +27,27 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { DASHBOARD_HASH } from "@/extension/options/constants";
+
+function getLibraryHref(id: string): string {
+  if (id === "all") return DASHBOARD_HASH.ALL;
+  if (id === "marketplace") return DASHBOARD_HASH.MARKETPLACE;
+  if (id === "favorites") return DASHBOARD_HASH.FAVORITES;
+  if (id === "recent") return DASHBOARD_HASH.RECENT;
+  return DASHBOARD_HASH.ALL;
+}
+
+function getSectionOnlyHref(section: string): string {
+  if (section === "marketplace") return DASHBOARD_HASH.MARKETPLACE;
+  if (section === "favorites") return DASHBOARD_HASH.FAVORITES;
+  if (section === "recent") return DASHBOARD_HASH.RECENT;
+  if (section.startsWith("col-")) return DASHBOARD_HASH.collection(section);
+  return DASHBOARD_HASH.ALL;
+}
+
+function getTagSlug(tag: string): string {
+  return tag.startsWith("#") ? tag.slice(1) : tag;
+}
 
 interface SidebarItem {
   id: string;
@@ -51,7 +72,7 @@ const defaultTags = ["#marketing", "#python", "#blog", "#debugging"];
 
 interface SidebarProps {
   activeSection: string;
-  onSectionChange: (id: string) => void;
+  onSectionChange?: (id: string) => void;
   onTagClick?: (tag: string) => void;
   activeTag?: string | null;
   onDropOnCollection?: (collectionId: string, templateId: string) => void;
@@ -65,8 +86,8 @@ interface SidebarProps {
 
 export function Sidebar({
   activeSection,
-  onSectionChange,
-  onTagClick,
+  onSectionChange: _onSectionChange,
+  onTagClick: _onTagClick,
   activeTag,
   onDropOnCollection,
   collections = [],
@@ -125,15 +146,14 @@ export function Sidebar({
       aria-label={t("dashboard.navLabel")}
     >
       {/* Logo */}
-      <button
-        type="button"
-        onClick={() => onSectionChange("all")}
+      <a
+        href={DASHBOARD_HASH.ALL}
         className="focus-visible:ring-ring flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
         aria-label={t("dashboard.goHome")}
       >
         <Logo size="md" />
         <span className="text-base font-bold">{t("common.appName")}</span>
-      </button>
+      </a>
 
       <ScrollArea className="flex-1">
         <div className="px-3 pb-4">
@@ -146,10 +166,9 @@ export function Sidebar({
           </div>
           <nav className="space-y-0.5" aria-labelledby="sidebar-library-heading">
             {libraryItems.map((item) => (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => onSectionChange(item.id)}
+                href={getLibraryHref(item.id)}
                 className={cn(
                   "focus-visible:ring-ring flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
                   activeSection === item.id
@@ -160,7 +179,7 @@ export function Sidebar({
               >
                 {item.icon}
                 <span>{t(item.labelKey)}</span>
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -196,9 +215,8 @@ export function Sidebar({
                 onDragLeave={handleDragLeave}
                 onDrop={(e) => handleDrop(e, col.id)}
               >
-                <button
-                  type="button"
-                  onClick={() => onSectionChange(col.id)}
+                <a
+                  href={DASHBOARD_HASH.collection(col.id)}
                   className={cn(
                     "focus-visible:ring-ring flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
                     activeSection === col.id
@@ -210,7 +228,7 @@ export function Sidebar({
                 >
                   {collectionIcons[col.id] ?? <FolderClosed className="h-4 w-4" />}
                   <span className="truncate">{col.label}</span>
-                </button>
+                </a>
                 {onDeleteCollection && (
                   <Button
                     type="button"
@@ -313,23 +331,27 @@ export function Sidebar({
             role="group"
             aria-labelledby="sidebar-tags-heading"
           >
-            {defaultTags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => onTagClick?.(tag)}
-                className={cn(
-                  "focus-visible:ring-ring cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
-                  activeTag === tag
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
-                )}
-                aria-current={activeTag === tag ? "true" : undefined}
-                aria-label={tag}
-              >
-                {tag}
-              </button>
-            ))}
+            {defaultTags.map((tag) => {
+              const slug = getTagSlug(tag);
+              const isActive = activeTag === tag;
+              const href = isActive ? getSectionOnlyHref(activeSection) : DASHBOARD_HASH.tag(slug);
+              return (
+                <a
+                  key={tag}
+                  href={href}
+                  className={cn(
+                    "focus-visible:ring-ring cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                  )}
+                  aria-current={isActive ? "true" : undefined}
+                  aria-label={tag}
+                >
+                  {tag}
+                </a>
+              );
+            })}
           </div>
         </div>
       </ScrollArea>
