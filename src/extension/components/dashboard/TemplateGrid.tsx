@@ -94,7 +94,7 @@ export function TemplateGrid({
       {/* Grid */}
       {!isFavorites || templates.length > 0 ? (
         viewMode === LIBRARY_VIEW.GRID ? (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 2xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {templates.map((tpl) => (
               <TemplateCard
                 key={tpl.id}
@@ -129,7 +129,7 @@ export function TemplateGrid({
             )}
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-4">
             {templates.map((tpl) => (
               <TemplateCard
                 key={tpl.id}
