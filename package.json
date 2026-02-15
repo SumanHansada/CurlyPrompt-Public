@@ -15,8 +15,8 @@
     "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
     "test:e2e:ui": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test --ui",
     "test:all": "vitest run && PLAYWRIGHT_BROWSERS_PATH=0 playwright test",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"extension/**/*.html\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"extension/**/*.html\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"extension/**/*.html\" \"*.json\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"extension/**/*.html\" \"*.json\""
   },
   "keywords": [],
   "author": "",
