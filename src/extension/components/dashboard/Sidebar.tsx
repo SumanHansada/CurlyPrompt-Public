@@ -1,16 +1,17 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
-  LayoutGrid,
-  Store,
-  Star,
-  Clock,
-  FolderClosed,
-  PenLine,
-  Code2,
+  BookOpen,
   Briefcase,
+  Clock,
+  Code2,
+  FolderClosed,
+  LayoutGrid,
+  PenLine,
   Plus,
   Settings,
+  Star,
+  Store,
   Trash2,
 } from "lucide-react";
 import { Logo } from "../shared/Logo";
@@ -361,6 +362,26 @@ export function Sidebar({
               );
             })}
           </div>
+
+          <Separator className="my-3" />
+
+          {/* Help & docs */}
+          <div
+            className="text-muted-foreground mb-1 px-2 text-[10px] font-semibold tracking-wider uppercase"
+            id="sidebar-help-heading"
+          >
+            {t("dashboard.helpDocs")}
+          </div>
+          <div className="space-y-1.5 px-2" role="group" aria-labelledby="sidebar-help-heading">
+            <button
+              type="button"
+              className="focus-visible:ring-ring text-muted-foreground hover:bg-muted hover:text-foreground flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>{t("dashboard.viewDocs")}</span>
+            </button>
+          </div>
+
         </div>
       </ScrollArea>
 

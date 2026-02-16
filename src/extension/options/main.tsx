@@ -9,7 +9,6 @@ import { Sidebar } from "../components/dashboard/Sidebar";
 import { DashboardHeader } from "../components/dashboard/DashboardHeader";
 import { TemplateGrid } from "../components/dashboard/TemplateGrid";
 import { MarketplaceView } from "../components/dashboard/MarketplaceView";
-import { ProTipBanner } from "../components/dashboard/ProTipBanner";
 import { TemplateEditorView } from "../components/editor/TemplateEditorView";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -26,7 +25,6 @@ import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
 import { useTranslation } from "react-i18next";
-import { HelpCircle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SettingsView } from "../components/dashboard/SettingsView";
 import {
@@ -460,12 +458,6 @@ function App() {
                       )}
                     </main>
                   </ScrollArea>
-
-                  {activeSection !== SECTION.MARKETPLACE && (
-                    <div className="bg-background min-h-16 border-t px-6 py-4">
-                      <ProTipBanner />
-                    </div>
-                  )}
                 </div>
 
                 <Dialog
