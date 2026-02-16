@@ -1,11 +1,21 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, ChevronUp, Download, GripHorizontal, Search, Upload } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Download,
+  GripHorizontal,
+  Plus,
+  Search,
+  Upload,
+  X,
+} from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -15,7 +25,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import type { VariableConfig, VariableType } from "@/lib/types";
+import type { TagRecord, VariableConfig, VariableType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const TEMPLATE_JSON_MIME = "application/json";
@@ -27,10 +37,14 @@ interface VariableConfigPanelProps {
   onExportTemplate?: () => void;
   /** Import a template JSON payload (shape handled by parent). */
   onImportTemplate?: (data: unknown) => void;
-  /** Global tags shared across templates. */
-  tags: string[];
-  /** Update global tags (persisted by parent). */
-  onUpdateTags: (tags: string[]) => void;
+  /** Tag IDs assigned to this template. */
+  templateTagIds: string[];
+  /** All global tags from the registry. */
+  globalTags: TagRecord[];
+  /** Update the template's tag IDs. */
+  onUpdateTemplateTagIds: (tagIds: string[]) => void;
+  /** Create a new global tag and return it. */
+  onCreateTag: (name: string) => TagRecord;
   className?: string;
 }
 
@@ -157,13 +171,16 @@ export function VariableConfigPanel({
   onUpdateVariable,
   onExportTemplate,
   onImportTemplate,
-  tags,
-  onUpdateTags,
+  templateTagIds,
+  globalTags,
+  onUpdateTemplateTagIds,
+  onCreateTag,
   className,
 }: VariableConfigPanelProps) {
   const { t } = useTranslation();
   const [search, setSearch] = React.useState("");
   const [tagQuery, setTagQuery] = React.useState("");
+  const [tagDropdownOpen, setTagDropdownOpen] = React.useState(false);
   const [splitRatio, setSplitRatio] = React.useState(0.5);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const panelBodyRef = React.useRef<HTMLDivElement>(null);
@@ -203,32 +220,71 @@ export function VariableConfigPanel({
     );
   }, [variables, search]);
 
-  const filteredTags = React.useMemo(() => {
-    if (!tagQuery.trim()) return tags;
-    const q = tagQuery.toLowerCase();
-    return tags.filter((tag) => tag.toLowerCase().includes(q));
-  }, [tags, tagQuery]);
+  const assignedTagSet = React.useMemo(() => new Set(templateTagIds), [templateTagIds]);
 
-  const handleAddTag = React.useCallback(() => {
+  const assignedTags = React.useMemo(
+    () => globalTags.filter((t) => assignedTagSet.has(t.id)),
+    [globalTags, assignedTagSet],
+  );
+
+  const suggestionTags = React.useMemo(() => {
+    const q = tagQuery.toLowerCase().trim();
+    const unassigned = globalTags.filter((t) => !assignedTagSet.has(t.id));
+    if (!q) return unassigned;
+    return unassigned.filter((t) => t.name.includes(q));
+  }, [globalTags, assignedTagSet, tagQuery]);
+
+  const showCreateOption = React.useMemo(() => {
+    const q = tagQuery.toLowerCase().trim();
+    if (!q) return false;
+    return !globalTags.some((t) => t.name === q);
+  }, [globalTags, tagQuery]);
+
+  const handleAssignTag = React.useCallback(
+    (tagId: string) => {
+      if (!assignedTagSet.has(tagId)) {
+        onUpdateTemplateTagIds([...templateTagIds, tagId]);
+      }
+      setTagQuery("");
+      setTagDropdownOpen(false);
+    },
+    [templateTagIds, assignedTagSet, onUpdateTemplateTagIds],
+  );
+
+  const handleRemoveTag = React.useCallback(
+    (tagId: string) => {
+      onUpdateTemplateTagIds(templateTagIds.filter((id) => id !== tagId));
+    },
+    [templateTagIds, onUpdateTemplateTagIds],
+  );
+
+  const handleCreateAndAssign = React.useCallback(() => {
     const trimmed = tagQuery.trim();
     if (!trimmed) return;
-    if (tags.some((tag) => tag.toLowerCase() === trimmed.toLowerCase())) {
-      setTagQuery("");
-      return;
-    }
-    onUpdateTags([...tags, trimmed]);
+    const record = onCreateTag(trimmed);
+    onUpdateTemplateTagIds([...templateTagIds, record.id]);
     setTagQuery("");
-  }, [tagQuery, tags, onUpdateTags]);
+    setTagDropdownOpen(false);
+  }, [tagQuery, templateTagIds, onCreateTag, onUpdateTemplateTagIds]);
 
   const handleTagInputKeyDown = React.useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        handleAddTag();
+        if (showCreateOption) {
+          handleCreateAndAssign();
+        } else if (suggestionTags.length > 0) {
+          handleAssignTag(suggestionTags[0].id);
+        }
       }
     },
-    [handleAddTag],
+    [showCreateOption, handleCreateAndAssign, suggestionTags, handleAssignTag],
   );
+
+  const handleTagDropdownOpenChange = React.useCallback((next: boolean) => {
+    setTagDropdownOpen(next);
+    if (!next) setTagQuery("");
+  }, []);
 
   const handleResizeStart = React.useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -277,7 +333,7 @@ export function VariableConfigPanel({
       </div>
 
       {/* Search */}
-      <div className="h-16 border-b px-4">
+      <div className="h-16 border-b px-4 py-3">
         <div className="relative flex h-full items-center">
           <Search className="text-muted-foreground absolute left-3 h-3.5 w-3.5" />
           <Input
@@ -318,39 +374,111 @@ export function VariableConfigPanel({
           style={{ height: `${(1 - splitRatio) * 100}%` }}
         >
           <ScrollArea className="h-full">
-            {/* Tags header - mirrors variables header */}
+            {/* Tags header */}
             <div className="flex h-24 flex-col justify-between gap-1 border-b px-4 py-3">
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-semibold">{t("editor.tagsLabel")}</h3>
                 <Badge variant="info" className="text-[10px]">
-                  {tags.length}
+                  {assignedTags.length}
                 </Badge>
               </div>
               <p className="text-muted-foreground text-[11px]">{t("editor.tagsHelp")}</p>
             </div>
 
-            {/* Tags search - same visual as variable search */}
-            <div className="h-16 border-b px-4">
-              <div className="relative flex h-full items-center">
-                <Search className="text-muted-foreground absolute left-3 h-3.5 w-3.5" />
-                <Input
-                  value={tagQuery}
-                  onChange={(e) => setTagQuery(e.target.value)}
-                  onKeyDown={handleTagInputKeyDown}
-                  placeholder={t("editor.searchTags")}
-                  className="bg-muted/50 h-9 w-full rounded-lg border-0 pl-9 text-sm shadow-none"
-                />
-              </div>
-            </div>
-
-            {filteredTags.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1.5 px-4 pb-4">
-                {filteredTags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium"
+            {/* Tag picker dropdown + assigned tags */}
+            <div className="h-16 border-b px-4 py-3">
+              <Popover open={tagDropdownOpen} onOpenChange={handleTagDropdownOpenChange}>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    role="combobox"
+                    aria-expanded={tagDropdownOpen}
+                    className="bg-muted/50 h-9 w-full justify-between border-0 text-sm font-normal shadow-none"
                   >
-                    #{tag}
+                    <span className="text-muted-foreground">{t("editor.searchTags")}</span>
+                    <ChevronDown className="text-muted-foreground ml-1 h-3.5 w-3.5 shrink-0" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent
+                  className="w-full min-w-(--radix-popover-trigger-width) p-0"
+                  align="start"
+                  sideOffset={4}
+                >
+                  {/* Search input */}
+                  <div className="border-b p-2">
+                    <div className="relative">
+                      <Search className="text-muted-foreground absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2" />
+                      <Input
+                        value={tagQuery}
+                        onChange={(e) => setTagQuery(e.target.value)}
+                        onKeyDown={(e) => {
+                          e.stopPropagation();
+                          handleTagInputKeyDown(e);
+                        }}
+                        placeholder={t("editor.searchTags")}
+                        className="h-9 pl-8 text-sm"
+                        autoFocus
+                      />
+                    </div>
+                  </div>
+
+                  {/* Results list */}
+                  <div className="scrollbar-theme max-h-[180px] overflow-y-auto overscroll-contain p-1">
+                    {suggestionTags.length === 0 && !showCreateOption && (
+                      <div className="text-muted-foreground py-4 text-center text-xs">
+                        {tagQuery.trim() ? t("common.noResults") : t("editor.allTagsAssigned")}
+                      </div>
+                    )}
+
+                    {suggestionTags.map((tag) => (
+                      <button
+                        key={tag.id}
+                        type="button"
+                        role="option"
+                        className="hover:bg-accent/50 focus:bg-accent focus:text-accent-foreground flex w-full cursor-pointer items-center rounded-sm px-2.5 py-1.5 text-xs outline-none select-none"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          handleAssignTag(tag.id);
+                        }}
+                      >
+                        #{tag.name}
+                      </button>
+                    ))}
+
+                    {showCreateOption && (
+                      <button
+                        type="button"
+                        className="text-primary hover:bg-accent/50 flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium outline-none select-none"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          handleCreateAndAssign();
+                        }}
+                      >
+                        <Plus className="h-3 w-3" />
+                        {t("editor.createTag", { name: tagQuery.trim().toLowerCase() })}
+                      </button>
+                    )}
+                  </div>
+                </PopoverContent>
+              </Popover>
+            </div>
+            {/* Assigned tags */}
+            {assignedTags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 px-4 py-3">
+                {assignedTags.map((tag) => (
+                  <span
+                    key={tag.id}
+                    className="bg-primary/10 text-primary inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
+                  >
+                    #{tag.name}
+                    <button
+                      type="button"
+                      className="hover:text-destructive cursor-pointer"
+                      onClick={() => handleRemoveTag(tag.id)}
+                      aria-label={`Remove ${tag.name}`}
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
                   </span>
                 ))}
               </div>

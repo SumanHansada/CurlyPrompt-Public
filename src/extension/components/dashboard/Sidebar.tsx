@@ -13,6 +13,7 @@ import {
   Star,
   Store,
   Trash2,
+  X,
 } from "lucide-react";
 import { Logo } from "../shared/Logo";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { COLLECTION_ID_PREFIX, DASHBOARD_HASH, SECTION } from "@/extension/options/constants";
+import type { TagRecord } from "@/lib/types";
 
 function getLibraryHref(id: string): string {
   if (id === SECTION.ALL) return DASHBOARD_HASH.ALL;
@@ -44,10 +46,6 @@ function getSectionOnlyHref(section: string): string {
   if (section === SECTION.RECENT) return DASHBOARD_HASH.RECENT;
   if (section.startsWith(COLLECTION_ID_PREFIX)) return DASHBOARD_HASH.collection(section);
   return DASHBOARD_HASH.ALL;
-}
-
-function getTagSlug(tag: string): string {
-  return tag.startsWith("#") ? tag.slice(1) : tag;
 }
 
 interface SidebarItem {
@@ -77,13 +75,13 @@ const collectionIcons: Record<string, React.ReactNode> = {
   [`${COLLECTION_ID_PREFIX}writing`]: <PenLine className="h-4 w-4" />,
 };
 
-const defaultTags = ["#marketing", "#python", "#blog", "#debugging"];
-
 interface SidebarProps {
   activeSection: string;
   onSectionChange?: (id: string) => void;
   onTagClick?: (tag: string) => void;
   activeTag?: string | null;
+  tags?: TagRecord[];
+  onDeleteTag?: (tagId: string) => void;
   onDropOnCollection?: (collectionId: string, templateId: string) => void;
   collections?: Array<{ id: string; label: string }>;
   onCreateCollection?: (label: string) => void;
@@ -98,6 +96,8 @@ export function Sidebar({
   onSectionChange: _onSectionChange,
   onTagClick: _onTagClick,
   activeTag,
+  tags = [],
+  onDeleteTag,
   onDropOnCollection,
   collections = [],
   onCreateCollection,
@@ -340,25 +340,41 @@ export function Sidebar({
             role="group"
             aria-labelledby="sidebar-tags-heading"
           >
-            {defaultTags.map((tag) => {
-              const slug = getTagSlug(tag);
-              const isActive = activeTag === tag;
-              const href = isActive ? getSectionOnlyHref(activeSection) : DASHBOARD_HASH.tag(slug);
+            {tags.map((tag) => {
+              const isActive = activeTag === tag.name;
+              const href = isActive
+                ? getSectionOnlyHref(activeSection)
+                : DASHBOARD_HASH.tag(tag.name);
               return (
-                <a
-                  key={tag}
-                  href={href}
-                  className={cn(
-                    "focus-visible:ring-ring cursor-pointer rounded-full px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
-                    isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                <span key={tag.id} className="group/tag relative inline-flex">
+                  <a
+                    href={href}
+                    className={cn(
+                      "focus-visible:ring-ring cursor-pointer rounded-full px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                    )}
+                    aria-current={isActive ? "true" : undefined}
+                    aria-label={tag.name}
+                  >
+                    #{tag.name}
+                  </a>
+                  {onDeleteTag && (
+                    <button
+                      type="button"
+                      className="bg-destructive text-destructive-foreground absolute -top-1 -right-1 flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-full opacity-0 transition-opacity group-hover/tag:opacity-100"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onDeleteTag(tag.id);
+                      }}
+                      aria-label={`${t("common.delete")} ${tag.name}`}
+                    >
+                      <X className="h-2 w-2" />
+                    </button>
                   )}
-                  aria-current={isActive ? "true" : undefined}
-                  aria-label={tag}
-                >
-                  {tag}
-                </a>
+                </span>
               );
             })}
           </div>

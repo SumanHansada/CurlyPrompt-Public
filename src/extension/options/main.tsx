@@ -107,7 +107,17 @@ function updateHash(view: View, editId: string | null, section?: string, tagId?:
 
 function App() {
   const { t } = useTranslation();
-  const { templates, setTemplates, loading, saveTemplate, getVersions } = useTemplateStore();
+  const {
+    templates,
+    setTemplates,
+    tags,
+    setTags,
+    loading,
+    saveTemplate,
+    getVersions,
+    createTag,
+    deleteTag,
+  } = useTemplateStore();
   const [view, setView] = React.useState<View>(() => parseHash().view);
   const [editingTemplate, setEditingTemplate] = React.useState<Template | null>(null);
 
@@ -135,7 +145,6 @@ function App() {
             googleDriveConnected: false,
             userLocale: undefined,
             globalUserVariables: {},
-            globalTags: [],
             theme: THEME.DARK,
             editorLayout: EDITOR_LAYOUT.VERTICAL,
           },
@@ -148,6 +157,15 @@ function App() {
       applyLocaleFromSettings(s);
     });
   }, []);
+
+  // Build a tag-name lookup from registry for filtering/search
+  const tagNameById = React.useMemo(() => {
+    const map = new Map<string, string>();
+    for (const tag of tags) {
+      map.set(tag.id, tag.name);
+    }
+    return map;
+  }, [tags]);
 
   // Track collection assignments: templateId -> collectionId[]
   const [collectionMap, setCollectionMap] = React.useState<Record<string, string[]>>({});
@@ -190,6 +208,12 @@ function App() {
     setActiveSection((current) => (current === id ? SECTION.ALL : current));
   }, []);
 
+  /** Resolve a template's tagIds to tag names for filtering. */
+  const getTagNames = React.useCallback(
+    (tagIds: string[]): string[] => tagIds.map((id) => tagNameById.get(id) ?? "").filter(Boolean),
+    [tagNameById],
+  );
+
   // Filter templates based on search and active section
   const filteredTemplates = React.useMemo(() => {
     let result = templates;
@@ -205,10 +229,7 @@ function App() {
     }
 
     if (activeTag) {
-      const tagClean = activeTag.replace("#", "");
-      result = result.filter((t) =>
-        t.tags.some((tag) => tag.toLowerCase() === tagClean.toLowerCase()),
-      );
+      result = result.filter((t) => getTagNames(t.tagIds).some((name) => name === activeTag));
     }
 
     if (searchQuery.trim()) {
@@ -217,13 +238,13 @@ function App() {
         (t) =>
           t.name.toLowerCase().includes(q) ||
           t.description?.toLowerCase().includes(q) ||
-          t.tags.some((tag) => tag.toLowerCase().includes(q)) ||
+          getTagNames(t.tagIds).some((name) => name.includes(q)) ||
           t.template.toLowerCase().includes(q),
       );
     }
 
     return result;
-  }, [templates, activeSection, activeTag, searchQuery, collectionMap]);
+  }, [templates, activeSection, activeTag, searchQuery, collectionMap, getTagNames]);
 
   React.useEffect(() => {
     const onHashChange = () => {
@@ -235,7 +256,7 @@ function App() {
           : null,
       );
       setActiveSection(section);
-      setActiveTag(tagId ? `#${tagId}` : null);
+      setActiveTag(tagId ?? null);
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -268,15 +289,26 @@ function App() {
   );
 
   const handleExport = React.useCallback(() => {
-    exportTemplatesAsJSON(templates);
-  }, [templates]);
+    exportTemplatesAsJSON(templates, tags, appSettings?.globalUserVariables);
+  }, [templates, tags, appSettings?.globalUserVariables]);
 
   const handleImport = React.useCallback(
     async (file: File) => {
-      const imported = await importTemplatesFromJSON(file);
-      setTemplates((prev) => [...prev, ...imported]);
+      const result = await importTemplatesFromJSON(file, tags);
+      if (result.tags.length > 0) {
+        setTags((prev) => [...prev, ...result.tags]);
+      }
+      setTemplates((prev) => [...prev, ...result.templates]);
+      if (result.globalUserVariables && Object.keys(result.globalUserVariables).length > 0) {
+        const merged = {
+          ...(appSettings?.globalUserVariables ?? {}),
+          ...result.globalUserVariables,
+        };
+        setAppSettings((prev) => (prev ? { ...prev, globalUserVariables: merged } : prev));
+        saveSettings({ globalUserVariables: merged }).catch(() => {});
+      }
     },
-    [setTemplates],
+    [tags, setTemplates, setTags, appSettings?.globalUserVariables],
   );
 
   const handleDelete = React.useCallback((id: string) => {
@@ -315,11 +347,24 @@ function App() {
 
   const handleTagClick = React.useCallback(
     (tag: string) => {
-      const tagSlug = tag.startsWith("#") ? tag.slice(1) : tag;
       const isDeselect = activeTag === tag;
-      updateHash(VIEW.DASHBOARD, null, activeSection, isDeselect ? null : tagSlug);
+      updateHash(VIEW.DASHBOARD, null, activeSection, isDeselect ? null : tag);
     },
     [activeSection, activeTag],
+  );
+
+  const handleDeleteTag = React.useCallback(
+    (tagId: string) => {
+      deleteTag(tagId);
+      if (activeTag) {
+        const deleted = tags.find((t) => t.id === tagId);
+        if (deleted && deleted.name === activeTag) {
+          setActiveTag(null);
+          updateHash(VIEW.DASHBOARD, null, activeSection, null);
+        }
+      }
+    },
+    [deleteTag, activeTag, tags, activeSection],
   );
 
   const handleAddCommunityTemplate = React.useCallback(
@@ -341,13 +386,6 @@ function App() {
       const existing = prev[templateId] ?? [];
       if (existing.includes(collectionId)) return prev;
       return { ...prev, [templateId]: [...existing, collectionId] };
-    });
-  }, []);
-
-  const handleGlobalTagsChange = React.useCallback((tags: string[]) => {
-    setAppSettings((prev) => (prev ? { ...prev, globalTags: tags } : prev));
-    saveSettings({ globalTags: tags }).catch(() => {
-      // ignore settings persistence errors in editor context
     });
   }, []);
 
@@ -411,6 +449,8 @@ function App() {
             }}
             onTagClick={handleTagClick}
             activeTag={activeTag}
+            tags={tags}
+            onDeleteTag={handleDeleteTag}
             onDropOnCollection={handleDropOnCollection}
             collections={collections}
             onCreateCollection={handleCreateCollection}
@@ -447,8 +487,8 @@ function App() {
                   updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
                 }}
                 globalUserVariables={appSettings?.globalUserVariables}
-                globalTags={appSettings?.globalTags}
-                onGlobalTagsChange={handleGlobalTagsChange}
+                globalTags={tags}
+                onCreateTag={createTag}
                 editorLayout={appSettings?.editorLayout ?? EDITOR_LAYOUT.VERTICAL}
                 onEditorLayoutChange={handleEditorLayoutChange}
               />
@@ -490,6 +530,7 @@ function App() {
                           onToggleFavorite={handleToggleFavorite}
                           onCreateNew={handleCreateNew}
                           onDragStart={handleDragStart}
+                          globalTags={tags}
                         />
                       )}
                     </main>

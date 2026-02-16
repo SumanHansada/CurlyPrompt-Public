@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { highlightVariables } from "@/lib/templateParser";
 import { cn } from "@/lib/utils";
-import type { Template } from "@/lib/types";
+import type { TagRecord, Template } from "@/lib/types";
 
 const TAG_VARIANT_MAP: Record<string, "coding" | "marketing" | "content" | "security" | "info"> = {
   coding: "coding",
@@ -19,6 +19,7 @@ const TAG_VARIANT_MAP: Record<string, "coding" | "marketing" | "content" | "secu
 
 interface TemplateCardProps {
   template: Template;
+  globalTags?: TagRecord[];
   onEdit?: (id: string) => void;
   onCopy?: (id: string) => void;
   onDelete?: (id: string) => void;
@@ -29,6 +30,7 @@ interface TemplateCardProps {
 
 export function TemplateCard({
   template,
+  globalTags = [],
   onEdit,
   onCopy,
   onDelete,
@@ -36,6 +38,10 @@ export function TemplateCard({
   draggable,
   onDragStart,
 }: TemplateCardProps) {
+  const tagNameById = new Map(globalTags.map((t) => [t.id, t.name]));
+  const resolvedTagNames = template.tagIds
+    .map((id) => tagNameById.get(id))
+    .filter((name): name is string => !!name);
   return (
     <Card
       className={cn(
@@ -105,7 +111,7 @@ export function TemplateCard({
 
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
-          {template.tags.map((tag) => (
+          {resolvedTagNames.map((tag) => (
             <Badge
               key={tag}
               variant={TAG_VARIANT_MAP[tag] ?? "info"}

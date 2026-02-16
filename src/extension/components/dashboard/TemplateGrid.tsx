@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { LIBRARY_VIEW, type LibraryView } from "@/lib/constants";
 import { SECTION } from "@/extension/options/constants";
-import type { Template } from "@/lib/types";
+import type { TagRecord, Template } from "@/lib/types";
 import { TemplateCard } from "./TemplateCard";
 
 interface TemplateGridProps {
@@ -19,6 +19,7 @@ interface TemplateGridProps {
   onToggleFavorite?: (id: string) => void;
   onCreateNew?: () => void;
   onDragStart?: (e: React.DragEvent, id: string) => void;
+  globalTags?: TagRecord[];
 }
 
 export function TemplateGrid({
@@ -32,6 +33,7 @@ export function TemplateGrid({
   onToggleFavorite,
   onCreateNew,
   onDragStart,
+  globalTags = [],
 }: TemplateGridProps) {
   const { t } = useTranslation();
   const isFavorites = activeSection === SECTION.FAVORITES;
@@ -99,6 +101,7 @@ export function TemplateGrid({
               <TemplateCard
                 key={tpl.id}
                 template={tpl}
+                globalTags={globalTags}
                 onEdit={onEdit}
                 onCopy={onCopy}
                 onDelete={onDelete}
@@ -134,6 +137,7 @@ export function TemplateGrid({
               <TemplateCard
                 key={tpl.id}
                 template={tpl}
+                globalTags={globalTags}
                 onEdit={onEdit}
                 onCopy={onCopy}
                 onDelete={onDelete}

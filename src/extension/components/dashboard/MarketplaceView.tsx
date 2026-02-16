@@ -41,7 +41,7 @@ function communityToTemplate(ct: CommunityTemplate): Template {
     source: "local",
     name: ct.name,
     template: ct.template,
-    tags: ct.tags,
+    tagIds: [],
     variables,
     isFavorite: false,
     createdAt: now,

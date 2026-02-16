@@ -1,7 +1,12 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { TemplateCard } from "../dashboard/TemplateCard";
-import type { Template } from "@/lib/types";
+import type { TagRecord, Template } from "@/lib/types";
+
+const globalTags: TagRecord[] = [
+  { id: "tag-coding", name: "coding", createdAt: "2025-01-01T00:00:00Z" },
+  { id: "tag-marketing", name: "marketing", createdAt: "2025-01-01T00:00:00Z" },
+];
 
 const template: Template = {
   id: "tpl-1",
@@ -13,7 +18,7 @@ const template: Template = {
     { key: "name", label: "Name", type: "text", required: true },
     { key: "place", label: "Place", type: "text", required: false },
   ],
-  tags: ["coding", "marketing"],
+  tagIds: ["tag-coding", "tag-marketing"],
   isFavorite: false,
   createdAt: "2025-01-01T00:00:00Z",
   updatedAt: "2025-01-01T00:00:00Z",
@@ -31,7 +36,7 @@ describe("TemplateCard", () => {
   });
 
   it("renders tags as badges", () => {
-    render(<TemplateCard template={template} />);
+    render(<TemplateCard template={template} globalTags={globalTags} />);
     expect(screen.getByText("coding")).toBeInTheDocument();
     expect(screen.getByText("marketing")).toBeInTheDocument();
   });

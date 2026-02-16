@@ -12,8 +12,8 @@ import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import { isSystemVariable } from "@/lib/systemVariables";
 import { isGlobalUserVariable } from "@/lib/globalUserVariables";
 import { EDITOR_LAYOUT } from "@/lib/constants";
-import type { Template, TemplateVersion, VariableConfig } from "@/lib/types";
-import type { EditorLayout, GlobalTags, GlobalUserVariables } from "@/lib/settings";
+import type { TagRecord, Template, TemplateVersion, VariableConfig } from "@/lib/types";
+import type { EditorLayout, GlobalUserVariables } from "@/lib/settings";
 
 interface TemplateEditorViewProps {
   template: Template | null;
@@ -22,10 +22,10 @@ interface TemplateEditorViewProps {
   onCancel: () => void;
   /** Global user variables from settings for prompt preview. */
   globalUserVariables?: GlobalUserVariables;
-  /** Global tags from settings, shared across templates. */
-  globalTags?: GlobalTags;
-  /** Persist updates to global tags. */
-  onGlobalTagsChange?: (tags: GlobalTags) => void;
+  /** All global tags from the registry. */
+  globalTags?: TagRecord[];
+  /** Create a new global tag and return it. */
+  onCreateTag?: (name: string) => TagRecord;
   /** Editor layout: vertical (side-by-side) or horizontal (stacked). */
   editorLayout?: EditorLayout;
   /** Called when user toggles layout; parent should persist. */
@@ -38,8 +38,8 @@ export function TemplateEditorView({
   onSave,
   onCancel,
   globalUserVariables,
-  globalTags,
-  onGlobalTagsChange,
+  globalTags = [],
+  onCreateTag,
   editorLayout = EDITOR_LAYOUT.VERTICAL,
   onEditorLayoutChange,
 }: TemplateEditorViewProps) {
@@ -49,6 +49,7 @@ export function TemplateEditorView({
   const [name, setName] = React.useState(template?.name ?? "");
   const [templateText, setTemplateText] = React.useState(template?.template ?? "");
   const [variables, setVariables] = React.useState<VariableConfig[]>(template?.variables ?? []);
+  const [tagIds, setTagIds] = React.useState<string[]>(template?.tagIds ?? []);
   const [lastSaved, setLastSaved] = React.useState<Date | null>(isNew ? null : new Date());
   const textareaRef = React.useRef<TemplateTextareaHandle>(null);
 
@@ -57,6 +58,7 @@ export function TemplateEditorView({
     setName(template?.name ?? "");
     setTemplateText(template?.template ?? "");
     setVariables(template?.variables ?? []);
+    setTagIds(template?.tagIds ?? []);
     setLastSaved(template ? new Date() : null);
   }, [template?.id]);
 
@@ -135,22 +137,31 @@ export function TemplateEditorView({
       description: template?.description ?? "",
       template: templateText,
       variables,
-      tags: template?.tags ?? [],
+      tagIds,
       category: template?.category,
       isFavorite: template?.isFavorite ?? false,
       createdAt: template?.createdAt ?? now,
       updatedAt: now,
     };
-  }, [template, name, templateText, variables, t]);
+  }, [template, name, templateText, variables, tagIds, t]);
 
   const handleExportTemplate = React.useCallback(() => {
     const current = buildCurrentTemplate();
+    const referencedTags = globalTags.filter((t) => current.tagIds.includes(t.id));
     const safeName = (current.name || "template")
       .toLowerCase()
       .replace(/\s+/g, "-")
       .replace(/[^a-z0-9-]/g, "")
       .slice(0, 40);
-    const data = JSON.stringify({ version: 1, template: current }, null, 2);
+    const payload: Record<string, unknown> = {
+      version: 1,
+      tags: referencedTags,
+      templates: [current],
+    };
+    if (globalUserVariables && Object.keys(globalUserVariables).length > 0) {
+      payload.globalUserVariables = globalUserVariables;
+    }
+    const data = JSON.stringify(payload, null, 2);
     const blob = new Blob([data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -158,7 +169,7 @@ export function TemplateEditorView({
     a.download = `curlyprompt-template-${safeName || "untitled"}.json`;
     a.click();
     URL.revokeObjectURL(url);
-  }, [buildCurrentTemplate]);
+  }, [buildCurrentTemplate, globalTags, globalUserVariables]);
 
   const handleImportTemplate = React.useCallback((payload: unknown) => {
     if (!payload || typeof payload !== "object") return;
@@ -188,11 +199,19 @@ export function TemplateEditorView({
     }
   }, []);
 
-  const handleUpdateTags = React.useCallback(
-    (tags: string[]) => {
-      onGlobalTagsChange?.(tags);
+  const handleCreateTag = React.useCallback(
+    (name: string): TagRecord => {
+      if (!onCreateTag) {
+        const fallback: TagRecord = {
+          id: crypto.randomUUID(),
+          name: name.toLowerCase().trim(),
+          createdAt: new Date().toISOString(),
+        };
+        return fallback;
+      }
+      return onCreateTag(name);
     },
-    [onGlobalTagsChange],
+    [onCreateTag],
   );
 
   // Auto-save simulation
@@ -212,6 +231,7 @@ export function TemplateEditorView({
     setName(version.name);
     setTemplateText(version.template);
     setVariables(version.variables);
+    setTagIds(version.tagIds ?? []);
   }, []);
 
   const handleBold = React.useCallback(() => {
@@ -293,6 +313,7 @@ export function TemplateEditorView({
               onUnderline={handleUnderline}
               onInsertVariable={handleInsertVariable}
               variables={variables.map((v) => v.key)}
+              globalVariableKeys={Object.keys(globalVars)}
               onSelectVariable={handleSelectVariable}
               onInsertIfElse={handleInsertIfElse}
             />
@@ -318,14 +339,16 @@ export function TemplateEditorView({
           />
         </div>
 
-        {/* Variable config panel - always on the right, unchanged */}
+        {/* Variable config panel - always on the right */}
         <VariableConfigPanel
           variables={variables}
           onUpdateVariable={handleUpdateVariable}
           onExportTemplate={handleExportTemplate}
           onImportTemplate={handleImportTemplate}
-          tags={globalTags ?? []}
-          onUpdateTags={handleUpdateTags}
+          templateTagIds={tagIds}
+          globalTags={globalTags}
+          onUpdateTemplateTagIds={setTagIds}
+          onCreateTag={handleCreateTag}
           className="w-[320px] shrink-0"
         />
       </div>

@@ -65,7 +65,7 @@ export function SettingsView({
 }: SettingsViewProps) {
   const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
-  const { templates } = useTemplateStore();
+  const { templates, tags } = useTemplateStore();
 
   const [settings, setSettings] = React.useState<AppSettings>(
     () =>
@@ -76,7 +76,6 @@ export function SettingsView({
         googleDriveConnected: false,
         userLocale: undefined,
         globalUserVariables: {},
-        globalTags: [],
         theme: THEME.DARK,
         editorLayout: EDITOR_LAYOUT.VERTICAL,
       },
@@ -134,9 +133,9 @@ export function SettingsView({
     if (onExport) {
       onExport();
     } else {
-      exportTemplatesAsJSON(templates);
+      exportTemplatesAsJSON(templates, tags, settings?.globalUserVariables);
     }
-  }, [onExport, templates]);
+  }, [onExport, templates, tags, settings?.globalUserVariables]);
 
   const handleClearAllLocalData = React.useCallback(() => {
     if (typeof chrome !== "undefined" && chrome.storage?.local) {
@@ -154,7 +153,6 @@ export function SettingsView({
       googleDriveConnected: false,
       userLocale: undefined,
       globalUserVariables: {},
-      globalTags: [],
       theme: THEME.DARK,
       editorLayout: EDITOR_LAYOUT.VERTICAL,
     });
@@ -415,22 +413,22 @@ export function SettingsView({
                       <Button
                         onClick={() => {
                           const k = newVarKey.trim();
-                          if (k) {
-                            setSettings((prev) => {
-                              const next = { ...(prev.globalUserVariables ?? {}) };
-                              if (editingVarKey && editingVarKey !== k) {
-                                delete next[editingVarKey];
-                              }
-                              next[k] = newVarValue;
-                              return { ...prev, globalUserVariables: next };
-                            });
-                            setVarSavedToastVisible(true);
-                            setTimeout(() => setVarSavedToastVisible(false), 2000);
-                            setGlobalVarDialogOpen(false);
-                            setEditingVarKey(null);
-                            setNewVarKey("");
-                            setNewVarValue("");
+                          if (!k) return;
+                          const nextVars = { ...(settings.globalUserVariables ?? {}) };
+                          if (editingVarKey && editingVarKey !== k) {
+                            delete nextVars[editingVarKey];
                           }
+                          nextVars[k] = newVarValue;
+                          const updated = { ...settings, globalUserVariables: nextVars };
+                          setSettings(updated);
+                          saveSettings({ globalUserVariables: nextVars }).catch(() => {});
+                          onSettingsChange?.(updated);
+                          setVarSavedToastVisible(true);
+                          setTimeout(() => setVarSavedToastVisible(false), 2000);
+                          setGlobalVarDialogOpen(false);
+                          setEditingVarKey(null);
+                          setNewVarKey("");
+                          setNewVarValue("");
                         }}
                       >
                         {t("settings.saveVariable")}

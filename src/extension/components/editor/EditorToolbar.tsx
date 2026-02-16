@@ -11,7 +11,10 @@ interface EditorToolbarProps {
   onUnderline?: () => void;
   /** Opens variable picker or inserts variable. If onSelectVariable provided with variables, renders popover. */
   onInsertVariable?: () => void;
+  /** Template-local variable keys (from template's VariableConfig). */
   variables?: string[];
+  /** Global user variable keys (from settings). Shown in insert variable picker for all templates. */
+  globalVariableKeys?: string[];
   onSelectVariable?: (name: string) => void;
   onInsertIfElse?: () => void;
   wordCount: number;
@@ -24,6 +27,7 @@ export function EditorToolbar({
   onUnderline,
   onInsertVariable,
   variables = [],
+  globalVariableKeys = [],
   onSelectVariable,
   onInsertIfElse,
   wordCount,
@@ -31,6 +35,8 @@ export function EditorToolbar({
 }: EditorToolbarProps) {
   const { t } = useTranslation();
   const [varPickerOpen, setVarPickerOpen] = React.useState(false);
+
+  const hasAnyVariables = variables.length > 0 || globalVariableKeys.length > 0;
 
   const handleSelectVariable = (name: string) => {
     onSelectVariable?.(name);
@@ -69,7 +75,7 @@ export function EditorToolbar({
 
       <Separator orientation="vertical" className="mx-1 h-5" />
 
-      {variables.length > 0 && onSelectVariable ? (
+      {hasAnyVariables && onSelectVariable ? (
         <Popover open={varPickerOpen} onOpenChange={setVarPickerOpen}>
           <PopoverTrigger asChild>{insertVariableTrigger}</PopoverTrigger>
           <PopoverContent align="start" className="w-56 p-2">
@@ -96,6 +102,26 @@ export function EditorToolbar({
                   {`{{${v}}}`}
                 </Button>
               ))}
+              {globalVariableKeys.length > 0 && (
+                <>
+                  <Separator className="my-1" />
+                  <p className="text-muted-foreground px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase">
+                    {t("editor.globalVariables")}
+                  </p>
+                  {globalVariableKeys.map((key) => (
+                    <Button
+                      key={key}
+                      variant="ghost"
+                      size="sm"
+                      className="justify-start font-mono text-sm"
+                      onClick={() => handleSelectVariable(key)}
+                      type="button"
+                    >
+                      {`{{${key}}}`}
+                    </Button>
+                  ))}
+                </>
+              )}
             </div>
           </PopoverContent>
         </Popover>
