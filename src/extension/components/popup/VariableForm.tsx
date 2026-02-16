@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Settings2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -15,6 +15,82 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { VariableConfig } from "@/lib/types";
+
+const SLIDER_MIN = 100;
+const SLIDER_MAX = 2000;
+const SLIDER_STEP = 10;
+
+function NumberVariableField({
+  variable,
+  value,
+  onChange,
+}: {
+  variable: VariableConfig;
+  value: unknown;
+  onChange: (value: unknown) => void;
+}) {
+  const { t } = useTranslation();
+  const numValue = Number(value) ?? Number(variable.defaultValue) ?? (SLIDER_MIN + SLIDER_MAX) / 2;
+  const clampedValue = Math.min(SLIDER_MAX, Math.max(SLIDER_MIN, numValue));
+
+  const [inputStr, setInputStr] = useState<string | null>(null);
+  useEffect(() => {
+    setInputStr(null);
+  }, [clampedValue]);
+
+  const displayValue = inputStr ?? String(clampedValue);
+
+  const commit = (raw: string) => {
+    const n = Number.parseFloat(raw);
+    if (!Number.isNaN(n)) {
+      const v = Math.min(SLIDER_MAX, Math.max(SLIDER_MIN, Math.round(n)));
+      onChange(v);
+    }
+    setInputStr(null);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <label className="text-sm font-medium">{variable.label}</label>
+        <Badge variant="warning" className="font-mono text-[10px]">
+          {`{{${variable.key}}}`}
+        </Badge>
+      </div>
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <Slider
+            value={[clampedValue]}
+            onValueChange={([v]) => onChange(v)}
+            min={SLIDER_MIN}
+            max={SLIDER_MAX}
+            step={SLIDER_STEP}
+          />
+        </div>
+        <Input
+          type="number"
+          min={SLIDER_MIN}
+          max={SLIDER_MAX}
+          step={SLIDER_STEP}
+          value={displayValue}
+          onChange={(e) => setInputStr(e.target.value)}
+          onBlur={(e) => commit(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.currentTarget.blur();
+            }
+          }}
+          className="h-9 w-20 shrink-0 text-right tabular-nums"
+        />
+      </div>
+      <div className="text-muted-foreground flex justify-between text-xs">
+        <span>{t("popup.sliderShort")}</span>
+        <span>{t("popup.sliderMedium")}</span>
+        <span>{t("popup.sliderLong")}</span>
+      </div>
+    </div>
+  );
+}
 
 interface VariableFormProps {
   variables: VariableConfig[];
@@ -77,38 +153,8 @@ function VariableField({
         </div>
       );
 
-    case "number": {
-      const numValue = Number(value) || Number(variable.defaultValue) || 500;
-      return (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <label className="text-sm font-medium">{variable.label}</label>
-            <Badge variant="warning" className="font-mono text-[10px]">
-              {`{{${variable.key}}}`}
-            </Badge>
-          </div>
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="min-w-0 flex-1">
-              <Slider
-                value={[numValue]}
-                onValueChange={([v]) => onChange(v)}
-                min={100}
-                max={2000}
-                step={100}
-              />
-            </div>
-            <span className="text-muted-foreground w-14 shrink-0 text-right text-sm tabular-nums">
-              {numValue}
-            </span>
-          </div>
-          <div className="text-muted-foreground flex justify-between text-xs">
-            <span>{t("popup.sliderShort")}</span>
-            <span>{t("popup.sliderMedium")}</span>
-            <span>{t("popup.sliderLong")}</span>
-          </div>
-        </div>
-      );
-    }
+    case "number":
+      return <NumberVariableField variable={variable} value={value} onChange={onChange} />;
 
     case "boolean":
       return (
@@ -176,7 +222,7 @@ export function VariableForm({ variables, values, onChange }: VariableFormProps)
           {t("popup.variablesDetected", { count: variables.length })}
         </span>
       </div>
-      <ScrollArea className="max-h-[320px]">
+      <ScrollArea className="h-full">
         <div className="space-y-4">
           {variables.map((v) => (
             <VariableField
