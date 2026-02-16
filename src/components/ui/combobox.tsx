@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
@@ -96,14 +96,17 @@ export function Combobox({
         align="start"
       >
         <div className="border-b p-2">
-          <Input
-            placeholder={searchPlaceholder}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="h-9"
-            autoFocus
-            onKeyDown={(e) => e.stopPropagation()}
-          />
+          <div className="relative">
+            <Search className="text-muted-foreground absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2" />
+            <Input
+              placeholder={searchPlaceholder}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="h-9 pl-8 text-sm"
+              autoFocus
+              onKeyDown={(e) => e.stopPropagation()}
+            />
+          </div>
         </div>
         <div
           className="scrollbar-theme overflow-y-auto overscroll-contain"
