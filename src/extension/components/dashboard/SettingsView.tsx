@@ -5,6 +5,7 @@ import { GoogleDriveIcon } from "@hugeicons/core-free-icons";
 import {
   LayoutGrid,
   List,
+  Monitor,
   Moon,
   Palette,
   Sun,
@@ -211,6 +212,15 @@ export function SettingsView({
                     >
                       <Sun className="h-4 w-4" />
                       {t("settings.light")}
+                    </Button>
+                    <Button
+                      variant={theme === THEME.SYSTEM ? "default" : "ghost"}
+                      size="sm"
+                      className="h-9 min-w-[72px] gap-1.5 px-3"
+                      onClick={() => setTheme(THEME.SYSTEM)}
+                    >
+                      <Monitor className="h-4 w-4" />
+                      {t("settings.system")}
                     </Button>
                   </div>
                 </div>
