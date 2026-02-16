@@ -57,6 +57,7 @@
     "templateLibrary": "Template Library",
     "templateLibraryDesc": "Manage and deploy your dynamic AI prompt workflows.",
     "helpDocs": "Help & Docs",
+    "helpDocsPageDescription": "Guides, tips, and documentation for using templates and variables.",
     "viewDocs": "View docs",
     "community": "Community",
     "joinDiscord": "Join Discord",

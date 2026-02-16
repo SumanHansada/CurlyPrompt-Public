@@ -1,12 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
-  BookOpen,
   Briefcase,
   Clock,
   Code2,
   FolderClosed,
   LayoutGrid,
+  Library,
   PenLine,
   Plus,
   Settings,
@@ -381,22 +381,28 @@ export function Sidebar({
 
           <Separator className="my-3" />
 
-          {/* Help & docs */}
+          {/* Help & Docs — same nav pattern as Library / Collections */}
           <div
             className="text-muted-foreground mb-1 px-2 text-[10px] font-semibold tracking-wider uppercase"
             id="sidebar-help-heading"
           >
             {t("dashboard.helpDocs")}
           </div>
-          <div className="space-y-1.5 px-2" role="group" aria-labelledby="sidebar-help-heading">
-            <button
-              type="button"
-              className="focus-visible:ring-ring text-muted-foreground hover:bg-muted hover:text-foreground flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
+          <nav className="space-y-0.5" aria-labelledby="sidebar-help-heading">
+            <a
+              href={DASHBOARD_HASH.DOCS}
+              className={cn(
+                "focus-visible:ring-ring flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
+                activeSection === SECTION.DOCS
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+              aria-current={activeSection === SECTION.DOCS ? "page" : undefined}
             >
-              <BookOpen className="h-3.5 w-3.5" />
+              <Library className="h-4 w-4" />
               <span>{t("dashboard.viewDocs")}</span>
-            </button>
-          </div>
+            </a>
+          </nav>
         </div>
       </ScrollArea>
 

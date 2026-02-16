@@ -9,6 +9,7 @@ import { Sidebar } from "../components/dashboard/Sidebar";
 import { DashboardHeader } from "../components/dashboard/DashboardHeader";
 import { TemplateGrid } from "../components/dashboard/TemplateGrid";
 import { MarketplaceView } from "../components/dashboard/MarketplaceView";
+import { HelpDocsView } from "../components/dashboard/HelpDocsView";
 import { TemplateEditorView } from "../components/editor/TemplateEditorView";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -65,6 +66,9 @@ function parseHash(): ParsedHash {
   if (parts[0] === PATH.RECENT) {
     return { view: VIEW.DASHBOARD, editId: null, section: SECTION.RECENT, tagId: null };
   }
+  if (parts[0] === PATH.DOCS) {
+    return { view: VIEW.DASHBOARD, editId: null, section: SECTION.DOCS, tagId: null };
+  }
   if (parts[0] === PATH.COLLECTION && parts[1]) {
     return {
       view: VIEW.DASHBOARD,
@@ -96,6 +100,8 @@ function updateHash(view: View, editId: string | null, section?: string, tagId?:
     window.location.hash = DASHBOARD_HASH.FAVORITES;
   } else if (section === SECTION.RECENT) {
     window.location.hash = DASHBOARD_HASH.RECENT;
+  } else if (section === SECTION.DOCS) {
+    window.location.hash = DASHBOARD_HASH.DOCS;
   } else if (section?.startsWith(COLLECTION_ID_PREFIX)) {
     window.location.hash = DASHBOARD_HASH.collection(section);
   } else if (tagId) {
@@ -528,7 +534,9 @@ function App() {
                 <div className="flex min-h-0 flex-1 flex-col">
                   <ScrollArea className="flex-1">
                     <main className="p-6">
-                      {activeSection === SECTION.MARKETPLACE ? (
+                      {activeSection === SECTION.DOCS ? (
+                        <HelpDocsView />
+                      ) : activeSection === SECTION.MARKETPLACE ? (
                         <MarketplaceView
                           searchQuery={searchQuery}
                           onAddToLibrary={handleAddCommunityTemplate}

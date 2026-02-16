@@ -20,14 +20,16 @@ export const PATH = {
   RECENT: "recent",
   COLLECTION: "collection",
   TAG: "tag",
+  DOCS: "docs",
 } as const;
 
-/** Dashboard section ids for library/collections (used in routing and sidebar). */
+/** Dashboard section ids for library/collections/docs (used in routing and sidebar). */
 export const SECTION = {
   ALL: "all",
   MARKETPLACE: PATH.MARKETPLACE,
   FAVORITES: PATH.FAVORITES,
   RECENT: PATH.RECENT,
+  DOCS: PATH.DOCS,
 } as const;
 
 /** Prefix for collection ids (e.g. col-professional). */
@@ -48,6 +50,7 @@ export const DASHBOARD_HASH = {
   MARKETPLACE: "#/marketplace",
   FAVORITES: "#/favorites",
   RECENT: "#/recent",
+  DOCS: "#/docs",
   collection: (id: string) => `#/collection/${encodeURIComponent(id)}`,
   tag: (slug: string) => `#/tag/${encodeURIComponent(slug)}`,
 } as const;
