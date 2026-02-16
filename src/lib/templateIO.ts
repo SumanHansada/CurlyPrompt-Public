@@ -1,6 +1,41 @@
 import type { TagRecord, Template } from "./types";
 import type { GlobalUserVariables } from "./settings";
 
+function downloadJSON(data: string, filename: string): void {
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/** Export a single template as JSON (version 1). Uses only tags referenced by the template. */
+export function exportTemplateAsJSON(
+  template: Template,
+  tags: TagRecord[],
+  globalUserVariables?: GlobalUserVariables,
+): void {
+  const referencedTags = tags.filter((t) => template.tagIds.includes(t.id));
+  const payload: Record<string, unknown> = {
+    version: 1,
+    tags: referencedTags,
+    templates: [template],
+  };
+  if (globalUserVariables && Object.keys(globalUserVariables).length > 0) {
+    payload.globalUserVariables = globalUserVariables;
+  }
+  const safeName = (template.name || "template")
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "")
+    .slice(0, 40);
+  downloadJSON(JSON.stringify(payload, null, 2), `curlyprompt-template-${safeName}.json`);
+}
+
 /** Export templates, tags, and optionally global user variables as a self-contained JSON file (version 1). */
 export function exportTemplatesAsJSON(
   templates: Template[],
@@ -11,16 +46,10 @@ export function exportTemplatesAsJSON(
   if (globalUserVariables && Object.keys(globalUserVariables).length > 0) {
     payload.globalUserVariables = globalUserVariables;
   }
-  const data = JSON.stringify(payload, null, 2);
-  const blob = new Blob([data], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `curlyprompt-templates-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadJSON(
+    JSON.stringify(payload, null, 2),
+    `curlyprompt-templates-${new Date().toISOString().slice(0, 10)}.json`,
+  );
 }
 
 export interface ImportResult {

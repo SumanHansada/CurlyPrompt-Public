@@ -15,6 +15,7 @@ interface TemplateGridProps {
   activeSection?: string;
   onEdit?: (id: string) => void;
   onCopy?: (id: string) => void;
+  onDownload?: (id: string) => void;
   onDelete?: (id: string) => void;
   onToggleFavorite?: (id: string) => void;
   onCreateNew?: () => void;
@@ -29,6 +30,7 @@ export function TemplateGrid({
   activeSection = SECTION.ALL,
   onEdit,
   onCopy,
+  onDownload,
   onDelete,
   onToggleFavorite,
   onCreateNew,
@@ -104,6 +106,7 @@ export function TemplateGrid({
                 globalTags={globalTags}
                 onEdit={onEdit}
                 onCopy={onCopy}
+                onDownload={onDownload}
                 onDelete={onDelete}
                 onToggleFavorite={onToggleFavorite}
                 draggable
@@ -140,6 +143,7 @@ export function TemplateGrid({
                 globalTags={globalTags}
                 onEdit={onEdit}
                 onCopy={onCopy}
+                onDownload={onDownload}
                 onDelete={onDelete}
                 onToggleFavorite={onToggleFavorite}
                 draggable

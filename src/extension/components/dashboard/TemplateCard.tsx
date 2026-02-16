@@ -1,4 +1,4 @@
-import { Star, Copy, Pencil, Trash2 } from "lucide-react";
+import { Star, Copy, Download, Pencil, Trash2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,7 @@ interface TemplateCardProps {
   globalTags?: TagRecord[];
   onEdit?: (id: string) => void;
   onCopy?: (id: string) => void;
+  onDownload?: (id: string) => void;
   onDelete?: (id: string) => void;
   onToggleFavorite?: (id: string) => void;
   draggable?: boolean;
@@ -33,6 +34,7 @@ export function TemplateCard({
   globalTags = [],
   onEdit,
   onCopy,
+  onDownload,
   onDelete,
   onToggleFavorite,
   draggable,
@@ -81,6 +83,14 @@ export function TemplateCard({
               onClick={() => onCopy?.(template.id)}
             >
               <Copy className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="h-6 w-6"
+              onClick={() => onDownload?.(template.id)}
+            >
+              <Download className="h-3 w-3" />
             </Button>
             <Button
               variant="ghost"

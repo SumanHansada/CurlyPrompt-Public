@@ -23,7 +23,11 @@ import {
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { EDITOR_LAYOUT, THEME } from "@/lib/constants";
 import { getSettings, saveSettings, SETTINGS_KEY, type AppSettings } from "@/lib/settings";
-import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
+import {
+  exportTemplateAsJSON,
+  exportTemplatesAsJSON,
+  importTemplatesFromJSON,
+} from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
 import { useTranslation } from "react-i18next";
@@ -315,6 +319,16 @@ function App() {
     exportTemplatesAsJSON(templates, tags, appSettings?.globalUserVariables);
   }, [templates, tags, appSettings?.globalUserVariables]);
 
+  const handleDownloadTemplate = React.useCallback(
+    (id: string) => {
+      const template = templates.find((t) => t.id === id);
+      if (template) {
+        exportTemplateAsJSON(template, tags, appSettings?.globalUserVariables);
+      }
+    },
+    [templates, tags, appSettings?.globalUserVariables],
+  );
+
   const handleImport = React.useCallback(
     async (file: File) => {
       const result = await importTemplatesFromJSON(file, tags);
@@ -551,6 +565,7 @@ function App() {
                           activeSection={activeSection}
                           onEdit={handleEdit}
                           onCopy={handleCopy}
+                          onDownload={handleDownloadTemplate}
                           onDelete={handleDelete}
                           onToggleFavorite={handleToggleFavorite}
                           onCreateNew={handleCreateNew}
