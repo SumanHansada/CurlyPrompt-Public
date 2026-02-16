@@ -7,7 +7,8 @@
     "delete": "Delete",
     "import": "Import",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "noResults": "No results found."
   },
   "popup": {
     "version": "Extension v{{version}}",
@@ -99,6 +100,7 @@
     "versionHistoryDescription": "Browse and restore a previous version of this template.",
     "insertVariable": "Insert Variable",
     "newVariable": "New variable…",
+    "globalVariables": "Global",
     "insertIfElse": "Insert if/else",
     "words": "Words: {{count}}",
     "characters": "Characters: {{count}}",
@@ -131,6 +133,8 @@
     "templateNamePlaceholder": "Template name...",
     "tagsLabel": "Tags",
     "searchTags": "Search or add tags...",
+    "createTag": "Create \"{{name}}\"",
+    "allTagsAssigned": "All tags assigned.",
     "tagsHelp": "Use tags to organize and find templates faster. Visible across your entire workspace.",
     "layoutToggle": "Toggle editor layout",
     "layoutVertical": "Switch to side-by-side layout",
