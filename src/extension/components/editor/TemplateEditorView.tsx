@@ -195,7 +195,7 @@ export function TemplateEditorView({
         {/* Editor panel */}
         <div className="flex flex-1 flex-col">
           {/* Title - above toolbar */}
-          <div className="border-b px-4 py-2">
+          <div className="h-12 border-b px-4 py-2">
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}

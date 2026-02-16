@@ -1,5 +1,6 @@
 /**
- * Conditional block syntax: {{#if var}}, {{else}}, {{else if var}}, {{/if}}
+ * Conditional block syntax: {{#if condition}}, {{else}}, {{else if condition}}, {{/if}}
+ * Condition: variable name to check for truthiness (e.g. {{#if topic}} = if topic has a value).
  * Used for syntax validation and runtime processing.
  */
 
@@ -11,8 +12,8 @@ export const CONDITIONAL_PATTERNS = {
 } as const;
 
 export type ConditionalToken =
-  | { type: "if"; variable: string; start: number; end: number; raw: string }
-  | { type: "elseIf"; variable: string; start: number; end: number; raw: string }
+  | { type: "if"; condition: string; start: number; end: number; raw: string }
+  | { type: "elseIf"; condition: string; start: number; end: number; raw: string }
   | { type: "else"; start: number; end: number; raw: string }
   | { type: "ifEnd"; start: number; end: number; raw: string };
 
@@ -33,10 +34,10 @@ function classifyBlock(full: string, start: number): ConditionalToken | null {
   const end = start + full.length;
 
   const mIf = inner.match(CONDITIONAL_PATTERNS.ifStart);
-  if (mIf) return { type: "if", variable: mIf[1], start, end, raw: full };
+  if (mIf) return { type: "if", condition: mIf[1], start, end, raw: full };
 
   const mElseIf = inner.match(CONDITIONAL_PATTERNS.elseIf);
-  if (mElseIf) return { type: "elseIf", variable: mElseIf[1], start, end, raw: full };
+  if (mElseIf) return { type: "elseIf", condition: mElseIf[1], start, end, raw: full };
 
   if (CONDITIONAL_PATTERNS.else.test(inner)) return { type: "else", start, end, raw: full };
 

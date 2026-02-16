@@ -42,8 +42,8 @@ function resolveConditionals(template: string, getValue: (key: string) => unknow
       const contentEnd = next ? next.start : last.end;
 
       if (t.type === "if" || t.type === "elseIf") {
-        const varName = "variable" in t ? t.variable : "";
-        if (isTruthy(getValue(varName))) {
+        const condition = "condition" in t ? t.condition : "";
+        if (isTruthy(getValue(condition))) {
           branchContent = result.slice(contentStart, contentEnd);
           branchFound = true;
           break;

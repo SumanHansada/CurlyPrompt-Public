@@ -219,7 +219,7 @@ export function VariableConfigPanel({
   return (
     <div className={cn("bg-card flex h-full flex-col border-l", className)}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b px-4 py-3">
+      <div className="flex h-12 items-center justify-between border-b px-4 py-3">
         <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold">{t("editor.variables")}</h2>
           <Badge variant="info" className="text-[10px]">
@@ -232,7 +232,7 @@ export function VariableConfigPanel({
       </div>
 
       {/* Search */}
-      <div className="border-b px-4 py-2">
+      <div className="h-12 border-b px-4 py-2">
         <div className="relative">
           <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2" />
           <Input

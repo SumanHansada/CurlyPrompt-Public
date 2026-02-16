@@ -12,7 +12,7 @@ const CONDITIONAL_IF_END = /^\s*\/if\s*$/;
 type Segment =
   | string
   | { type: "variable"; text: string }
-  | { type: "conditional"; keyword: string; variable?: string; text: string }
+  | { type: "conditional"; keyword: string; condition?: string; text: string }
   | { type: "error"; text: string; message: string };
 
 function parseCurlyInner(raw: string): string {
@@ -27,7 +27,7 @@ function classifyCurlyBlock(full: string): Segment | null {
     return {
       type: "conditional",
       keyword: "#if ",
-      variable: mIf[1],
+      condition: mIf[1],
       text: full,
     };
 
@@ -36,7 +36,7 @@ function classifyCurlyBlock(full: string): Segment | null {
     return {
       type: "conditional",
       keyword: "else if ",
-      variable: mElseIf[1],
+      condition: mElseIf[1],
       text: full,
     };
 
@@ -86,126 +86,169 @@ function buildSegments(text: string): Segment[] {
   return parts;
 }
 
+export interface TemplateTextareaHandle {
+  insertAtCursor: (text: string) => void;
+  wrapSelection: (before: string, after: string) => void;
+  focus: () => void;
+}
+
 interface TemplateTextareaProps {
   value: string;
   onChange: (value: string) => void;
   className?: string;
 }
 
-export function TemplateTextarea({ value, onChange, className }: TemplateTextareaProps) {
-  const textareaRef = React.useRef<HTMLTextAreaElement>(null);
-  const highlightRef = React.useRef<HTMLDivElement>(null);
+export const TemplateTextarea = React.forwardRef<TemplateTextareaHandle, TemplateTextareaProps>(
+  function TemplateTextarea({ value, onChange, className }, ref) {
+    const textareaRef = React.useRef<HTMLTextAreaElement>(null);
+    const highlightRef = React.useRef<HTMLDivElement>(null);
 
-  const syncScroll = React.useCallback(() => {
-    const ta = textareaRef.current;
-    const hl = highlightRef.current;
-    if (ta && hl) {
-      hl.scrollTop = ta.scrollTop;
-      hl.scrollLeft = ta.scrollLeft;
+    const insertAtCursor = React.useCallback(
+      (text: string) => {
+        const textarea = textareaRef.current;
+        if (!textarea) return;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const before = value.slice(0, start);
+        const after = value.slice(end);
+        const newValue = before + text + after;
+        onChange(newValue);
+        requestAnimationFrame(() => {
+          textarea.focus();
+          const cursorPos = start + text.length;
+          textarea.setSelectionRange(cursorPos, cursorPos);
+        });
+      },
+      [value, onChange],
+    );
+
+    const wrapSelection = React.useCallback(
+      (beforeStr: string, afterStr: string) => {
+        const textarea = textareaRef.current;
+        if (!textarea) return;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const selected = value.slice(start, end);
+        const insertion = selected ? beforeStr + selected + afterStr : beforeStr + afterStr;
+        const newValue = value.slice(0, start) + insertion + value.slice(end);
+        onChange(newValue);
+        requestAnimationFrame(() => {
+          textarea.focus();
+          if (selected) {
+            textarea.setSelectionRange(start, start + insertion.length);
+          } else {
+            textarea.setSelectionRange(start + beforeStr.length, start + beforeStr.length);
+          }
+        });
+      },
+      [value, onChange],
+    );
+
+    const focus = React.useCallback(() => {
+      textareaRef.current?.focus();
+    }, []);
+
+    React.useImperativeHandle(ref, () => ({ insertAtCursor, wrapSelection, focus }), [
+      insertAtCursor,
+      wrapSelection,
+      focus,
+    ]);
+
+    const handleInsertVariable = React.useCallback(
+      (variableName: string) => {
+        insertAtCursor(`{{${variableName}}}`);
+      },
+      [insertAtCursor],
+    );
+
+    const syncScroll = React.useCallback(() => {
+      const ta = textareaRef.current;
+      const hl = highlightRef.current;
+      if (ta && hl) {
+        hl.scrollTop = ta.scrollTop;
+        hl.scrollLeft = ta.scrollLeft;
+      }
+    }, []);
+
+    React.useEffect(() => {
+      const el = textareaRef.current;
+      if (el) {
+        (el as HTMLTextAreaElement & { insertVariable?: (name: string) => void }).insertVariable =
+          handleInsertVariable;
+      }
+    }, [handleInsertVariable]);
+
+    const segments = React.useMemo(() => buildSegments(value), [value]);
+    const baseInputClass =
+      "h-full w-full resize-none p-4 font-mono text-sm leading-relaxed focus:outline-none";
+
+    function renderSegment(part: Segment, i: number) {
+      if (typeof part === "string") {
+        return <React.Fragment key={i}>{part}</React.Fragment>;
+      }
+
+      if (part.type === "error") {
+        return (
+          <span
+            key={i}
+            className="bg-destructive/15 text-destructive rounded font-mono underline underline-offset-1"
+            title={part.message}
+          >
+            {part.text}
+          </span>
+        );
+      }
+
+      if (part.type === "variable") {
+        return (
+          <span key={i} className="bg-variable/15 text-variable rounded font-mono">
+            {part.text}
+          </span>
+        );
+      }
+
+      if (part.type === "conditional") {
+        return (
+          <span key={i} className="rounded font-mono">
+            {"{{"}
+            <span className="text-primary">{part.keyword}</span>
+            {part.condition != null ? (
+              <span className="bg-variable/15 text-variable">{part.condition}</span>
+            ) : null}
+            {"}}"}
+          </span>
+        );
+      }
+
+      return null;
     }
-  }, []);
 
-  const handleInsertVariable = React.useCallback(
-    (variableName: string) => {
-      const textarea = textareaRef.current;
-      if (!textarea) return;
-
-      const start = textarea.selectionStart;
-      const end = textarea.selectionEnd;
-      const before = value.slice(0, start);
-      const after = value.slice(end);
-      const insertion = `{{${variableName}}}`;
-      const newValue = before + insertion + after;
-
-      onChange(newValue);
-
-      requestAnimationFrame(() => {
-        textarea.focus();
-        const cursorPos = start + insertion.length;
-        textarea.setSelectionRange(cursorPos, cursorPos);
-      });
-    },
-    [value, onChange],
-  );
-
-  React.useEffect(() => {
-    const el = textareaRef.current;
-    if (el) {
-      (el as HTMLTextAreaElement & { insertVariable?: (name: string) => void }).insertVariable =
-        handleInsertVariable;
-    }
-  }, [handleInsertVariable]);
-
-  const segments = React.useMemo(() => buildSegments(value), [value]);
-  const baseInputClass =
-    "h-full w-full resize-none p-4 font-mono text-sm leading-relaxed focus:outline-none";
-
-  function renderSegment(part: Segment, i: number) {
-    if (typeof part === "string") {
-      return <React.Fragment key={i}>{part}</React.Fragment>;
-    }
-
-    if (part.type === "error") {
-      return (
-        <span
-          key={i}
-          className="bg-destructive/15 text-destructive rounded font-mono underline underline-offset-1"
-          title={part.message}
+    return (
+      <div className={cn("relative flex-1 overflow-hidden", className)}>
+        <div
+          ref={highlightRef}
+          className={cn(
+            "scrollbar-theme pointer-events-none absolute inset-0 overflow-auto wrap-break-word whitespace-pre-wrap",
+            baseInputClass,
+            "text-foreground",
+          )}
+          aria-hidden
         >
-          {part.text}
-        </span>
-      );
-    }
-
-    if (part.type === "variable") {
-      return (
-        <span key={i} className="bg-variable/15 text-variable rounded font-mono">
-          {part.text}
-        </span>
-      );
-    }
-
-    if (part.type === "conditional") {
-      return (
-        <span key={i} className="rounded font-mono">
-          {"{{"}
-          <span className="text-primary">{part.keyword}</span>
-          {part.variable != null ? (
-            <span className="bg-variable/15 text-variable">{part.variable}</span>
-          ) : null}
-          {"}}"}
-        </span>
-      );
-    }
-
-    return null;
-  }
-
-  return (
-    <div className={cn("relative flex-1 overflow-hidden", className)}>
-      <div
-        ref={highlightRef}
-        className={cn(
-          "scrollbar-theme pointer-events-none absolute inset-0 overflow-auto wrap-break-word whitespace-pre-wrap",
-          baseInputClass,
-          "text-foreground",
-        )}
-        aria-hidden
-      >
-        {segments.map((part, i) => renderSegment(part, i))}
+          {segments.map((part, i) => renderSegment(part, i))}
+        </div>
+        <textarea
+          ref={textareaRef}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onScroll={syncScroll}
+          className={cn(
+            "placeholder:text-muted-foreground scrollbar-theme caret-foreground selection:bg-primary/30 relative z-10 bg-transparent text-transparent",
+            baseInputClass,
+          )}
+          placeholder="Start writing your template here. Use {{variable_name}} or {{#if var}}...{{else}}...{{/if}} for conditionals..."
+          spellCheck={false}
+        />
       </div>
-      <textarea
-        ref={textareaRef}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onScroll={syncScroll}
-        className={cn(
-          "placeholder:text-muted-foreground scrollbar-theme caret-foreground selection:bg-primary/30 relative z-10 bg-transparent text-transparent",
-          baseInputClass,
-        )}
-        placeholder="Start writing your template here. Use {{variable_name}} or {{#if var}}...{{else}}...{{/if}} for conditionals..."
-        spellCheck={false}
-      />
-    </div>
-  );
-}
+    );
+  },
+);
