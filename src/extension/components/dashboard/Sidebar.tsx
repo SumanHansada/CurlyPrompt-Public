@@ -381,13 +381,12 @@ export function Sidebar({
               <span>{t("dashboard.viewDocs")}</span>
             </button>
           </div>
-
         </div>
       </ScrollArea>
 
       {/* User profile */}
       <div
-        className="mt-auto min-h-16 border-t px-3 py-4"
+        className="mt-auto h-16 border-t px-3 py-3"
         role="region"
         aria-label={t("dashboard.userProfile")}
       >

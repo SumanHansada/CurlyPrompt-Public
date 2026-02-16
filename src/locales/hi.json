@@ -125,7 +125,7 @@
     "boolean": "बूलियन",
     "searchVariables": "चर खोजें...",
     "variablesHelpBefore": "चर इस",
-    "variablesHelpAfter": "सिंटैक्स से ऑटो-डिटेक्ट होते हैं। कॉन्फ़िग प्रति टेम्पलेट सेव होता है।",
+    "variablesHelpAfter": "सिंटैक्स से ऑटो-डिटेक्ट होते हैं।",
     "copyConfig": "कॉन्फ़िग कॉपी करें",
     "exportConfig": "निर्यात",
     "templateNamePlaceholder": "टेम्पलेट का नाम..."

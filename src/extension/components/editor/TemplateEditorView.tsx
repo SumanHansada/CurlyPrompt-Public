@@ -113,6 +113,68 @@ export function TemplateEditorView({
     );
   }, []);
 
+  const buildCurrentTemplate = React.useCallback((): Template => {
+    const now = new Date().toISOString();
+    return {
+      id: template?.id ?? crypto.randomUUID(),
+      source: "local",
+      name: name || t("editor.untitledTemplate"),
+      description: template?.description ?? "",
+      template: templateText,
+      variables,
+      tags: template?.tags ?? [],
+      category: template?.category,
+      isFavorite: template?.isFavorite ?? false,
+      createdAt: template?.createdAt ?? now,
+      updatedAt: now,
+    };
+  }, [template, name, templateText, variables, t]);
+
+  const handleExportTemplate = React.useCallback(() => {
+    const current = buildCurrentTemplate();
+    const safeName = (current.name || "template")
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+      .slice(0, 40);
+    const data = JSON.stringify({ version: 1, template: current }, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `curlyprompt-template-${safeName || "untitled"}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [buildCurrentTemplate]);
+
+  const handleImportTemplate = React.useCallback((payload: unknown) => {
+    if (!payload || typeof payload !== "object") return;
+
+    let tpl: Partial<Template> | null = null;
+
+    if ("template" in (payload as any) && typeof (payload as any).template === "string") {
+      tpl = payload as Partial<Template>;
+    } else if (
+      "templates" in (payload as any) &&
+      Array.isArray((payload as any).templates) &&
+      (payload as any).templates.length > 0
+    ) {
+      tpl = (payload as any).templates[0] as Partial<Template>;
+    } else if (Array.isArray(payload) && payload.length > 0) {
+      tpl = payload[0] as Partial<Template>;
+    }
+
+    if (!tpl) return;
+
+    setName(String(tpl.name ?? ""));
+    setTemplateText(String(tpl.template ?? ""));
+    if (Array.isArray(tpl.variables)) {
+      setVariables(tpl.variables as VariableConfig[]);
+    } else {
+      setVariables([]);
+    }
+  }, []);
+
   // Auto-save simulation
   React.useEffect(() => {
     if (!templateText.trim()) return;
@@ -123,21 +185,8 @@ export function TemplateEditorView({
   }, [templateText, variables]);
 
   const handleSave = React.useCallback(() => {
-    const now = new Date().toISOString();
-    onSave({
-      id: template?.id ?? crypto.randomUUID(),
-      source: "local",
-      name: name || t("editor.untitledTemplate"),
-      description: "",
-      template: templateText,
-      variables,
-      tags: template?.tags ?? [],
-      category: template?.category,
-      isFavorite: template?.isFavorite ?? false,
-      createdAt: template?.createdAt ?? now,
-      updatedAt: now,
-    });
-  }, [template, name, templateText, variables, onSave]);
+    onSave(buildCurrentTemplate());
+  }, [buildCurrentTemplate, onSave]);
 
   const handleRestoreVersion = React.useCallback((version: TemplateVersion) => {
     setName(version.name);
@@ -237,7 +286,8 @@ export function TemplateEditorView({
         <VariableConfigPanel
           variables={variables}
           onUpdateVariable={handleUpdateVariable}
-          onImportConfig={handleImportConfig}
+          onExportTemplate={handleExportTemplate}
+          onImportTemplate={handleImportTemplate}
           className="w-[320px] shrink-0"
         />
       </div>

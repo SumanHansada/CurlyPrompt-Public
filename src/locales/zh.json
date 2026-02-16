@@ -125,7 +125,7 @@
     "boolean": "布尔",
     "searchVariables": "搜索变量…",
     "variablesHelpBefore": "变量通过",
-    "variablesHelpAfter": "语法自动检测，配置按模板保存。",
+    "variablesHelpAfter": "语法自动检测。",
     "copyConfig": "复制配置",
     "exportConfig": "导出",
     "templateNamePlaceholder": "模板名称…"

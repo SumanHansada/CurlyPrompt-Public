@@ -125,7 +125,7 @@
     "boolean": "Boolean",
     "searchVariables": "Search variables...",
     "variablesHelpBefore": "Variables are detected automatically using the",
-    "variablesHelpAfter": "syntax. Configuration is saved per template.",
+    "variablesHelpAfter": "syntax.",
     "copyConfig": "Copy Config",
     "exportConfig": "Exportieren",
     "templateNamePlaceholder": "Template name..."

@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, ChevronUp, Download, Pin, Search, Upload } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, Search, Upload } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,30 +18,15 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import type { VariableConfig, VariableType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const VARIABLE_CONFIG_MIME = "application/json";
-const EXPORT_FILENAME = "variable-config.json";
-
-function isVariableConfigArray(value: unknown): value is VariableConfig[] {
-  return (
-    Array.isArray(value) &&
-    value.every(
-      (item) =>
-        item &&
-        typeof item === "object" &&
-        "key" in item &&
-        typeof (item as VariableConfig).key === "string" &&
-        "label" in item &&
-        "type" in item &&
-        "required" in item,
-    )
-  );
-}
+const TEMPLATE_JSON_MIME = "application/json";
 
 interface VariableConfigPanelProps {
   variables: VariableConfig[];
   onUpdateVariable: (key: string, updates: Partial<VariableConfig>) => void;
-  /** Called when user imports a config file; parent should merge by key into current variables. */
-  onImportConfig?: (config: VariableConfig[]) => void;
+  /** Export the currently edited template (full JSON). */
+  onExportTemplate?: () => void;
+  /** Import a template JSON payload (shape handled by parent). */
+  onImportTemplate?: (data: unknown) => void;
   className?: string;
 }
 
@@ -88,7 +73,7 @@ function VariableConfigItem({
         </button>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="bg-muted/40 border-border mt-2 ml-3 rounded-lg border p-3">
+        <div className="bg-muted/50 border-border mt-2 ml-3 rounded-lg border p-3">
           <div className="space-y-3">
             {/* Variable Type */}
             <div>
@@ -166,7 +151,8 @@ function VariableConfigItem({
 export function VariableConfigPanel({
   variables,
   onUpdateVariable,
-  onImportConfig,
+  onExportTemplate,
+  onImportTemplate,
   className,
 }: VariableConfigPanelProps) {
   const { t } = useTranslation();
@@ -174,16 +160,8 @@ export function VariableConfigPanel({
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   const handleExport = React.useCallback(() => {
-    const blob = new Blob([JSON.stringify(variables, null, 2)], {
-      type: VARIABLE_CONFIG_MIME,
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = EXPORT_FILENAME;
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [variables]);
+    onExportTemplate?.();
+  }, [onExportTemplate]);
 
   const handleImportClick = React.useCallback(() => {
     fileInputRef.current?.click();
@@ -193,19 +171,19 @@ export function VariableConfigPanel({
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       e.target.value = "";
-      if (!file || !onImportConfig) return;
+      if (!file || !onImportTemplate) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result as string) as unknown;
-          if (isVariableConfigArray(parsed)) onImportConfig(parsed);
+          onImportTemplate(parsed);
         } catch {
           // Invalid JSON or shape; ignore
         }
       };
       reader.readAsText(file);
     },
-    [onImportConfig],
+    [onImportTemplate],
   );
 
   const filtered = React.useMemo(() => {
@@ -219,27 +197,31 @@ export function VariableConfigPanel({
   return (
     <div className={cn("bg-card flex h-full flex-col border-l", className)}>
       {/* Header */}
-      <div className="flex h-12 items-center justify-between border-b px-4 py-3">
+      <div className="flex h-24 flex-col justify-between gap-1 border-b px-4 py-3">
         <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold">{t("editor.variables")}</h2>
           <Badge variant="info" className="text-[10px]">
             {t("editor.detected", { count: variables.length })}
           </Badge>
         </div>
-        <Button variant="ghost" size="icon-sm" className="h-6 w-6">
-          <Pin className="h-3 w-3" />
-        </Button>
+        <p className="text-muted-foreground text-[11px]">
+          {t("editor.variablesHelpBefore")}{" "}
+          <code className="text-variable rounded bg-amber-500/15 px-1 font-mono">
+            {"{{variable_name}}"}
+          </code>{" "}
+          {t("editor.variablesHelpAfter")}
+        </p>
       </div>
 
       {/* Search */}
-      <div className="h-12 border-b px-4 py-2">
-        <div className="relative">
-          <Search className="text-muted-foreground absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2" />
+      <div className="h-16 border-b px-4">
+        <div className="relative flex h-full items-center">
+          <Search className="text-muted-foreground absolute left-3 h-3.5 w-3.5" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("editor.searchVariables")}
-            className="h-8 pl-8 text-xs"
+            className="bg-muted/50 h-9 w-full rounded-lg border-0 pl-9 text-sm shadow-none"
           />
         </div>
       </div>
@@ -259,18 +241,14 @@ export function VariableConfigPanel({
       </ScrollArea>
 
       {/* Footer */}
-      <div className="border-t px-4 py-3">
-        <p className="text-muted-foreground mb-2 text-[11px]">
-          {t("editor.variablesHelpBefore")}{" "}
-          <code className="bg-muted text-variable rounded px-1 font-mono">{"{{name}}"}</code>{" "}
-          {t("editor.variablesHelpAfter")}
-        </p>
+      <div className="h-16 border-t px-4 py-3">
         <div className="flex gap-2">
           <Button
             variant="outline"
             size="sm"
             className="flex-1 gap-1.5 text-xs"
             onClick={handleExport}
+            disabled={!onExportTemplate}
           >
             <Download className="h-3 w-3" />
             <span>{t("editor.exportConfig")}</span>
@@ -278,7 +256,7 @@ export function VariableConfigPanel({
           <input
             ref={fileInputRef}
             type="file"
-            accept={VARIABLE_CONFIG_MIME}
+            accept={TEMPLATE_JSON_MIME}
             className="hidden"
             aria-hidden
             onChange={handleImportFile}
@@ -288,7 +266,7 @@ export function VariableConfigPanel({
             size="sm"
             className="flex-1 gap-1.5 text-xs"
             onClick={handleImportClick}
-            disabled={!onImportConfig}
+            disabled={!onImportTemplate}
           >
             <Upload className="h-3 w-3" />
             <span>{t("common.import")}</span>
