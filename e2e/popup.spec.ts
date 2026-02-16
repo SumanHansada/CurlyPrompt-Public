@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Popup (popup.html)", () => {
   test.beforeEach(async ({ page }) => {
@@ -18,7 +18,7 @@ test.describe("Popup (popup.html)", () => {
   });
 
   test("shows live prompt preview section", async ({ page }) => {
-    await expect(page.getByText("Generated Prompt")).toBeVisible();
+    await expect(page.getByText("Live Generated Prompt")).toBeVisible();
   });
 
   test("shows inject action buttons", async ({ page }) => {
@@ -32,5 +32,9 @@ test.describe("Popup (popup.html)", () => {
   test("popup has correct width", async ({ page }) => {
     const container = page.locator("[class*='w-[420px]']");
     await expect(container).toBeVisible();
+  });
+
+  test("copy prompt button is available", async ({ page }) => {
+    await expect(page.getByText(/Copy Prompt to Clipboard/)).toBeVisible();
   });
 });

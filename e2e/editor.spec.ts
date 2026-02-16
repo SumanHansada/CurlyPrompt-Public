@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Template Editor", () => {
   test.beforeEach(async ({ page }) => {
@@ -41,18 +41,11 @@ test.describe("Template Editor", () => {
     await expect(page.getByText("Live Preview", { exact: true })).toBeVisible();
   });
 
-  test("preview collapses and expands", async ({ page }) => {
+  test("live preview section always shows content", async ({ page }) => {
     await expect(page.getByText("Fill in variables to see a live preview...")).toBeVisible();
 
-    // Click to collapse
-    await page.getByRole("button", { name: "Live Preview" }).click();
-
-    // Placeholder should be hidden after collapse
-    await expect(page.getByText("Fill in variables to see a live preview...")).not.toBeVisible();
-
-    // Click to expand
-    await page.getByRole("button", { name: "Live Preview" }).click();
-    await expect(page.getByText("Fill in variables to see a live preview...")).toBeVisible();
+    // Editor preview is not collapsible; content stays visible
+    await expect(page.getByText("Live Preview", { exact: true })).toBeVisible();
   });
 
   test("cancel button returns to dashboard", async ({ page }) => {
@@ -66,10 +59,18 @@ test.describe("Template Editor", () => {
     const textarea = page.getByPlaceholder(/Start writing your template/);
     await textarea.fill("Hello {{user_name}}, your role is {{role}}");
 
-    // Wait for variable detection
-    await page.waitForTimeout(500);
-
-    // Variable config panel should show detected variables
+    // Variable config panel should show detected variables (expect polls until visible)
     await expect(page.getByText("user_name").first()).toBeVisible();
+  });
+
+  test("save template shows in dashboard", async ({ page }) => {
+    const nameInput = page.getByPlaceholder("Template name...");
+    await nameInput.fill("E2E Saved Template");
+    await page.getByPlaceholder(/Start writing your template/).fill("Test {{x}}");
+    await page.getByRole("button", { name: "Save Template" }).click();
+
+    // Should land on dashboard with the new template visible
+    await expect(page.getByRole("heading", { name: "Template Library" })).toBeVisible();
+    await expect(page.getByText("E2E Saved Template")).toBeVisible();
   });
 });

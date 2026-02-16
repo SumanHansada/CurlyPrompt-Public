@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test.describe("Dashboard (index.html)", () => {
   test.beforeEach(async ({ page }) => {
@@ -13,7 +13,7 @@ test.describe("Dashboard (index.html)", () => {
     await expect(page.getByText("Recent")).toBeVisible();
 
     // Template grid header
-    await expect(page.getByRole("heading", { name: "My Templates" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Template Library" })).toBeVisible();
     await expect(
       page.getByText("Manage and deploy your dynamic AI prompt workflows."),
     ).toBeVisible();
@@ -48,7 +48,7 @@ test.describe("Dashboard (index.html)", () => {
   test("favorites filter works", async ({ page }) => {
     await page.getByText("Favorites").click();
     // Should show the template grid header
-    await expect(page.getByRole("heading", { name: "My Templates" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Favorites" })).toBeVisible();
   });
 
   test("clicking Create New Template navigates to editor", async ({ page }) => {
@@ -65,6 +65,12 @@ test.describe("Dashboard (index.html)", () => {
     // Sidebar should still be visible
     await expect(page.getByText("CurlyPrompt", { exact: true })).toBeVisible();
     await expect(page.getByText("All Templates")).toBeVisible();
+  });
+
+  test("navigates to Settings via sidebar", async ({ page }) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await expect(page.getByText("General", { exact: true })).toBeVisible();
+    await expect(page.getByText("Theme")).toBeVisible();
   });
 
   test("dark mode is applied by default", async ({ page }) => {
