@@ -141,8 +141,9 @@ This runs `vite build` (output into `extension/dist/`) and copies generated asse
 | `npm run typecheck` | Run TypeScript type checking |
 | `npm run test` | Run unit + integration tests (Vitest) |
 | `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run tests with V8 coverage |
-| `npm run test:e2e` | Run Playwright e2e tests |
+| `npm run test:coverage` | Run unit tests with V8 coverage; report in `coverage/` (text, HTML, lcov) |
+| `npm run test:e2e` | Run Playwright e2e tests (starts dev server if needed) |
+| `npm run test:e2e:coverage` | Run e2e with code coverage; report in `coverage-e2e/` |
 | `npm run test:all` | Run all tests (Vitest + Playwright) |
 | `npm run format` | Format code with Prettier |
 | `npm run format:check` | Check formatting without writing |

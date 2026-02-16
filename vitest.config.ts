@@ -17,8 +17,16 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     coverage: {
       provider: "v8",
-      include: ["src/lib/**", "src/extension/components/**", "src/components/**"],
-      exclude: ["**/*.test.*", "**/setup.ts"],
+      reporter: ["text", "html", "lcov"],
+      reportOnFailure: true,
+      include: ["src/lib/**", "src/extension/components/**", "src/extension/options/**", "src/components/**"],
+      exclude: [
+        "**/*.test.{ts,tsx}",
+        "**/__tests__/**",
+        "**/setup.ts",
+        "**/*.d.ts",
+      ],
+      outputDir: "./coverage",
     },
   },
 });
