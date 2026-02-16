@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { EDITOR_LAYOUT, THEME } from "@/lib/constants";
-import { getSettings, saveSettings, type AppSettings } from "@/lib/settings";
+import { getSettings, saveSettings, SETTINGS_KEY, type AppSettings } from "@/lib/settings";
 import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
@@ -156,6 +156,23 @@ function App() {
       setAppSettings(s);
       applyLocaleFromSettings(s);
     });
+  }, []);
+
+  // Sync theme and locale when settings change elsewhere (e.g. popup)
+  React.useEffect(() => {
+    if (typeof chrome?.storage?.onChanged?.addListener !== "function") return;
+    const listener = (
+      changes: { [key: string]: chrome.storage.StorageChange },
+      areaName: string,
+    ) => {
+      if (areaName !== "local" || !changes[SETTINGS_KEY]) return;
+      getSettings().then((s) => {
+        setAppSettings(s);
+        applyLocaleFromSettings(s);
+      });
+    };
+    chrome.storage.onChanged.addListener(listener);
+    return () => chrome.storage.onChanged.removeListener(listener);
   }, []);
 
   // Build a tag-name lookup from registry for filtering/search

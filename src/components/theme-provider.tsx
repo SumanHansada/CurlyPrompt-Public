@@ -32,6 +32,7 @@ export function ThemeProvider({
 }) {
   const [theme, setThemeState] = React.useState<Theme>(() => {
     if (typeof window === "undefined") return initialTheme ?? defaultTheme;
+    // When initialTheme is provided, app settings (local storage / sync) are the source of truth.
     if (initialTheme !== undefined) return initialTheme;
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
@@ -70,10 +71,14 @@ export function ThemeProvider({
   const setTheme = React.useCallback(
     (newTheme: Theme) => {
       setThemeState(newTheme);
-      try {
-        localStorage.setItem(STORAGE_KEY, newTheme);
-      } catch {
-        // localStorage may not be available
+      // When onThemeChange is provided, the app persists theme via settings (local storage / sync).
+      // Only write to our own key when no callback (standalone usage).
+      if (!onThemeChange) {
+        try {
+          localStorage.setItem(STORAGE_KEY, newTheme);
+        } catch {
+          // localStorage may not be available
+        }
       }
       onThemeChange?.(newTheme);
     },

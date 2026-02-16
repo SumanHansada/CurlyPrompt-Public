@@ -4,7 +4,7 @@ import "../../index.css";
 import "../../i18n";
 import { useTranslation } from "react-i18next";
 import { THEME } from "@/lib/constants";
-import { getSettings } from "@/lib/settings";
+import { getSettings, saveSettings, SETTINGS_KEY } from "@/lib/settings";
 import { applyLocaleFromSettings } from "../../i18n";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -49,10 +49,27 @@ function PopupApp() {
   }, []);
 
   React.useEffect(() => {
-    getSettings().then((s) => {
-      applyLocaleFromSettings(s);
+    getSettings().then(async (s) => {
+      await applyLocaleFromSettings(s);
       setSettings(s);
     });
+  }, []);
+
+  // Sync theme and locale when settings change elsewhere (e.g. dashboard)
+  React.useEffect(() => {
+    if (typeof chrome?.storage?.onChanged?.addListener !== "function") return;
+    const listener = (
+      changes: { [key: string]: chrome.storage.StorageChange },
+      areaName: string,
+    ) => {
+      if (areaName !== "local" || !changes[SETTINGS_KEY]) return;
+      getSettings().then(async (s) => {
+        await applyLocaleFromSettings(s);
+        setSettings(s);
+      });
+    };
+    chrome.storage.onChanged.addListener(listener);
+    return () => chrome.storage.onChanged.removeListener(listener);
   }, []);
 
   React.useEffect(() => {
@@ -124,8 +141,25 @@ function PopupApp() {
     }
   }, []);
 
+  const handleThemeChange = React.useCallback((theme: "dark" | "light" | "system") => {
+    void saveSettings({ theme }).catch(() => {});
+  }, []);
+
+  // Wait for settings so theme and locale are applied before first paint (single source of truth).
+  if (settings === null) {
+    return (
+      <div className="bg-background text-foreground flex h-full min-h-[280px] w-full min-w-[280px] items-center justify-center">
+        <p className="text-muted-foreground text-sm">{t("common.loading")}</p>
+      </div>
+    );
+  }
+
   return (
-    <ThemeProvider defaultTheme={THEME.DARK}>
+    <ThemeProvider
+      defaultTheme={THEME.DARK}
+      initialTheme={settings.theme}
+      onThemeChange={handleThemeChange}
+    >
       <TooltipProvider>
         <div className="bg-background text-foreground relative flex h-full min-h-0 w-full max-w-full min-w-[280px] flex-col overflow-hidden">
           <div className="scrollbar-theme min-h-0 flex-1 overflow-y-auto">

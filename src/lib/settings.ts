@@ -7,7 +7,8 @@ import {
   type Theme,
 } from "./constants";
 
-const SETTINGS_KEY = "curlyprompt.settings";
+/** Source of truth for app settings: local storage (chrome.storage.local in extension, window.localStorage in dev) and Google Drive sync when enabled. Popup and options read/write via getSettings/saveSettings and stay in sync via chrome.storage.onChanged. */
+export const SETTINGS_KEY = "curlyprompt.settings";
 
 export type { EditorLayout, LibraryView, Theme };
 
@@ -23,7 +24,7 @@ export interface AppSettings {
   userLocale: string | undefined;
   /** Global user variables used in templates. Keys: default_tone, brand_voice, company_name, etc. */
   globalUserVariables: GlobalUserVariables;
-  /** UI theme (dark / light / system). Persisted in localStorage and synced here. */
+  /** UI theme (dark / light / system). Source of truth: local storage and Google Drive sync (when enabled). */
   theme: Theme;
   /** Editor layout: vertical (side-by-side) or horizontal (stacked). */
   editorLayout: EditorLayout;

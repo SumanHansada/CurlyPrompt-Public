@@ -35,8 +35,8 @@ i18n.use(initReactI18next).init({
 
 export default i18n;
 
-/** Apply UI language from app settings (User > Browser > System). Call after loading or saving settings. */
-export function applyLocaleFromSettings(settings: AppSettings): void {
+/** Apply UI language from app settings (User > Browser > System). Call after loading or saving settings. Returns a promise so callers can await before rendering. */
+export function applyLocaleFromSettings(settings: AppSettings): Promise<void> {
   const lng = getResolvedLanguage(settings);
-  void i18n.changeLanguage(lng);
+  return i18n.changeLanguage(lng).then(() => {});
 }
