@@ -94,6 +94,8 @@
     "versionHistory": "版本历史",
     "versionHistoryDescription": "浏览并恢复此模板的以往版本。",
     "insertVariable": "插入变量",
+    "newVariable": "新建变量…",
+    "insertIfElse": "插入 if/else",
     "words": "字数：{{count}}",
     "characters": "字符：{{count}}",
     "autoSaved": "{{timeAgo}} 自动保存",
@@ -121,6 +123,7 @@
     "variablesHelpBefore": "变量通过",
     "variablesHelpAfter": "语法自动检测，配置按模板保存。",
     "copyConfig": "复制配置",
+    "exportConfig": "导出",
     "templateNamePlaceholder": "模板名称…"
   },
   "theme": { "toggle": "切换主题" },

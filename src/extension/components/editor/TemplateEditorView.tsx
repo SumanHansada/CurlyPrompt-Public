@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { EditorHeader } from "./EditorHeader";
 import { EditorToolbar } from "./EditorToolbar";
-import { TemplateTextarea } from "./TemplateTextarea";
+import { TemplateTextarea, type TemplateTextareaHandle } from "./TemplateTextarea";
 import { VariableConfigPanel } from "./VariableConfigPanel";
 import { EditorPreview } from "./EditorPreview";
 import { AutoSaveIndicator } from "./AutoSaveIndicator";
@@ -37,6 +37,7 @@ export function TemplateEditorView({
   const [templateText, setTemplateText] = React.useState(template?.template ?? "");
   const [variables, setVariables] = React.useState<VariableConfig[]>(template?.variables ?? []);
   const [lastSaved, setLastSaved] = React.useState<Date | null>(isNew ? null : new Date());
+  const textareaRef = React.useRef<TemplateTextareaHandle>(null);
 
   // Sync state when template prop changes (e.g. after refresh when templates load async)
   React.useEffect(() => {
@@ -102,6 +103,16 @@ export function TemplateEditorView({
     [],
   );
 
+  const handleImportConfig = React.useCallback((imported: VariableConfig[]) => {
+    const byKey = new Map(imported.map((c) => [c.key, c]));
+    setVariables((prev) =>
+      prev.map((v) => {
+        const next = byKey.get(v.key);
+        return next ? { ...v, ...next, key: v.key } : v;
+      }),
+    );
+  }, []);
+
   // Auto-save simulation
   React.useEffect(() => {
     if (!templateText.trim()) return;
@@ -134,6 +145,30 @@ export function TemplateEditorView({
     setVariables(version.variables);
   }, []);
 
+  const handleBold = React.useCallback(() => {
+    textareaRef.current?.wrapSelection("**", "**");
+  }, []);
+
+  const handleItalic = React.useCallback(() => {
+    textareaRef.current?.wrapSelection("*", "*");
+  }, []);
+
+  const handleUnderline = React.useCallback(() => {
+    textareaRef.current?.wrapSelection("__", "__");
+  }, []);
+
+  const handleInsertVariable = React.useCallback(() => {
+    textareaRef.current?.insertAtCursor("{{variable_name}}");
+  }, []);
+
+  const handleSelectVariable = React.useCallback((variableName: string) => {
+    textareaRef.current?.insertAtCursor(`{{${variableName}}}`);
+  }, []);
+
+  const handleInsertIfElse = React.useCallback(() => {
+    textareaRef.current?.insertAtCursor("{{#if var}}\n  \n{{else}}\n  \n{{/if}}");
+  }, []);
+
   // Keyboard shortcuts
   useKeyboardShortcuts(
     React.useMemo(
@@ -159,9 +194,7 @@ export function TemplateEditorView({
       <div className="flex flex-1 overflow-hidden">
         {/* Editor panel */}
         <div className="flex flex-1 flex-col">
-          <EditorToolbar wordCount={wordCount} charCount={charCount} />
-
-          {/* Name input */}
+          {/* Title - above toolbar */}
           <div className="border-b px-4 py-2">
             <input
               value={name}
@@ -171,7 +204,24 @@ export function TemplateEditorView({
             />
           </div>
 
-          <TemplateTextarea value={templateText} onChange={setTemplateText} className="flex-1" />
+          <EditorToolbar
+            wordCount={wordCount}
+            charCount={charCount}
+            onBold={handleBold}
+            onItalic={handleItalic}
+            onUnderline={handleUnderline}
+            onInsertVariable={handleInsertVariable}
+            variables={variables.map((v) => v.key)}
+            onSelectVariable={handleSelectVariable}
+            onInsertIfElse={handleInsertIfElse}
+          />
+
+          <TemplateTextarea
+            ref={textareaRef}
+            value={templateText}
+            onChange={setTemplateText}
+            className="flex-1"
+          />
 
           <div className="flex items-center justify-center border-t px-4 py-2">
             <AutoSaveIndicator lastSaved={lastSaved} />
@@ -187,6 +237,7 @@ export function TemplateEditorView({
         <VariableConfigPanel
           variables={variables}
           onUpdateVariable={handleUpdateVariable}
+          onImportConfig={handleImportConfig}
           className="w-[320px] shrink-0"
         />
       </div>

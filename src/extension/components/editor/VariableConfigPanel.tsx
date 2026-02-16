@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, ChevronUp, Pin, Search } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, Pin, Search, Upload } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,9 +18,30 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import type { VariableConfig, VariableType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+const VARIABLE_CONFIG_MIME = "application/json";
+const EXPORT_FILENAME = "variable-config.json";
+
+function isVariableConfigArray(value: unknown): value is VariableConfig[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        "key" in item &&
+        typeof (item as VariableConfig).key === "string" &&
+        "label" in item &&
+        "type" in item &&
+        "required" in item,
+    )
+  );
+}
+
 interface VariableConfigPanelProps {
   variables: VariableConfig[];
   onUpdateVariable: (key: string, updates: Partial<VariableConfig>) => void;
+  /** Called when user imports a config file; parent should merge by key into current variables. */
+  onImportConfig?: (config: VariableConfig[]) => void;
   className?: string;
 }
 
@@ -67,7 +88,7 @@ function VariableConfigItem({
         </button>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="bg-muted/40 border-border mt-2 rounded-lg border p-3">
+        <div className="bg-muted/40 border-border mt-2 ml-3 rounded-lg border p-3">
           <div className="space-y-3">
             {/* Variable Type */}
             <div>
@@ -145,10 +166,47 @@ function VariableConfigItem({
 export function VariableConfigPanel({
   variables,
   onUpdateVariable,
+  onImportConfig,
   className,
 }: VariableConfigPanelProps) {
   const { t } = useTranslation();
   const [search, setSearch] = React.useState("");
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const handleExport = React.useCallback(() => {
+    const blob = new Blob([JSON.stringify(variables, null, 2)], {
+      type: VARIABLE_CONFIG_MIME,
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = EXPORT_FILENAME;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [variables]);
+
+  const handleImportClick = React.useCallback(() => {
+    fileInputRef.current?.click();
+  }, []);
+
+  const handleImportFile = React.useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file || !onImportConfig) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result as string) as unknown;
+          if (isVariableConfigArray(parsed)) onImportConfig(parsed);
+        } catch {
+          // Invalid JSON or shape; ignore
+        }
+      };
+      reader.readAsText(file);
+    },
+    [onImportConfig],
+  );
 
   const filtered = React.useMemo(() => {
     if (!search.trim()) return variables;
@@ -208,10 +266,31 @@ export function VariableConfigPanel({
           {t("editor.variablesHelpAfter")}
         </p>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" className="flex-1 gap-1.5 text-xs">
-            <span>{t("editor.copyConfig")}</span>
+          <Button
+            variant="outline"
+            size="sm"
+            className="flex-1 gap-1.5 text-xs"
+            onClick={handleExport}
+          >
+            <Download className="h-3 w-3" />
+            <span>{t("editor.exportConfig")}</span>
           </Button>
-          <Button variant="outline" size="sm" className="flex-1 gap-1.5 text-xs">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept={VARIABLE_CONFIG_MIME}
+            className="hidden"
+            aria-hidden
+            onChange={handleImportFile}
+          />
+          <Button
+            variant="outline"
+            size="sm"
+            className="flex-1 gap-1.5 text-xs"
+            onClick={handleImportClick}
+            disabled={!onImportConfig}
+          >
+            <Upload className="h-3 w-3" />
             <span>{t("common.import")}</span>
           </Button>
         </div>

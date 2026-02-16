@@ -94,6 +94,8 @@
     "versionHistory": "Version History",
     "versionHistoryDescription": "Browse and restore a previous version of this template.",
     "insertVariable": "Insert Variable",
+    "newVariable": "New variable…",
+    "insertIfElse": "Insert if/else",
     "words": "Words: {{count}}",
     "characters": "Characters: {{count}}",
     "autoSaved": "Auto-saved {{timeAgo}}",
@@ -121,6 +123,7 @@
     "variablesHelpBefore": "Variables are detected automatically using the",
     "variablesHelpAfter": "syntax. Configuration is saved per template.",
     "copyConfig": "Copy Config",
+    "exportConfig": "Экспорт",
     "templateNamePlaceholder": "Template name..."
   },
   "theme": {
