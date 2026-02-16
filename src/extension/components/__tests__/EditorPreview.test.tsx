@@ -30,19 +30,11 @@ describe("EditorPreview", () => {
     expect(screen.getByText("Fill in variables to see a live preview...")).toBeInTheDocument();
   });
 
-  it("collapses and expands when header is clicked", () => {
+  it("always shows content (no collapsible behavior)", () => {
     render(<EditorPreview prompt="Some content" />);
-
-    // Content should be visible initially
     expect(screen.getByText("Some content")).toBeInTheDocument();
 
-    // Click the toggle button (Live Preview text)
-    fireEvent.click(screen.getByText("Live Preview"));
-
-    // Content should be hidden after collapse
-    expect(screen.queryByText("Some content")).not.toBeInTheDocument();
-
-    // Click again to expand
+    // Clicking header does not hide content (component is not collapsible)
     fireEvent.click(screen.getByText("Live Preview"));
     expect(screen.getByText("Some content")).toBeInTheDocument();
   });
@@ -111,12 +103,13 @@ describe("EditorPreview", () => {
     expect(handle).toBeInTheDocument();
   });
 
-  it("hides resize handle when collapsed", () => {
+  it("always shows resize handle (component is not collapsible)", () => {
     const { container } = render(<EditorPreview prompt="test" />);
-
-    fireEvent.click(screen.getByText("Live Preview"));
-
     const handle = container.querySelector(".cursor-row-resize");
-    expect(handle).not.toBeInTheDocument();
+    expect(handle).toBeInTheDocument();
+
+    // Clicking header keeps resize handle visible
+    fireEvent.click(screen.getByText("Live Preview"));
+    expect(container.querySelector(".cursor-row-resize")).toBeInTheDocument();
   });
 });

@@ -31,8 +31,11 @@ describe("TemplateCard", () => {
   });
 
   it("renders template preview text", () => {
-    render(<TemplateCard template={template} />);
-    expect(screen.getByText(/Hello \{\{name\}\}/)).toBeInTheDocument();
+    const { container } = render(<TemplateCard template={template} />);
+    const preview = container.querySelector("[class*='font-mono']");
+    expect(preview).toBeInTheDocument();
+    expect(preview!.textContent).toContain("Hello");
+    expect(preview!.textContent).toContain("{{name}}");
   });
 
   it("renders tags as badges", () => {

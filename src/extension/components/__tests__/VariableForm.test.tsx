@@ -73,13 +73,13 @@ describe("VariableForm", () => {
     expect(onChange).toHaveBeenCalledWith("name", "Alice");
   });
 
-  it("renders select options for select variable", () => {
+  it("renders select trigger for select variable", () => {
     const onChange = vi.fn();
     render(<VariableForm variables={[selectVar]} values={{}} onChange={onChange} />);
     expect(screen.getByText("Tone")).toBeInTheDocument();
-    expect(screen.getByText("Professional")).toBeInTheDocument();
-    expect(screen.getByText("Casual")).toBeInTheDocument();
-    expect(screen.getByText("Friendly")).toBeInTheDocument();
+    // Radix Select renders options only when opened; verify trigger and placeholder
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
+    expect(screen.getByText("Select tone...")).toBeInTheDocument();
   });
 
   it("renders boolean toggle for boolean variable", () => {
