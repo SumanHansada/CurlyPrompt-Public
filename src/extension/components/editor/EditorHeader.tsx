@@ -113,32 +113,48 @@ export function EditorHeader({
               {t("editor.versionHistoryDescription")}
             </DialogDescription>
           </DialogHeader>
-          <ScrollArea className="max-h-[400px]">
-            <div className="space-y-2 pr-3">
-              {[...versions].reverse().map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => {
-                    onRestoreVersion?.(v);
-                    setHistoryOpen(false);
-                  }}
-                  className="hover:bg-muted w-full cursor-pointer rounded-lg border p-3 text-left transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">{v.name}</span>
-                    <span className="text-muted-foreground text-xs">
-                      {new Date(v.savedAt).toLocaleString()}
-                    </span>
+          <div className="relative">
+            <ScrollArea className="max-h-[320px]">
+              <div className="pr-3">
+                {[...versions].reverse().map((v, index) => (
+                  <div key={v.id} className="relative flex gap-3 pb-4 last:pb-0">
+                    {/* Timeline line (connects to next item) */}
+                    {index < versions.length - 1 && (
+                      <div
+                        className="bg-border absolute top-5 bottom-0 left-[5px] w-px"
+                        aria-hidden
+                      />
+                    )}
+                    {/* Timeline dot */}
+                    <div
+                      className="bg-primary ring-background relative z-10 mt-1.5 h-3 w-3 shrink-0 rounded-full ring-2"
+                      aria-hidden
+                    />
+                    {/* Card */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onRestoreVersion?.(v);
+                        setHistoryOpen(false);
+                      }}
+                      className="hover:bg-muted border-input flex flex-1 cursor-pointer flex-col rounded-lg border p-3 text-left transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-medium">{v.name}</span>
+                        <span className="text-muted-foreground shrink-0 text-xs">
+                          {new Date(v.savedAt).toLocaleString()}
+                        </span>
+                      </div>
+                      <p className="text-muted-foreground mt-1 line-clamp-2 font-mono text-xs">
+                        {v.template.slice(0, 120)}
+                        {v.template.length > 120 ? "..." : ""}
+                      </p>
+                    </button>
                   </div>
-                  <p className="text-muted-foreground mt-1 line-clamp-2 font-mono text-xs">
-                    {v.template.slice(0, 120)}
-                    {v.template.length > 120 ? "..." : ""}
-                  </p>
-                </button>
-              ))}
-            </div>
-          </ScrollArea>
+                ))}
+              </div>
+            </ScrollArea>
+          </div>
         </DialogContent>
       </Dialog>
     </header>
