@@ -195,7 +195,7 @@ export function Sidebar({
 
           {/* Collections — drop targets */}
           <div
-            className="mb-1 flex items-center justify-between px-2"
+            className="mb-1 flex w-full items-center justify-between pl-2"
             id="sidebar-collections-heading"
           >
             <span className="text-muted-foreground text-[10px] font-semibold tracking-wider uppercase">
@@ -204,7 +204,7 @@ export function Sidebar({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="h-5 w-5 cursor-pointer"
+              className="h-6 w-6 shrink-0 cursor-pointer"
               onClick={() => setCollectionDialogOpen(true)}
               aria-label={t("dashboard.newCollection")}
             >
