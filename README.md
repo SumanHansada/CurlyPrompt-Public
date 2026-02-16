@@ -188,10 +188,11 @@ Variables are auto-detected, rendered as form fields, and support types: text, t
 - [x] Delete templates from cards
 - [x] Resizable preview panel
 - [x] Light/dark theme with system detection
+- [x] **Editor layout toggle** (vertical/horizontal)
 - [x] shadcn/ui component library (Button, Input, Card, Select, Badge, Dialog, Switch, Combobox, etc.)
 - [x] **Single content script** for ChatGPT, Claude, Gemini (contenteditable/textarea); chrome:// URL guard in background for inject
 - [x] **Settings page** (General, Sync & Storage, Privacy & Data); Save Settings; toast + redirect; Browser Local Storage warning; Google Drive Connect UI
-- [x] **Options constants** (View, VIEW, HASH, PATH in `src/extension/options/constants.ts`)
+- [x] **Options constants** (View, VIEW, HASH, PATH in `src/extension/options/constants.ts`); **EDITOR_LAYOUT** and **THEME** in `src/lib/constants.ts` (no hardcoded layout/theme strings)
 - [x] `LocalStorageProvider` with `chrome.storage.local`
 - [x] Prettier + Tailwind plugin for code formatting
 - [x] Unit tests (templateParser, promptGenerator, utils)
@@ -206,7 +207,9 @@ Variables are auto-detected, rendered as form fields, and support types: text, t
 - [ ] Google Drive storage provider (cross-device sync)
 - [x] Content script supports ChatGPT, Claude, Gemini (single entry; URL detection)
 - [x] Template version history (last 20 per template, restore from editor)
-- [x] Template import/export (JSON)
+- [x] Template import/export (single template JSON)
+- [x] Global import/export (all templates)
+- [x] **Tags** in variable config panel (edit layout)
 - [x] Keyboard shortcuts (Cmd/Ctrl+S save, Cmd/Ctrl+N new, Escape cancel)
 - [x] Extension settings (dashboard view; open via popup Settings icon → OPEN_SETTINGS)
 - [ ] Public prompt library web platform (`curlyprompt.app`)
