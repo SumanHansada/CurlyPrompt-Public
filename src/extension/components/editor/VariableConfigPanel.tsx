@@ -43,6 +43,10 @@ function VariableConfigItem({
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = React.useState(defaultOpen);
+  const [optionsRaw, setOptionsRaw] = React.useState(() => variable.options?.join(", ") ?? "");
+  React.useEffect(() => {
+    setOptionsRaw(variable.options?.join(", ") ?? "");
+  }, [variable.options]);
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
@@ -63,73 +67,75 @@ function VariableConfigItem({
         </button>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="space-y-3 px-1 pt-3 pb-1">
-          {/* Variable Type */}
-          <div>
-            <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-              {t("editor.variableType")}
-            </label>
-            <Select
-              value={variable.type}
-              onValueChange={(v) => onUpdate({ type: v as VariableType })}
-            >
-              <SelectTrigger className="h-9 text-sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {variableTypeKeys.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {t(opt.labelKey)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Display Label */}
-          <div>
-            <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-              {t("editor.displayLabel")}
-            </label>
-            <Input
-              value={variable.label}
-              onChange={(e) => onUpdate({ label: e.target.value })}
-              className="h-9 text-sm"
-            />
-          </div>
-
-          {/* Default Value */}
-          <div>
-            <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-              {t("editor.defaultValue")}
-            </label>
-            <Input
-              value={String(variable.defaultValue ?? "")}
-              onChange={(e) => onUpdate({ defaultValue: e.target.value })}
-              className="h-9 text-sm"
-            />
-          </div>
-
-          {/* Options (for select type) */}
-          {variable.type === "select" && (
+        <div className="bg-muted/40 border-border mt-2 rounded-lg border p-3">
+          <div className="space-y-3">
+            {/* Variable Type */}
             <div>
               <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
-                {t("editor.optionsLabel")}
+                {t("editor.variableType")}
               </label>
-              <Textarea
-                value={variable.options?.join(", ") ?? ""}
-                onChange={(e) =>
-                  onUpdate({
-                    options: e.target.value
-                      .split(",")
-                      .map((s) => s.trim())
-                      .filter(Boolean),
-                  })
-                }
-                className="min-h-[60px] resize-none text-sm"
+              <Select
+                value={variable.type}
+                onValueChange={(v) => onUpdate({ type: v as VariableType })}
+              >
+                <SelectTrigger className="h-9 text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {variableTypeKeys.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {t(opt.labelKey)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Display Label */}
+            <div>
+              <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
+                {t("editor.displayLabel")}
+              </label>
+              <Input
+                value={variable.label}
+                onChange={(e) => onUpdate({ label: e.target.value })}
+                className="h-9 text-sm"
               />
             </div>
-          )}
+
+            {/* Default Value */}
+            <div>
+              <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
+                {t("editor.defaultValue")}
+              </label>
+              <Input
+                value={String(variable.defaultValue ?? "")}
+                onChange={(e) => onUpdate({ defaultValue: e.target.value })}
+                className="h-9 text-sm"
+              />
+            </div>
+
+            {/* Options (for select type) */}
+            {variable.type === "select" && (
+              <div>
+                <label className="text-muted-foreground mb-1 block text-[10px] font-semibold tracking-wider uppercase">
+                  {t("editor.optionsLabel")}
+                </label>
+                <Textarea
+                  value={optionsRaw}
+                  onChange={(e) => setOptionsRaw(e.target.value)}
+                  onBlur={() => {
+                    const parsed = optionsRaw
+                      .split(",")
+                      .map((s) => s.trim())
+                      .filter(Boolean);
+                    onUpdate({ options: parsed });
+                  }}
+                  className="min-h-[60px] resize-none text-sm"
+                />
+              </div>
+            )}
+          </div>
         </div>
       </CollapsibleContent>
     </Collapsible>
