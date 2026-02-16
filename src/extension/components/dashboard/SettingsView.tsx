@@ -578,7 +578,7 @@ export function SettingsView({
           </div>
         </div>
         {/* Sticky Save Settings */}
-        <div className="bg-background min-h-16 border-t px-6 py-4">
+        <div className="bg-background min-h-16 border-t px-6 py-3">
           <div className="mx-auto flex max-w-3xl justify-end">
             <Button
               size="sm"
