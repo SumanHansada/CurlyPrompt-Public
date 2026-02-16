@@ -28,7 +28,10 @@ CurlyPrompt is a Chrome extension (MV3) that lets users build reusable prompt te
 
 ## Code Conventions
 
-- **Constants**: Move shared constants (view types, route hashes, path segments, etc.) into a dedicated constants file (e.g. `src/extension/options/constants.ts`) instead of defining them inline. Use named exports (`VIEW`, `HASH`, `PATH`) and import where needed.
+- **Constants**: Move shared constants (view types, route hashes, path segments, theme, editor layout, etc.) into a dedicated constants file instead of defining them inline. Do **not** hardcode these string literals in components or entry points.
+  - **`src/lib/constants.ts`**: App-wide values and types (e.g. `LIBRARY_VIEW`, `EDITOR_LAYOUT`, `THEME`). Use for settings defaults, layout/theme checks, and any code that needs these values.
+  - **`src/extension/options/constants.ts`**: Dashboard/routing (e.g. `VIEW`, `HASH`, `PATH`, `SECTION`). Re-export from `@/lib/constants` where shared.
+- Import the constant and use it (e.g. `EDITOR_LAYOUT.VERTICAL`, `THEME.DARK`) rather than the literal string (`"vertical"`, `"dark"`).
 
 ## Landing Page
 
