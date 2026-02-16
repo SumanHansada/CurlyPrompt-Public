@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import "../../index.css";
 import "../../i18n";
 import { useTranslation } from "react-i18next";
+import { GripHorizontal } from "lucide-react";
 import { THEME } from "@/lib/constants";
 import { getSettings, saveSettings, SETTINGS_KEY } from "@/lib/settings";
 import { applyLocaleFromSettings } from "../../i18n";
@@ -39,6 +40,35 @@ function PopupApp() {
   const [injectTarget, setInjectTarget] = React.useState<InjectTarget>(null);
   const [settings, setSettings] = React.useState<Awaited<ReturnType<typeof getSettings>> | null>(
     null,
+  );
+  const [bottomPanelRatio, setBottomPanelRatio] = React.useState(0.35);
+  const popupBodyRef = React.useRef<HTMLDivElement>(null);
+
+  const handleResizeStart = React.useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      const container = popupBodyRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const startY = e.clientY;
+      const startRatio = bottomPanelRatio;
+
+      const onMove = (event: MouseEvent) => {
+        const delta = event.clientY - startY;
+        const height = rect.height || 1;
+        const next = Math.min(0.6, Math.max(0.2, startRatio - delta / height));
+        setBottomPanelRatio(next);
+      };
+
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+    },
+    [bottomPanelRatio],
   );
 
   const refreshInjectTarget = React.useCallback(() => {
@@ -161,12 +191,12 @@ function PopupApp() {
       onThemeChange={handleThemeChange}
     >
       <TooltipProvider>
-        <div className="bg-background text-foreground relative flex h-full min-h-0 w-full max-w-full min-w-[280px] flex-col overflow-hidden">
+        <div
+          ref={popupBodyRef}
+          className="bg-background text-foreground relative flex h-full min-h-0 w-full max-w-full min-w-[280px] flex-col overflow-hidden"
+        >
+          <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenSettings} />
           <div className="scrollbar-theme min-h-0 flex-1 overflow-y-auto">
-            <PopupHeader
-              onOpenTemplates={handleOpenTemplates}
-              onOpenSettings={handleOpenSettings}
-            />
             <TemplateSelector
               templates={templates}
               selectedId={selectedId}
@@ -182,10 +212,27 @@ function PopupApp() {
           </div>
 
           {selectedTemplate && (
-            <div className="flex shrink-0 flex-col border-t">
-              <LivePromptPreview prompt={prompt} />
-              <InjectActions prompt={prompt} injectTarget={injectTarget} onInject={handleInject} />
-            </div>
+            <>
+              <div
+                className="hover:bg-muted/40 border-border flex h-4 w-full shrink-0 cursor-row-resize items-center justify-center border-y px-4 transition-colors"
+                onMouseDown={handleResizeStart}
+              >
+                <GripHorizontal className="text-muted-foreground h-3 w-3" />
+              </div>
+              <div
+                className="flex min-h-[120px] shrink-0 flex-col overflow-hidden"
+                style={{ flex: `0 0 ${bottomPanelRatio * 100}%` }}
+              >
+                <div className="scrollbar-theme flex min-h-0 flex-1 flex-col overflow-hidden">
+                  <LivePromptPreview prompt={prompt} className="flex min-h-0 flex-1 flex-col" />
+                </div>
+                <InjectActions
+                  prompt={prompt}
+                  injectTarget={injectTarget}
+                  onInject={handleInject}
+                />
+              </div>
+            </>
           )}
 
           <SuccessToast
