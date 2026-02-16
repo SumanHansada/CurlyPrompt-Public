@@ -128,7 +128,10 @@
     "variablesHelpAfter": "syntax.",
     "copyConfig": "Copy Config",
     "exportConfig": "Ekspor",
-    "templateNamePlaceholder": "Template name..."
+    "templateNamePlaceholder": "Template name...",
+    "layoutToggle": "Toggle tata letak editor",
+    "layoutVertical": "Tata letak berdampingan",
+    "layoutHorizontal": "Tata letak bertumpuk"
   },
   "theme": {
     "toggle": "Toggle theme"

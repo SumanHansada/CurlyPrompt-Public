@@ -128,7 +128,10 @@
     "variablesHelpAfter": "syntax.",
     "copyConfig": "Copy Config",
     "exportConfig": "내보내기",
-    "templateNamePlaceholder": "Template name..."
+    "templateNamePlaceholder": "Template name...",
+    "layoutToggle": "편집기 레이아웃 전환",
+    "layoutVertical": "나란히 레이아웃",
+    "layoutHorizontal": "세로 쌓기 레이아웃"
   },
   "theme": {
     "toggle": "Toggle theme"

@@ -131,7 +131,10 @@
     "templateNamePlaceholder": "Template name...",
     "tagsLabel": "Tags",
     "searchTags": "Search or add tags...",
-    "tagsHelp": "Use tags to organize and find templates faster. Visible across your entire workspace."
+    "tagsHelp": "Use tags to organize and find templates faster. Visible across your entire workspace.",
+    "layoutToggle": "Toggle editor layout",
+    "layoutVertical": "Switch to side-by-side layout",
+    "layoutHorizontal": "Switch to stacked layout"
   },
   "theme": {
     "toggle": "Toggle theme"

@@ -128,7 +128,10 @@
     "variablesHelpAfter": "语法自动检测。",
     "copyConfig": "复制配置",
     "exportConfig": "导出",
-    "templateNamePlaceholder": "模板名称…"
+    "templateNamePlaceholder": "模板名称…",
+    "layoutToggle": "切换编辑区布局",
+    "layoutVertical": "并排布局",
+    "layoutHorizontal": "上下堆叠布局"
   },
   "theme": { "toggle": "切换主题" },
   "settings": {

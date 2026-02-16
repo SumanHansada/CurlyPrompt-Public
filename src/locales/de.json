@@ -128,7 +128,10 @@
     "variablesHelpAfter": "syntax.",
     "copyConfig": "Copy Config",
     "exportConfig": "Exportieren",
-    "templateNamePlaceholder": "Template name..."
+    "templateNamePlaceholder": "Template name...",
+    "layoutToggle": "Editor-Layout umschalten",
+    "layoutVertical": "Seite-an-Seite-Layout",
+    "layoutHorizontal": "Gestapeltes Layout"
   },
   "theme": {
     "toggle": "Toggle theme"

@@ -128,7 +128,10 @@
     "variablesHelpAfter": "सिंटैक्स से ऑटो-डिटेक्ट होते हैं।",
     "copyConfig": "कॉन्फ़िग कॉपी करें",
     "exportConfig": "निर्यात",
-    "templateNamePlaceholder": "टेम्पलेट का नाम..."
+    "templateNamePlaceholder": "टेम्पलेट का नाम...",
+    "layoutToggle": "संपादक लेआउट बदलें",
+    "layoutVertical": "साथ-साथ लेआउट",
+    "layoutHorizontal": "ढेर लेआउट"
   },
   "theme": {
     "toggle": "थीम बदलें"
