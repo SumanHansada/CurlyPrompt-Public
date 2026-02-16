@@ -156,7 +156,7 @@ export function Sidebar({
       {/* Logo */}
       <a
         href={DASHBOARD_HASH.ALL}
-        className="focus-visible:ring-ring flex w-full cursor-pointer items-center gap-2.5 px-4 py-5 text-left hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
+        className="focus-visible:ring-ring mb-3 flex h-16 w-full shrink-0 cursor-pointer items-center gap-2.5 px-4 text-left hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
         aria-label={t("dashboard.goHome")}
       >
         <Logo size="md" />

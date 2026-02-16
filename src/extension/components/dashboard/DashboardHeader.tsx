@@ -43,7 +43,7 @@ export function DashboardHeader({
   );
 
   return (
-    <header className="bg-background flex items-center gap-4 border-b px-6 py-3">
+    <header className="bg-background flex h-16 shrink-0 items-center gap-4 border-b px-6">
       <SearchBar
         value={searchQuery}
         onChange={onSearchChange}

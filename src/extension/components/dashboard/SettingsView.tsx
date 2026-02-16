@@ -155,7 +155,7 @@ export function SettingsView({
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <header className="bg-background flex items-center border-b px-6 py-3">
+      <header className="bg-background flex h-16 shrink-0 items-center border-b px-6">
         <h1 className="text-foreground text-lg font-semibold">{t("settings.title")}</h1>
       </header>
       <div className="flex min-h-0 flex-1 flex-col">
