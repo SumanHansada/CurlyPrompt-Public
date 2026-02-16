@@ -5,7 +5,7 @@ export function ProTipBanner() {
   const { t } = useTranslation();
 
   return (
-    <div className="bg-card mt-8 flex items-center gap-4 rounded-xl p-5 shadow-sm">
+    <div className="bg-card flex min-h-16 items-center gap-4 rounded-xl p-5 shadow-sm">
       <div className="bg-primary/15 flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
         <Lightbulb className="text-primary h-5 w-5" />
       </div>

@@ -434,17 +434,17 @@ function App() {
                   }
                 />
 
-                <ScrollArea className="flex-1">
-                  <main className="p-6">
-                    {activeSection === SECTION.MARKETPLACE ? (
-                      <MarketplaceView
-                        searchQuery={searchQuery}
-                        onAddToLibrary={handleAddCommunityTemplate}
-                        viewMode={viewMode}
-                        onViewModeChange={setViewMode}
-                      />
-                    ) : (
-                      <>
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <ScrollArea className="flex-1">
+                    <main className="p-6">
+                      {activeSection === SECTION.MARKETPLACE ? (
+                        <MarketplaceView
+                          searchQuery={searchQuery}
+                          onAddToLibrary={handleAddCommunityTemplate}
+                          viewMode={viewMode}
+                          onViewModeChange={setViewMode}
+                        />
+                      ) : (
                         <TemplateGrid
                           templates={filteredTemplates}
                           viewMode={viewMode}
@@ -457,11 +457,16 @@ function App() {
                           onCreateNew={handleCreateNew}
                           onDragStart={handleDragStart}
                         />
-                        <ProTipBanner />
-                      </>
-                    )}
-                  </main>
-                </ScrollArea>
+                      )}
+                    </main>
+                  </ScrollArea>
+
+                  {activeSection !== SECTION.MARKETPLACE && (
+                    <div className="bg-background min-h-16 border-t px-6 py-4">
+                      <ProTipBanner />
+                    </div>
+                  )}
+                </div>
 
                 <Dialog
                   open={!!templateToDeleteId}
@@ -482,24 +487,6 @@ function App() {
                     </DialogFooter>
                   </DialogContent>
                 </Dialog>
-
-                {/* FABs */}
-                <div className="fixed right-6 bottom-6 flex flex-col gap-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-10 w-10 rounded-full shadow-lg"
-                  >
-                    <HelpCircle className="h-5 w-5" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    className="h-10 w-10 rounded-full shadow-lg"
-                    onClick={handleCreateNew}
-                  >
-                    <Zap className="h-5 w-5" />
-                  </Button>
-                </div>
               </>
             )}
           </div>
