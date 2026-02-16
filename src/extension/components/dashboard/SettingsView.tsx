@@ -76,6 +76,7 @@ export function SettingsView({
         googleDriveConnected: false,
         userLocale: undefined,
         globalUserVariables: {},
+        globalTags: [],
       },
   );
   const [saveStatus, setSaveStatus] = React.useState<"idle" | "saving" | "saved">("idle");

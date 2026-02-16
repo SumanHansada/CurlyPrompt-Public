@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, ChevronUp, Download, Search, Upload } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, GripHorizontal, Search, Upload } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,10 @@ interface VariableConfigPanelProps {
   onExportTemplate?: () => void;
   /** Import a template JSON payload (shape handled by parent). */
   onImportTemplate?: (data: unknown) => void;
+  /** Global tags shared across templates. */
+  tags: string[];
+  /** Update global tags (persisted by parent). */
+  onUpdateTags: (tags: string[]) => void;
   className?: string;
 }
 
@@ -153,11 +157,16 @@ export function VariableConfigPanel({
   onUpdateVariable,
   onExportTemplate,
   onImportTemplate,
+  tags,
+  onUpdateTags,
   className,
 }: VariableConfigPanelProps) {
   const { t } = useTranslation();
   const [search, setSearch] = React.useState("");
+  const [tagQuery, setTagQuery] = React.useState("");
+  const [splitRatio, setSplitRatio] = React.useState(0.5);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const panelBodyRef = React.useRef<HTMLDivElement>(null);
 
   const handleExport = React.useCallback(() => {
     onExportTemplate?.();
@@ -194,6 +203,60 @@ export function VariableConfigPanel({
     );
   }, [variables, search]);
 
+  const filteredTags = React.useMemo(() => {
+    if (!tagQuery.trim()) return tags;
+    const q = tagQuery.toLowerCase();
+    return tags.filter((tag) => tag.toLowerCase().includes(q));
+  }, [tags, tagQuery]);
+
+  const handleAddTag = React.useCallback(() => {
+    const trimmed = tagQuery.trim();
+    if (!trimmed) return;
+    if (tags.some((tag) => tag.toLowerCase() === trimmed.toLowerCase())) {
+      setTagQuery("");
+      return;
+    }
+    onUpdateTags([...tags, trimmed]);
+    setTagQuery("");
+  }, [tagQuery, tags, onUpdateTags]);
+
+  const handleTagInputKeyDown = React.useCallback(
+    (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddTag();
+      }
+    },
+    [handleAddTag],
+  );
+
+  const handleResizeStart = React.useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      const container = panelBodyRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const startY = e.clientY;
+      const startRatio = splitRatio;
+
+      const onMove = (event: MouseEvent) => {
+        const delta = event.clientY - startY;
+        const height = rect.height || 1;
+        const next = Math.min(0.8, Math.max(0.2, startRatio + delta / height));
+        setSplitRatio(next);
+      };
+
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+    },
+    [splitRatio],
+  );
+
   return (
     <div className={cn("bg-card flex h-full flex-col border-l", className)}>
       {/* Header */}
@@ -226,19 +289,75 @@ export function VariableConfigPanel({
         </div>
       </div>
 
-      {/* Variable List */}
-      <ScrollArea className="flex-1">
-        <div className="space-y-2 p-4">
-          {filtered.map((v, i) => (
-            <VariableConfigItem
-              key={v.key}
-              variable={v}
-              defaultOpen={i === 0}
-              onUpdate={(updates) => onUpdateVariable(v.key, updates)}
-            />
-          ))}
+      {/* Variable List + Tags with resizable separator */}
+      <div ref={panelBodyRef} className="flex flex-1 flex-col">
+        <div className="min-h-[120px] overflow-hidden" style={{ height: `${splitRatio * 100}%` }}>
+          <ScrollArea className="h-full">
+            <div className="space-y-2 p-4">
+              {filtered.map((v, i) => (
+                <VariableConfigItem
+                  key={v.key}
+                  variable={v}
+                  defaultOpen={i === 0}
+                  onUpdate={(updates) => onUpdateVariable(v.key, updates)}
+                />
+              ))}
+            </div>
+          </ScrollArea>
         </div>
-      </ScrollArea>
+
+        <div
+          className="hover:bg-muted/40 border-border flex h-4 w-full cursor-row-resize items-center justify-center border-y px-4 transition-colors"
+          onMouseDown={handleResizeStart}
+        >
+          <GripHorizontal className="text-muted-foreground h-3 w-3" />
+        </div>
+
+        <div
+          className="min-h-[120px] overflow-hidden"
+          style={{ height: `${(1 - splitRatio) * 100}%` }}
+        >
+          <ScrollArea className="h-full">
+            {/* Tags header - mirrors variables header */}
+            <div className="flex h-24 flex-col justify-between gap-1 border-b px-4 py-3">
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm font-semibold">{t("editor.tagsLabel")}</h3>
+                <Badge variant="info" className="text-[10px]">
+                  {tags.length}
+                </Badge>
+              </div>
+              <p className="text-muted-foreground text-[11px]">{t("editor.tagsHelp")}</p>
+            </div>
+
+            {/* Tags search - same visual as variable search */}
+            <div className="h-16 border-b px-4">
+              <div className="relative flex h-full items-center">
+                <Search className="text-muted-foreground absolute left-3 h-3.5 w-3.5" />
+                <Input
+                  value={tagQuery}
+                  onChange={(e) => setTagQuery(e.target.value)}
+                  onKeyDown={handleTagInputKeyDown}
+                  placeholder={t("editor.searchTags")}
+                  className="bg-muted/50 h-9 w-full rounded-lg border-0 pl-9 text-sm shadow-none"
+                />
+              </div>
+            </div>
+
+            {filteredTags.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1.5 px-4 pb-4">
+                {filteredTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-xs font-medium"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </ScrollArea>
+        </div>
+      </div>
 
       {/* Footer */}
       <div className="h-16 border-t px-4 py-3">

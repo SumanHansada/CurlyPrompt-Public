@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useTemplateStore } from "@/lib/useTemplateStore";
-import { getSettings, type AppSettings } from "@/lib/settings";
+import { getSettings, saveSettings, type AppSettings } from "@/lib/settings";
 import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
@@ -134,6 +134,7 @@ function App() {
             googleDriveConnected: false,
             userLocale: undefined,
             globalUserVariables: {},
+            globalTags: [],
           },
     );
   }, []);
@@ -340,6 +341,13 @@ function App() {
     });
   }, []);
 
+  const handleGlobalTagsChange = React.useCallback((tags: string[]) => {
+    setAppSettings((prev) => (prev ? { ...prev, globalTags: tags } : prev));
+    saveSettings({ globalTags: tags }).catch(() => {
+      // ignore settings persistence errors in editor context
+    });
+  }, []);
+
   // Keyboard shortcuts (dashboard only — editor handles its own)
   useKeyboardShortcuts(
     React.useMemo(
@@ -415,6 +423,8 @@ function App() {
                   updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
                 }}
                 globalUserVariables={appSettings?.globalUserVariables}
+                globalTags={appSettings?.globalTags}
+                onGlobalTagsChange={handleGlobalTagsChange}
               />
             ) : (
               <>

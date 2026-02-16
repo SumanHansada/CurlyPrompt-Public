@@ -6,6 +6,8 @@ export type { LibraryView };
 
 /** Global user variables: key-value pairs for use in templates ({{default_tone}}, {{brand_voice}}, etc.). */
 export type GlobalUserVariables = Record<string, string>;
+/** Global tags: user-defined labels available across all templates. */
+export type GlobalTags = string[];
 
 export interface AppSettings {
   libraryView: LibraryView;
@@ -16,6 +18,8 @@ export interface AppSettings {
   userLocale: string | undefined;
   /** Global user variables used in templates. Keys: default_tone, brand_voice, company_name, etc. */
   globalUserVariables: GlobalUserVariables;
+  /** Global tags shared across templates for filtering and organization. */
+  globalTags: GlobalTags;
 }
 
 const defaults: AppSettings = {
@@ -25,6 +29,7 @@ const defaults: AppSettings = {
   googleDriveConnected: false,
   userLocale: undefined,
   globalUserVariables: {},
+  globalTags: [],
 };
 
 function useChrome(): boolean {
@@ -42,6 +47,7 @@ export async function getSettings(): Promise<AppSettings> {
         const raw = items[SETTINGS_KEY];
         const merged = raw ? { ...defaults, ...raw } : { ...defaults };
         merged.globalUserVariables = merged.globalUserVariables ?? {};
+        merged.globalTags = merged.globalTags ?? [];
         resolve(merged);
       });
     });
@@ -51,6 +57,7 @@ export async function getSettings(): Promise<AppSettings> {
     if (raw) {
       const merged = { ...defaults, ...JSON.parse(raw) };
       merged.globalUserVariables = merged.globalUserVariables ?? {};
+      merged.globalTags = merged.globalTags ?? [];
       return merged;
     }
   } catch {
@@ -64,6 +71,9 @@ export async function saveSettings(settings: Partial<AppSettings>): Promise<void
   const next: AppSettings = { ...current, ...settings };
   if (!next.globalUserVariables || typeof next.globalUserVariables !== "object") {
     next.globalUserVariables = {};
+  }
+  if (!Array.isArray(next.globalTags)) {
+    next.globalTags = [];
   }
   if (useChrome()) {
     return new Promise((resolve, reject) => {

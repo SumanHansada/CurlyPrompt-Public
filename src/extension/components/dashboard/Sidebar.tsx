@@ -349,7 +349,7 @@ export function Sidebar({
                   key={tag}
                   href={href}
                   className={cn(
-                    "focus-visible:ring-ring cursor-pointer rounded-md px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
+                    "focus-visible:ring-ring cursor-pointer rounded-full px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset",
                     isActive
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",

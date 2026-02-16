@@ -128,7 +128,10 @@
     "variablesHelpAfter": "syntax.",
     "copyConfig": "Copy Config",
     "exportConfig": "Export",
-    "templateNamePlaceholder": "Template name..."
+    "templateNamePlaceholder": "Template name...",
+    "tagsLabel": "Tags",
+    "searchTags": "Search or add tags...",
+    "tagsHelp": "Use tags to organize and find templates faster. Visible across your entire workspace."
   },
   "theme": {
     "toggle": "Toggle theme"

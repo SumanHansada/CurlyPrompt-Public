@@ -12,7 +12,7 @@ import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import { isSystemVariable } from "@/lib/systemVariables";
 import { isGlobalUserVariable } from "@/lib/globalUserVariables";
 import type { Template, TemplateVersion, VariableConfig } from "@/lib/types";
-import type { GlobalUserVariables } from "@/lib/settings";
+import type { GlobalTags, GlobalUserVariables } from "@/lib/settings";
 
 interface TemplateEditorViewProps {
   template: Template | null;
@@ -21,6 +21,10 @@ interface TemplateEditorViewProps {
   onCancel: () => void;
   /** Global user variables from settings for prompt preview. */
   globalUserVariables?: GlobalUserVariables;
+  /** Global tags from settings, shared across templates. */
+  globalTags?: GlobalTags;
+  /** Persist updates to global tags. */
+  onGlobalTagsChange?: (tags: GlobalTags) => void;
 }
 
 export function TemplateEditorView({
@@ -29,6 +33,8 @@ export function TemplateEditorView({
   onSave,
   onCancel,
   globalUserVariables,
+  globalTags,
+  onGlobalTagsChange,
 }: TemplateEditorViewProps) {
   const { t } = useTranslation();
   const isNew = !template;
@@ -175,6 +181,13 @@ export function TemplateEditorView({
     }
   }, []);
 
+  const handleUpdateTags = React.useCallback(
+    (tags: string[]) => {
+      onGlobalTagsChange?.(tags);
+    },
+    [onGlobalTagsChange],
+  );
+
   // Auto-save simulation
   React.useEffect(() => {
     if (!templateText.trim()) return;
@@ -288,6 +301,8 @@ export function TemplateEditorView({
           onUpdateVariable={handleUpdateVariable}
           onExportTemplate={handleExportTemplate}
           onImportTemplate={handleImportTemplate}
+          tags={globalTags ?? []}
+          onUpdateTags={handleUpdateTags}
           className="w-[320px] shrink-0"
         />
       </div>
