@@ -38,6 +38,14 @@ export function TemplateEditorView({
   const [variables, setVariables] = React.useState<VariableConfig[]>(template?.variables ?? []);
   const [lastSaved, setLastSaved] = React.useState<Date | null>(isNew ? null : new Date());
 
+  // Sync state when template prop changes (e.g. after refresh when templates load async)
+  React.useEffect(() => {
+    setName(template?.name ?? "");
+    setTemplateText(template?.template ?? "");
+    setVariables(template?.variables ?? []);
+    setLastSaved(template ? new Date() : null);
+  }, [template?.id]);
+
   const globalVars = globalUserVariables ?? {};
 
   // Auto-detect variables from template text (exclude system and global vars - they auto-resolve)
