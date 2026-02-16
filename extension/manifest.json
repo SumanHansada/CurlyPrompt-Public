@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CurlyPrompt",
-  "description": "Build reusable prompt templates with variables and inject them into AI tools like ChatGPT.",
+  "description": "Build reusable prompt templates with variables and inject them into AI tools like ChatGPT, Claude, Gemini, etc.",
   "version": "0.1.0",
   "action": {
     "default_title": "CurlyPrompt"
