@@ -159,7 +159,7 @@ export function SettingsView({
         <h1 className="text-foreground text-lg font-semibold">{t("settings.title")}</h1>
       </header>
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="flex-1 overflow-y-auto p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="scrollbar-theme flex-1 overflow-y-auto p-6">
           <div className="mx-auto max-w-3xl space-y-6">
             {/* General — parent border; parent icon no border; child icons bordered */}
             <section className="border-input bg-card rounded-lg border p-6">

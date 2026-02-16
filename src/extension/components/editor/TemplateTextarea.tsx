@@ -186,7 +186,7 @@ export function TemplateTextarea({ value, onChange, className }: TemplateTextare
       <div
         ref={highlightRef}
         className={cn(
-          "pointer-events-none absolute inset-0 overflow-auto wrap-break-word whitespace-pre-wrap",
+          "scrollbar-theme pointer-events-none absolute inset-0 overflow-auto wrap-break-word whitespace-pre-wrap",
           baseInputClass,
           "text-foreground",
         )}
@@ -200,7 +200,7 @@ export function TemplateTextarea({ value, onChange, className }: TemplateTextare
         onChange={(e) => onChange(e.target.value)}
         onScroll={syncScroll}
         className={cn(
-          "placeholder:text-muted-foreground caret-foreground selection:bg-primary/30 relative z-10 bg-transparent text-transparent",
+          "placeholder:text-muted-foreground scrollbar-theme caret-foreground selection:bg-primary/30 relative z-10 bg-transparent text-transparent",
           baseInputClass,
         )}
         placeholder="Start writing your template here. Use {{variable_name}} or {{#if var}}...{{else}}...{{/if}} for conditionals..."
