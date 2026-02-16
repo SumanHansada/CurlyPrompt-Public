@@ -13,8 +13,6 @@ export type { EditorLayout, LibraryView, Theme };
 
 /** Global user variables: key-value pairs for use in templates ({{default_tone}}, {{brand_voice}}, etc.). */
 export type GlobalUserVariables = Record<string, string>;
-/** Global tags: user-defined labels available across all templates. */
-export type GlobalTags = string[];
 
 export interface AppSettings {
   libraryView: LibraryView;
@@ -25,8 +23,6 @@ export interface AppSettings {
   userLocale: string | undefined;
   /** Global user variables used in templates. Keys: default_tone, brand_voice, company_name, etc. */
   globalUserVariables: GlobalUserVariables;
-  /** Global tags shared across templates for filtering and organization. */
-  globalTags: GlobalTags;
   /** UI theme (dark / light / system). Persisted in localStorage and synced here. */
   theme: Theme;
   /** Editor layout: vertical (side-by-side) or horizontal (stacked). */
@@ -40,7 +36,6 @@ const defaults: AppSettings = {
   googleDriveConnected: false,
   userLocale: undefined,
   globalUserVariables: {},
-  globalTags: [],
   theme: THEME.DARK,
   editorLayout: EDITOR_LAYOUT.VERTICAL,
 };
@@ -57,10 +52,9 @@ export async function getSettings(): Promise<AppSettings> {
           reject(chrome.runtime.lastError);
           return;
         }
-        const raw = items[SETTINGS_KEY];
-        const merged = raw ? { ...defaults, ...raw } : { ...defaults };
+        const raw = items[SETTINGS_KEY] as Record<string, unknown> | undefined;
+        const merged: AppSettings = { ...defaults, ...(raw ?? {}) } as AppSettings;
         merged.globalUserVariables = merged.globalUserVariables ?? {};
-        merged.globalTags = merged.globalTags ?? [];
         if (
           merged.theme !== THEME.DARK &&
           merged.theme !== THEME.LIGHT &&
@@ -79,9 +73,8 @@ export async function getSettings(): Promise<AppSettings> {
   try {
     const raw = window.localStorage.getItem(SETTINGS_KEY);
     if (raw) {
-      const merged = { ...defaults, ...JSON.parse(raw) };
+      const merged: AppSettings = { ...defaults, ...JSON.parse(raw) } as AppSettings;
       merged.globalUserVariables = merged.globalUserVariables ?? {};
-      merged.globalTags = merged.globalTags ?? [];
       if (
         merged.theme !== THEME.DARK &&
         merged.theme !== THEME.LIGHT &&
@@ -106,9 +99,6 @@ export async function saveSettings(settings: Partial<AppSettings>): Promise<void
   const next: AppSettings = { ...current, ...settings };
   if (!next.globalUserVariables || typeof next.globalUserVariables !== "object") {
     next.globalUserVariables = {};
-  }
-  if (!Array.isArray(next.globalTags)) {
-    next.globalTags = [];
   }
   if (next.theme !== THEME.DARK && next.theme !== THEME.LIGHT && next.theme !== THEME.SYSTEM) {
     next.theme = defaults.theme;

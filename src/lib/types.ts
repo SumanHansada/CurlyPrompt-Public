@@ -12,6 +12,13 @@ export interface VariableConfig {
 
 export type TemplateSource = "local" | "remote";
 
+/** Global tag registry entry. */
+export interface TagRecord {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
 export interface Template {
   id: string;
   remoteId?: string;
@@ -20,7 +27,7 @@ export interface Template {
   description?: string;
   template: string; // Raw template text with `{{variable}}` placeholders
   variables: VariableConfig[];
-  tags: string[];
+  tagIds: string[];
   category?: string;
   isFavorite: boolean;
   createdAt: string;
@@ -33,11 +40,13 @@ export interface TemplateVersion {
   name: string;
   template: string;
   variables: VariableConfig[];
+  tagIds: string[];
   savedAt: string;
 }
 
 export interface TemplateStore {
   templates: Template[];
+  tags?: TagRecord[];
   versions?: Record<string, TemplateVersion[]>;
 }
 

@@ -1,4 +1,15 @@
-import type { Template } from "./types";
+import type { TagRecord, Template } from "./types";
+
+export const sampleTags: TagRecord[] = [
+  { id: "tag-content", name: "content", createdAt: "2025-09-01T00:00:00Z" },
+  { id: "tag-blog", name: "blog", createdAt: "2025-09-01T00:00:00Z" },
+  { id: "tag-coding", name: "coding", createdAt: "2025-09-01T00:00:00Z" },
+  { id: "tag-python", name: "python", createdAt: "2025-09-01T00:00:00Z" },
+  { id: "tag-marketing", name: "marketing", createdAt: "2025-09-01T00:00:00Z" },
+  { id: "tag-copywriting", name: "copywriting", createdAt: "2025-09-01T00:00:00Z" },
+  { id: "tag-security", name: "security", createdAt: "2025-09-01T00:00:00Z" },
+  { id: "tag-video", name: "video", createdAt: "2025-09-01T00:00:00Z" },
+];
 
 export const sampleTemplates: Template[] = [
   {
@@ -54,7 +65,7 @@ The final output should be approximately {{length}} words long. Use markdown for
         defaultValue: 800,
       },
     ],
-    tags: ["content", "blog"],
+    tagIds: ["tag-content", "tag-blog"],
     category: "Content",
     isFavorite: true,
     createdAt: "2025-12-01T10:00:00Z",
@@ -74,7 +85,7 @@ focusing on the primary purpose, parameters, return values, and potential except
       { key: "function_name", label: "Function Name", type: "text", required: true },
       { key: "function_signature", label: "Function Signature", type: "textarea", required: true },
     ],
-    tags: ["coding", "python"],
+    tagIds: ["tag-coding", "tag-python"],
     category: "Coding",
     isFavorite: true,
     createdAt: "2025-11-15T08:00:00Z",
@@ -97,7 +108,7 @@ focusing on the primary purpose, parameters, return values, and potential except
         defaultValue: "general readers",
       },
     ],
-    tags: ["marketing", "copywriting"],
+    tagIds: ["tag-marketing", "tag-copywriting"],
     category: "Marketing",
     isFavorite: false,
     createdAt: "2025-10-05T14:00:00Z",
@@ -131,7 +142,7 @@ Provide detailed feedback with specific line references and suggested fixes.`,
       },
       { key: "code_snippet", label: "Code to Review", type: "textarea", required: true },
     ],
-    tags: ["coding", "security"],
+    tagIds: ["tag-coding", "tag-security"],
     category: "Coding",
     isFavorite: false,
     createdAt: "2025-09-20T16:00:00Z",
@@ -171,7 +182,7 @@ Tone: {{tone}}`,
         options: ["Engaging", "Professional", "Casual", "Educational"],
       },
     ],
-    tags: ["content", "video"],
+    tagIds: ["tag-content", "tag-video"],
     category: "Content",
     isFavorite: true,
     createdAt: "2025-11-10T12:00:00Z",
