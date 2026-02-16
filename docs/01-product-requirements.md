@@ -139,10 +139,25 @@ Concrete file layout is defined in `02-extension-architecture.md`.
 - Local storage of templates (with an upgrade path to Google Drive).
 - Insert into ChatGPT.
 
-**Out of scope for MVP:**
+**Post-MVP (implemented since initial PRD):**
+
+- Conditional logic inside templates (`{{#if}}`, `{{else}}`, `{{else if}}`, `{{/if}}`).
+- System variables (`{{current_date}}`, `{{current_year}}`, `{{timezone}}`, `{{device}}`, `{{platform}}`).
+- Global user variables defined in Settings (`{{default_tone}}`, `{{brand_voice}}`, etc.).
+- Template version history (last 20 per template, restore from editor).
+- Template import/export (single + global JSON).
+- Tags with global tag registry and tag-based filtering.
+- Multi-prompt generation for select variables with multiple options.
+- Settings page (General, Sync & Storage, Privacy & Data).
+- Internationalization (10 languages).
+- Keyboard shortcuts (Cmd/Ctrl+S save, Cmd/Ctrl+N new, Cmd/Ctrl+K search, Escape cancel).
+- Side panel UI (extension opens in side panel instead of popup).
+- Content script supports ChatGPT, Claude, and Gemini (single entry; URL detection).
+
+**Out of scope for current release:**
 
 - Cloud sync / team workspaces.
-- Public marketplace.
+- Public marketplace (UI present but not connected to backend).
+- Google Drive storage provider (stub only; planned for next release).
 - Collaboration.
-- Nested / conditional logic inside templates.
 

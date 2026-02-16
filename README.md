@@ -13,6 +13,7 @@ CurlyPrompt is a **prompt template builder and injector** for AI tools, packaged
 | **Component Primitives** | Radix UI (via shadcn/ui pattern) |
 | **Component Utilities** | `class-variance-authority`, `clsx`, `tailwind-merge` |
 | **Icons** | `lucide-react` |
+| **i18n** | `i18next` + `react-i18next` (10 languages) |
 | **Build** | Vite 7 + SWC (`@vitejs/plugin-react-swc`) |
 | **Extension** | Chrome Manifest V3 |
 | **Formatting** | Prettier + `prettier-plugin-tailwindcss` |
@@ -27,31 +28,43 @@ CurlyPrompt is a **prompt template builder and injector** for AI tools, packaged
 ```
 CurlyPrompt/
 ├── extension/                  # Chrome extension bundle
-│   ├── manifest.json           # MV3 manifest
+│   ├── manifest.json           # MV3 manifest (side panel, content scripts)
 │   ├── icons/                  # Extension icons (16/32/48/128 px)
 │   ├── favicon.ico             # Favicon for extension pages
 │   ├── index.html              # Dashboard/editor entry (full-page tab)
-│   ├── popup.html              # Popup overlay entry
-│   ├── popup.css               # Popup-specific styles
+│   ├── popup.html              # Side panel/popup entry
+│   ├── popup.css               # Side panel-specific styles
 │   └── dist/                   # Vite build output (gitignored)
 ├── src/
 │   ├── index.css               # Tailwind v4 config (@theme, @variant, @layer)
+│   ├── i18n.ts                 # i18next setup with 10 locale bundles
+│   ├── locales/                # Translation JSON files (en, ja, zh, hi, ru, ko, de, es, pt, id)
 │   ├── components/
 │   │   ├── ui/                 # shadcn/ui base components (button, input, card, etc.)
 │   │   ├── theme-provider.tsx  # Theme context (light/dark/system)
 │   │   └── __tests__/          # Component integration tests
 │   ├── lib/
-│   │   ├── types.ts            # Core types (Template, VariableConfig, etc.)
+│   │   ├── types.ts            # Core types (Template, VariableConfig, TagRecord, etc.)
+│   │   ├── constants.ts        # App-wide constants (LIBRARY_VIEW, EDITOR_LAYOUT, THEME)
 │   │   ├── templateParser.ts   # Parses {{variable}} placeholders
 │   │   ├── promptGenerator.ts  # Expands templates + multi-prompt generation
+│   │   ├── conditionals.ts     # {{#if}}..{{else}}..{{/if}} syntax
+│   │   ├── systemVariables.ts  # Auto-resolve {{current_date}}, {{timezone}}, etc.
+│   │   ├── globalUserVariables.ts # User-defined global variables from Settings
+│   │   ├── settings.ts         # App settings (getSettings / saveSettings)
+│   │   ├── templateIO.ts       # Import/export templates as JSON
+│   │   ├── useTemplateStore.ts # React hook for template CRUD + tags + versions
+│   │   ├── useKeyboardShortcuts.ts # Keyboard shortcut hook
+│   │   ├── localeOptions.ts    # Locale mapping and resolution
 │   │   ├── utils.ts            # cn() utility (clsx + tailwind-merge)
-│   │   ├── sampleData.ts      # Mock template data for development
+│   │   ├── sampleData.ts       # Sample template data for first-time users
 │   │   ├── storage/            # Storage abstraction (local + Google Drive stub)
 │   │   └── __tests__/          # Unit tests
 │   └── extension/
 │       ├── background.ts       # MV3 service worker
 │       ├── content-script.ts   # Content script (ChatGPT, Claude, Gemini)
-│       ├── popup/main.tsx      # Popup/side panel UI entry
+│       ├── version.ts          # Extension version from manifest
+│       ├── popup/main.tsx      # Side panel UI entry
 │       ├── options/
 │       │   ├── main.tsx        # Dashboard/editor/settings UI entry
 │       │   └── constants.ts    # View types, hash routes, path segments
@@ -96,7 +109,7 @@ npm run dev
 
 Open in browser:
 - `http://localhost:5173/extension/index.html` -- Dashboard & Editor
-- `http://localhost:5173/extension/popup.html` -- Popup overlay
+- `http://localhost:5173/extension/popup.html` -- Side panel / Popup
 
 ### Build and Load in Chrome
 
@@ -138,11 +151,12 @@ This runs `vite build` (output into `extension/dist/`) and copies generated asse
 
 ## Extension Architecture
 
-- **Popup** (`popup.html`): Overlay triggered by clicking the extension icon. Select a template, fill variables, preview and inject the prompt.
-- **Dashboard** (`index.html`): Full-page tab with sidebar navigation, template library, collections, drag-and-drop organization, and search.
+- **Side Panel** (`popup.html`): Overlay triggered by clicking the extension icon. Select a template, fill variables, preview and inject the prompt.
+- **Dashboard** (`index.html`): Full-page tab with sidebar navigation, template library, collections, favorites, recent, tags, drag-and-drop organization, and search.
 - **Editor**: Template editing with `{{variable}}` syntax highlighting, variable config panel, live preview, multi-prompt generation for select variables with multiple options.
-- **Background** (`background.ts`): Service worker handling `OPEN_DASHBOARD`, `OPEN_SETTINGS`, and `INJECT_PROMPT` messages.
-- **Content Script** (`content-script.ts`): Injects prompts into ChatGPT, Claude, and Gemini (contenteditable/textarea).
+- **Settings**: General (theme, layout, localization, global user variables), Sync & Storage (Google Drive placeholder), Privacy & Data (analytics, export, clear data).
+- **Background** (`background.ts`): Service worker handling `OPEN_DASHBOARD`, `OPEN_SETTINGS`, and `INJECT_PROMPT` messages. Opens side panel on icon click.
+- **Content Script** (`content-script.ts`): Single content script for ChatGPT, Claude, and Gemini (contenteditable/textarea). Detects platform by hostname.
 
 ### Placeholder Syntax
 
@@ -152,37 +166,57 @@ Write a {{platform}} post about {{topic}} for {{audience}} in {{location}}.
 
 Variables are auto-detected, rendered as form fields, and support types: text, textarea, select, number, boolean.
 
+### Conditional Syntax
+
+```text
+{{#if topic}}
+  Write about {{topic}}.
+{{else}}
+  Write about a general topic.
+{{/if}}
+```
+
+Supports `{{#if var}}`, `{{else if var}}`, `{{else}}`, `{{/if}}`. Conditions evaluate variable truthiness.
+
+### System Variables
+
+Auto-resolve without user input: `{{current_date}}`, `{{current_day}}`, `{{current_month}}`, `{{current_year}}`, `{{timezone}}`, `{{device}}`, `{{platform}}`.
+
+### Global User Variables
+
+Defined once in Settings, available in all templates: `{{default_tone}}`, `{{brand_voice}}`, `{{company_name}}`, or any custom key.
+
 ### Launch Behavior
 
-- Clicking the extension icon opens the **popup overlay** (`default_popup` in manifest).
-- The popup's "Templates" button sends an `OPEN_DASHBOARD` message to the background worker, which opens the full-page dashboard in a new tab.
+- Clicking the extension icon opens the **side panel** (`sidePanel.setPanelBehavior` in background).
+- The side panel's "Templates" button sends an `OPEN_DASHBOARD` message to the background worker, which opens the full-page dashboard in a new tab.
 
 ### Injection
 
 - Background worker receives `INJECT_PROMPT` messages and uses `chrome.scripting.executeScript` to post the prompt into the active tab.
 - Content script (`content-script.ts`) listens for `window.postMessage` events and writes the prompt into the active AI site's input (ChatGPT, Claude, Gemini).
-- UI controls for "Insert into ChatGPT" and "Copy Prompt" are wired in the popup.
+- Inject button label is contextual by site: "Inject into ChatGPT/Claude/Gemini". Unsupported sites show "Copy Prompt to Clipboard".
 
 ### Storage Providers
 
-- **`LocalStorageProvider`**: Production-ready, wraps `chrome.storage.local` for template CRUD.
-- **`GoogleDriveStorageProvider`**: Stub implementation. Will handle Google Account auth + Drive sync for cross-device template library.
+- **`LocalStorageProvider`**: Production-ready, wraps `chrome.storage.local` (falls back to `window.localStorage` in dev). Template CRUD, tags, versions.
+- **`GoogleDriveStorageProvider`**: Stub implementation. Will handle Google Account auth + Drive sync for cross-device template library (planned for next release).
 - Storage abstraction in `src/lib/storage/` with a common `StorageProvider` interface so providers are swappable.
 
 ---
 
-## Progress till now
+## Current Release
 
-### Done
+### Implemented
 
 - [x] Chrome extension MV3 scaffold (manifest, background worker, content script)
 - [x] **Side panel** UI (extension opens in side panel; responsive layout)
 - [x] Template editor with `{{variable}}` placeholder syntax and auto-detection
-- [x] Variable config panel (type, label, default value, options); select variables use dropdown (Select)
+- [x] Variable config panel (type, label, default value, options); select variables use dropdown
 - [x] Live preview of generated prompt
 - [x] Multi-prompt generation for select variables with multiple options
-- [x] Popup/side panel with **searchable template combobox**, variable form, and inject/copy actions
-- [x] **Contextual inject button** by site (ChatGPT / Claude / Gemini label + icon; Hugeicons); unsupported sites show "Copy Prompt to Clipboard"
+- [x] Side panel with **searchable template combobox**, variable form, and inject/copy actions
+- [x] **Contextual inject button** by site (ChatGPT / Claude / Gemini label + icon); unsupported sites show "Copy Prompt to Clipboard"
 - [x] Full-page dashboard with sidebar, template grid, search, and collections
 - [x] Drag-and-drop templates into collections
 - [x] Delete templates from cards
@@ -190,30 +224,41 @@ Variables are auto-detected, rendered as form fields, and support types: text, t
 - [x] Light/dark theme with system detection
 - [x] **Editor layout toggle** (vertical/horizontal)
 - [x] shadcn/ui component library (Button, Input, Card, Select, Badge, Dialog, Switch, Combobox, etc.)
-- [x] **Single content script** for ChatGPT, Claude, Gemini (contenteditable/textarea); chrome:// URL guard in background for inject
+- [x] **Single content script** for ChatGPT, Claude, Gemini (contenteditable/textarea); chrome:// URL guard in background
 - [x] **Settings page** (General, Sync & Storage, Privacy & Data); Save Settings; toast + redirect; Browser Local Storage warning; Google Drive Connect UI
-- [x] **Options constants** (View, VIEW, HASH, PATH in `src/extension/options/constants.ts`); **EDITOR_LAYOUT** and **THEME** in `src/lib/constants.ts` (no hardcoded layout/theme strings)
-- [x] `LocalStorageProvider` with `chrome.storage.local`
+- [x] **Conditional syntax**: `{{#if var}}`, `{{else}}`, `{{else if var}}`, `{{/if}}` with validation
+- [x] **System variables**: `{{current_date}}`, `{{current_year}}`, `{{timezone}}`, `{{device}}`, `{{platform}}`
+- [x] **Global user variables**: Defined in Settings, available in all templates
+- [x] **Options constants** (View, HASH, PATH, SECTION in `src/extension/options/constants.ts`); EDITOR_LAYOUT and THEME in `src/lib/constants.ts`
+- [x] `LocalStorageProvider` with `chrome.storage.local` + `window.localStorage` fallback
+- [x] Wire real template persistence (chrome.storage.local + localStorage fallback)
+- [x] Template version history (last 20 per template, restore from editor)
+- [x] Template import/export (single template JSON + global export)
+- [x] **Tags** with global tag registry and tag-based filtering
+- [x] Keyboard shortcuts (Cmd/Ctrl+S save, Cmd/Ctrl+N new, Cmd/Ctrl+K search, Escape cancel)
+- [x] Extension settings (dashboard view; open via side panel Settings icon)
+- [x] **Internationalization** (10 languages: EN, JA, ZH, HI, RU, KO, DE, ES, PT, ID)
 - [x] Prettier + Tailwind plugin for code formatting
-- [x] Unit tests (templateParser, promptGenerator, utils)
+- [x] Unit tests (templateParser, promptGenerator, conditionals, utils, systemVariables, globalUserVariables, settings, templateIO, localeOptions, useKeyboardShortcuts)
 - [x] Integration tests (ThemeProvider, TemplateCard, EditorPreview, VariableForm)
 - [x] E2E tests with Playwright (dashboard, editor, popup flows)
 - [x] Favicon and extension icons
 - [x] Static landing page (`www/`)
 
-### Pending / Future Work
+### Not Integrated in This Release
 
-- [x] Wire real template persistence (chrome.storage.local + localStorage fallback)
+- [ ] **Marketplace**: UI placeholder exists in the dashboard sidebar; not connected to any backend. Will require the web platform (`curlyprompt.app`) and backend API.
+- [ ] **Google Drive storage provider**: Stub implementation only. Cross-device sync is the next planned feature.
+
+### Future Work
+
 - [ ] Google Drive storage provider (cross-device sync)
-- [x] Content script supports ChatGPT, Claude, Gemini (single entry; URL detection)
-- [x] Template version history (last 20 per template, restore from editor)
-- [x] Template import/export (single template JSON)
-- [x] Global import/export (all templates)
-- [x] **Tags** in variable config panel (edit layout)
-- [x] Keyboard shortcuts (Cmd/Ctrl+S save, Cmd/Ctrl+N new, Escape cancel)
-- [x] Extension settings (dashboard view; open via popup Settings icon → OPEN_SETTINGS)
 - [ ] Public prompt library web platform (`curlyprompt.app`)
-- [ ] Template sharing, search, categories, marketplace
+- [ ] Template sharing, search, categories, marketplace backend
+- [ ] Creator profiles and follower relationships
+- [ ] Paid/premium template packs
+- [ ] Team workspaces and access control
+- [ ] AI-assisted prompt generation
 
 ---
 
