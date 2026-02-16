@@ -132,6 +132,8 @@
     "generalDescription": "वर्कस्पेस लुक और लेआउट कस्टमाइज़ करें।",
     "theme": "थीम",
     "themeDescription": "डार्क और लाइट मोड के बीच स्विच करें।",
+    "dark": "डार्क",
+    "light": "लाइट",
     "libraryView": "लाइब्रेरी व्यू",
     "libraryViewDescription": "टेम्पलेट कैसे दिखेंगे चुनें।",
     "grid": "ग्रिड",

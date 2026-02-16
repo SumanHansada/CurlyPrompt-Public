@@ -130,6 +130,8 @@
     "generalDescription": "自定义工作区外观与布局。",
     "theme": "主题",
     "themeDescription": "在深色与浅色模式间切换。",
+    "dark": "深色",
+    "light": "浅色",
     "libraryView": "库视图",
     "libraryViewDescription": "选择模板的显示方式。",
     "grid": "网格",
