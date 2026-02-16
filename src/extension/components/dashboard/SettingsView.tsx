@@ -1,13 +1,16 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { GoogleDriveIcon } from "@hugeicons/core-free-icons";
 import {
   LayoutGrid,
   List,
+  Moon,
   Palette,
+  Sun,
   LayoutList,
   RefreshCw,
   Database,
-  Cloud,
   Shield,
   BarChart3,
   Download,
@@ -45,7 +48,6 @@ import {
 import { LOCALE_OPTIONS } from "@/lib/localeOptions";
 import { exportTemplatesAsJSON } from "@/lib/templateIO";
 import { useTemplateStore } from "@/lib/useTemplateStore";
-import { cn } from "@/lib/utils";
 import { SuccessToast } from "../popup/SuccessToast";
 
 interface SettingsViewProps {
@@ -191,18 +193,20 @@ export function SettingsView({
                     <Button
                       variant={theme === "dark" ? "default" : "ghost"}
                       size="sm"
-                      className="h-9 min-w-[72px] px-3"
+                      className="h-9 min-w-[72px] gap-1.5 px-3"
                       onClick={() => setTheme("dark")}
                     >
-                      Dark
+                      <Moon className="h-4 w-4" />
+                      {t("settings.dark")}
                     </Button>
                     <Button
                       variant={theme === "light" ? "default" : "ghost"}
                       size="sm"
-                      className="h-9 min-w-[72px] px-3"
+                      className="h-9 min-w-[72px] gap-1.5 px-3"
                       onClick={() => setTheme("light")}
                     >
-                      Light
+                      <Sun className="h-4 w-4" />
+                      {t("settings.light")}
                     </Button>
                   </div>
                 </div>
@@ -219,32 +223,24 @@ export function SettingsView({
                     </div>
                   </div>
                   <div className="border-input bg-muted/30 flex shrink-0 gap-0.5 rounded-lg border p-0.5">
-                    <button
-                      type="button"
+                    <Button
+                      variant={settings.libraryView === LIBRARY_VIEW.GRID ? "default" : "ghost"}
+                      size="sm"
+                      className="h-9 min-w-[72px] gap-1.5 px-3"
                       onClick={() => handleLibraryViewChange(LIBRARY_VIEW.GRID)}
-                      className={cn(
-                        "flex h-9 min-w-[72px] items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors",
-                        settings.libraryView === LIBRARY_VIEW.GRID
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:text-foreground",
-                      )}
                     >
                       <LayoutGrid className="h-4 w-4" />
                       {t("settings.grid")}
-                    </button>
-                    <button
-                      type="button"
+                    </Button>
+                    <Button
+                      variant={settings.libraryView === LIBRARY_VIEW.LIST ? "default" : "ghost"}
+                      size="sm"
+                      className="h-9 min-w-[72px] gap-1.5 px-3"
                       onClick={() => handleLibraryViewChange(LIBRARY_VIEW.LIST)}
-                      className={cn(
-                        "flex h-9 min-w-[72px] items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors",
-                        settings.libraryView === LIBRARY_VIEW.LIST
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:text-foreground",
-                      )}
                     >
                       <List className="h-4 w-4" />
                       {t("settings.list")}
-                    </button>
+                    </Button>
                   </div>
                 </div>
                 <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
@@ -461,7 +457,11 @@ export function SettingsView({
                 <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
-                      <Cloud className="text-muted-foreground h-4 w-4" />
+                      <HugeiconsIcon
+                        icon={GoogleDriveIcon}
+                        size={16}
+                        className="text-muted-foreground"
+                      />
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-medium">{t("settings.googleDriveAutoSync")}</p>

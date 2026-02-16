@@ -132,6 +132,8 @@
     "generalDescription": "Customize your workspace appearance and layout.",
     "theme": "Theme",
     "themeDescription": "Switch between dark and light modes.",
+    "dark": "Dark",
+    "light": "Light",
     "libraryView": "Library View",
     "libraryViewDescription": "Choose how your templates are displayed.",
     "grid": "Grid",
