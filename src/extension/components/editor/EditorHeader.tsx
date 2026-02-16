@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, History, Save } from "lucide-react";
+import { ChevronRight, History, LayoutPanelLeft, PanelBottom, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,7 +10,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { ThemeToggle } from "@/extension/components/shared/ThemeToggle";
+import { EDITOR_LAYOUT } from "@/lib/constants";
 import type { TemplateVersion } from "@/lib/types";
+import type { EditorLayout } from "@/lib/settings";
 
 interface EditorHeaderProps {
   templateName: string;
@@ -19,6 +22,10 @@ interface EditorHeaderProps {
   onSave: () => void;
   versions?: TemplateVersion[];
   onRestoreVersion?: (version: TemplateVersion) => void;
+  /** Current editor layout; when set, show layout toggle. */
+  editorLayout?: EditorLayout;
+  /** Called when user toggles layout; persists via parent. */
+  onEditorLayoutChange?: (layout: EditorLayout) => void;
 }
 
 export function EditorHeader({
@@ -28,9 +35,12 @@ export function EditorHeader({
   onSave,
   versions = [],
   onRestoreVersion,
+  editorLayout = EDITOR_LAYOUT.VERTICAL,
+  onEditorLayoutChange,
 }: EditorHeaderProps) {
   const { t } = useTranslation();
   const [historyOpen, setHistoryOpen] = React.useState(false);
+  const nextLayout: EditorLayout = editorLayout === EDITOR_LAYOUT.VERTICAL ? EDITOR_LAYOUT.HORIZONTAL : EDITOR_LAYOUT.VERTICAL;
 
   return (
     <header className="bg-background flex items-center justify-between border-b px-6 py-3">
@@ -53,6 +63,23 @@ export function EditorHeader({
         </span>
       </div>
       <div className="flex items-center gap-2">
+        {onEditorLayoutChange && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="hidden 2xl:inline-flex"
+            onClick={() => onEditorLayoutChange(nextLayout)}
+            aria-label={t("editor.layoutToggle")}
+            title={editorLayout === EDITOR_LAYOUT.VERTICAL ? t("editor.layoutHorizontal") : t("editor.layoutVertical")}
+          >
+            {editorLayout === EDITOR_LAYOUT.VERTICAL ? (
+              <PanelBottom className="h-4 w-4" />
+            ) : (
+              <LayoutPanelLeft className="h-4 w-4" />
+            )}
+          </Button>
+        )}
+        <ThemeToggle />
         {!isNew && versions.length > 0 && (
           <Button
             variant="outline"
@@ -60,7 +87,7 @@ export function EditorHeader({
             className="gap-1.5"
             onClick={() => setHistoryOpen(true)}
           >
-            <History className="h-3.5 w-3.5" />
+            <History className="h-4 w-4" />
             {t("editor.history", { count: versions.length })}
           </Button>
         )}

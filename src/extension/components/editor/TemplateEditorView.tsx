@@ -11,8 +11,9 @@ import { generatePrompt, generateMultiplePrompts } from "@/lib/promptGenerator";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import { isSystemVariable } from "@/lib/systemVariables";
 import { isGlobalUserVariable } from "@/lib/globalUserVariables";
+import { EDITOR_LAYOUT } from "@/lib/constants";
 import type { Template, TemplateVersion, VariableConfig } from "@/lib/types";
-import type { GlobalTags, GlobalUserVariables } from "@/lib/settings";
+import type { EditorLayout, GlobalTags, GlobalUserVariables } from "@/lib/settings";
 
 interface TemplateEditorViewProps {
   template: Template | null;
@@ -25,6 +26,10 @@ interface TemplateEditorViewProps {
   globalTags?: GlobalTags;
   /** Persist updates to global tags. */
   onGlobalTagsChange?: (tags: GlobalTags) => void;
+  /** Editor layout: vertical (side-by-side) or horizontal (stacked). */
+  editorLayout?: EditorLayout;
+  /** Called when user toggles layout; parent should persist. */
+  onEditorLayoutChange?: (layout: EditorLayout) => void;
 }
 
 export function TemplateEditorView({
@@ -35,6 +40,8 @@ export function TemplateEditorView({
   globalUserVariables,
   globalTags,
   onGlobalTagsChange,
+  editorLayout = EDITOR_LAYOUT.VERTICAL,
+  onEditorLayoutChange,
 }: TemplateEditorViewProps) {
   const { t } = useTranslation();
   const isNew = !template;
@@ -251,51 +258,72 @@ export function TemplateEditorView({
         onSave={handleSave}
         versions={versions}
         onRestoreVersion={handleRestoreVersion}
+        editorLayout={editorLayout}
+        onEditorLayoutChange={onEditorLayoutChange}
       />
 
-      <div className="flex flex-1 overflow-hidden">
-        {/* Editor panel */}
-        <div className="flex flex-1 flex-col">
-          {/* Title - above toolbar */}
-          <div className="h-12 border-b px-4 py-2">
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t("editor.templateNamePlaceholder")}
-              className="text-foreground placeholder:text-muted-foreground w-full bg-transparent text-lg font-semibold focus:outline-none"
+      <div className="flex flex-1 overflow-hidden flex-row">
+        {/* Main content: editor + live preview. Below 2xl always stacked; at 2xl horizontal when editorLayout is horizontal. Variables stay right. */}
+        <div
+          className={`flex min-w-0 flex-1 overflow-hidden flex-col ${editorLayout === EDITOR_LAYOUT.HORIZONTAL ? "2xl:flex-row" : ""}`}
+        >
+          {/* Editor section */}
+          <div
+            className={
+              editorLayout === EDITOR_LAYOUT.HORIZONTAL
+                ? "flex min-h-0 min-w-0 flex-1 flex-col 2xl:min-w-0"
+                : "flex min-h-0 flex-1 flex-col"
+            }
+          >
+            {/* Title - above toolbar */}
+            <div className="h-12 shrink-0 border-b px-4 py-2">
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t("editor.templateNamePlaceholder")}
+                className="text-foreground placeholder:text-muted-foreground w-full bg-transparent text-lg font-semibold focus:outline-none"
+              />
+            </div>
+
+            <EditorToolbar
+              wordCount={wordCount}
+              charCount={charCount}
+              onBold={handleBold}
+              onItalic={handleItalic}
+              onUnderline={handleUnderline}
+              onInsertVariable={handleInsertVariable}
+              variables={variables.map((v) => v.key)}
+              onSelectVariable={handleSelectVariable}
+              onInsertIfElse={handleInsertIfElse}
             />
+
+            <TemplateTextarea
+              ref={textareaRef}
+              value={templateText}
+              onChange={setTemplateText}
+              className="flex-1"
+            />
+
+            <div className="flex shrink-0 items-center justify-center border-t px-4 py-2">
+              <AutoSaveIndicator lastSaved={lastSaved} />
+            </div>
+
           </div>
 
-          <EditorToolbar
-            wordCount={wordCount}
-            charCount={charCount}
-            onBold={handleBold}
-            onItalic={handleItalic}
-            onUnderline={handleUnderline}
-            onInsertVariable={handleInsertVariable}
-            variables={variables.map((v) => v.key)}
-            onSelectVariable={handleSelectVariable}
-            onInsertIfElse={handleInsertIfElse}
+          {/* Live preview: below 2xl always stacked; at 2xl side-by-side when editorLayout is horizontal (resize matches via CSS in EditorPreview) */}
+          <EditorPreview
+            prompt={previewPrompt}
+            multiPrompts={multiPrompts}
+            editorLayout={editorLayout}
+            className={
+              editorLayout === EDITOR_LAYOUT.HORIZONTAL
+                ? "shrink-0 border-l"
+                : undefined
+            }
           />
-
-          <TemplateTextarea
-            ref={textareaRef}
-            value={templateText}
-            onChange={setTemplateText}
-            className="flex-1"
-          />
-
-          <div className="flex items-center justify-center border-t px-4 py-2">
-            <AutoSaveIndicator lastSaved={lastSaved} />
-          </div>
-
-          <EditorPreview prompt={previewPrompt} multiPrompts={multiPrompts} />
-
-          {/* Bottom padding */}
-          <div className="h-4 shrink-0" />
         </div>
 
-        {/* Variable config panel */}
+        {/* Variable config panel - always on the right, unchanged */}
         <VariableConfigPanel
           variables={variables}
           onUpdateVariable={handleUpdateVariable}

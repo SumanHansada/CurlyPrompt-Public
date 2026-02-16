@@ -1,35 +1,57 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Eye, ChevronDown, ChevronUp, GripHorizontal, Layers, Copy, Check } from "lucide-react";
+import { Eye, GripHorizontal, GripVertical, Layers, Copy, Check } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { EDITOR_LAYOUT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { MultiPromptResult } from "@/lib/promptGenerator";
+import type { EditorLayout } from "@/lib/settings";
 
 interface EditorPreviewProps {
   prompt: string;
   multiPrompts?: MultiPromptResult[];
   className?: string;
+  /** Vertical = editor top / preview below (resize height). Horizontal = editor left / preview right (resize width). */
+  editorLayout?: EditorLayout;
 }
 
 const MIN_HEIGHT = 60;
 const MAX_HEIGHT = 500;
 const DEFAULT_HEIGHT = 180;
+const MIN_WIDTH = 280;
+const MAX_WIDTH = 800;
+const DEFAULT_WIDTH = 400;
 
-export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPreviewProps) {
+export function EditorPreview({ prompt, multiPrompts = [], className, editorLayout = EDITOR_LAYOUT.VERTICAL }: EditorPreviewProps) {
   const { t } = useTranslation();
-  const [collapsed, setCollapsed] = React.useState(false);
   const [height, setHeight] = React.useState(DEFAULT_HEIGHT);
+  const [width, setWidth] = React.useState(DEFAULT_WIDTH);
   const [showMulti, setShowMulti] = React.useState(false);
   const [copiedIdx, setCopiedIdx] = React.useState<number | null>(null);
   const isDragging = React.useRef(false);
   const startY = React.useRef(0);
   const startHeight = React.useRef(DEFAULT_HEIGHT);
+  const startX = React.useRef(0);
+  const startWidth = React.useRef(DEFAULT_WIDTH);
+
+  const [is2xl, setIs2xl] = React.useState(
+    () => (typeof window !== "undefined" ? window.matchMedia("(min-width: 96rem)").matches : false),
+  );
+  React.useEffect(() => {
+    const mq = window.matchMedia("(min-width: 96rem)");
+    const handler = () => setIs2xl(mq.matches);
+    mq.addEventListener("change", handler);
+    setIs2xl(mq.matches);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   const hasMultiOptions = multiPrompts.length > 0;
+  const isVertical = editorLayout === EDITOR_LAYOUT.VERTICAL;
+  const effectiveVertical = isVertical || (editorLayout === EDITOR_LAYOUT.HORIZONTAL && !is2xl);
 
-  const handleMouseDown = React.useCallback(
+  const handleVerticalResize = React.useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault();
       isDragging.current = true;
@@ -55,6 +77,32 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
     [height],
   );
 
+  const handleHorizontalResize = React.useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      isDragging.current = true;
+      startX.current = e.clientX;
+      startWidth.current = width;
+
+      const onMouseMove = (ev: MouseEvent) => {
+        if (!isDragging.current) return;
+        const delta = startX.current - ev.clientX;
+        const newWidth = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, startWidth.current + delta));
+        setWidth(newWidth);
+      };
+
+      const onMouseUp = () => {
+        isDragging.current = false;
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
+      };
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+    },
+    [width],
+  );
+
   const handleCopyPrompt = React.useCallback(async (text: string, idx: number) => {
     await navigator.clipboard.writeText(text);
     setCopiedIdx(idx);
@@ -62,39 +110,43 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
   }, []);
 
   return (
-    <div className={cn("flex flex-col border-t", className)}>
-      {/* Resize handle */}
-      {!collapsed && (
+    <div
+      className={cn(
+        effectiveVertical ? "flex flex-col" : "flex flex-row",
+        className,
+      )}
+      style={!effectiveVertical ? { width } : undefined}
+    >
+      {/* Resize: vertical layout or horizontal below 2xl = height bar on top; horizontal at 2xl = width bar on left */}
+      {effectiveVertical ? (
         <div
-          className="hover:bg-muted/50 flex cursor-row-resize items-center justify-center py-1 transition-colors"
-          onMouseDown={handleMouseDown}
+          className="hover:bg-muted/50 flex cursor-row-resize items-center justify-center border-y border-border py-1 transition-colors"
+          onMouseDown={handleVerticalResize}
         >
           <GripHorizontal className="text-muted-foreground h-3 w-3" />
         </div>
+      ) : (
+        <div
+          className="hover:bg-muted/50 flex cursor-col-resize items-center justify-center border-r border-border w-3 shrink-0 transition-colors"
+          onMouseDown={handleHorizontalResize}
+        >
+          <GripVertical className="text-muted-foreground h-3 w-3" />
+        </div>
       )}
 
+      {/* Header + content wrapper */}
+      <div className={cn("flex min-w-0 flex-1 flex-col", !effectiveVertical && "min-w-0")}>
       {/* Header */}
-      <div className="flex items-center gap-2 px-4 py-2">
-        <button
-          type="button"
-          onClick={() => setCollapsed(!collapsed)}
-          className="hover:bg-muted/50 -mx-1 flex flex-1 cursor-pointer items-center gap-2 rounded-md px-1 text-left transition-colors"
-        >
-          <Eye className="text-primary h-3.5 w-3.5" />
-          <span className="text-xs font-semibold tracking-wider uppercase">
-            {t("editor.livePreview")}
-          </span>
-          {collapsed ? (
-            <ChevronDown className="text-muted-foreground ml-auto h-3.5 w-3.5" />
-          ) : (
-            <ChevronUp className="text-muted-foreground ml-auto h-3.5 w-3.5" />
-          )}
-        </button>
-        {!collapsed && hasMultiOptions && (
+      <div className="flex shrink-0 items-center gap-2 px-4 py-2 h-12">
+        <Eye className="text-primary h-3.5 w-3.5" />
+        <span className="text-xs font-semibold tracking-wider uppercase">
+          {t("editor.livePreview")}
+        </span>
+        {hasMultiOptions && (
           <Button
             variant={showMulti ? "default" : "outline"}
             size="sm"
-            className="h-6 gap-1.5 text-[10px]"
+            className="h-6 gap-1.5 text-[10px] ml-auto"
             onClick={() => setShowMulti(!showMulti)}
           >
             <Layers className="h-3 w-3" />
@@ -106,8 +158,10 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
       </div>
 
       {/* Content */}
-      {!collapsed && (
-        <ScrollArea style={{ height }}>
+      <ScrollArea
+          style={effectiveVertical ? { height } : undefined}
+          className={!effectiveVertical ? "min-h-0 flex-1" : undefined}
+        >
           <div className="border-t px-4 py-3 pb-6">
             {showMulti && hasMultiOptions ? (
               <div className="space-y-3">
@@ -148,7 +202,7 @@ export function EditorPreview({ prompt, multiPrompts = [], className }: EditorPr
             )}
           </div>
         </ScrollArea>
-      )}
+      </div>
     </div>
   );
 }

@@ -20,12 +20,19 @@ function getSystemTheme(): "dark" | "light" {
 export function ThemeProvider({
   children,
   defaultTheme = "dark",
+  initialTheme,
+  onThemeChange,
 }: {
   children: React.ReactNode;
   defaultTheme?: Theme;
+  /** When provided (e.g. from app settings), used as initial theme and synced when it changes. */
+  initialTheme?: Theme;
+  /** Called when theme changes so parent can persist to global settings. */
+  onThemeChange?: (theme: Theme) => void;
 }) {
   const [theme, setThemeState] = React.useState<Theme>(() => {
-    if (typeof window === "undefined") return defaultTheme;
+    if (typeof window === "undefined") return initialTheme ?? defaultTheme;
+    if (initialTheme !== undefined) return initialTheme;
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored === "dark" || stored === "light" || stored === "system") return stored;
@@ -34,6 +41,10 @@ export function ThemeProvider({
     }
     return defaultTheme;
   });
+
+  React.useEffect(() => {
+    if (initialTheme !== undefined && initialTheme !== theme) setThemeState(initialTheme);
+  }, [initialTheme]);
 
   const resolvedTheme = theme === "system" ? getSystemTheme() : theme;
 
@@ -56,14 +67,18 @@ export function ThemeProvider({
     }
   }, [theme]);
 
-  const setTheme = React.useCallback((newTheme: Theme) => {
-    setThemeState(newTheme);
-    try {
-      localStorage.setItem(STORAGE_KEY, newTheme);
-    } catch {
-      // localStorage may not be available
-    }
-  }, []);
+  const setTheme = React.useCallback(
+    (newTheme: Theme) => {
+      setThemeState(newTheme);
+      try {
+        localStorage.setItem(STORAGE_KEY, newTheme);
+      } catch {
+        // localStorage may not be available
+      }
+      onThemeChange?.(newTheme);
+    },
+    [onThemeChange],
+  );
 
   const value = React.useMemo(
     () => ({ theme, setTheme, resolvedTheme }),

@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useTemplateStore } from "@/lib/useTemplateStore";
+import { EDITOR_LAYOUT, THEME } from "@/lib/constants";
 import { getSettings, saveSettings, type AppSettings } from "@/lib/settings";
 import { exportTemplatesAsJSON, importTemplatesFromJSON } from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
@@ -135,6 +136,8 @@ function App() {
             userLocale: undefined,
             globalUserVariables: {},
             globalTags: [],
+            theme: THEME.DARK,
+            editorLayout: EDITOR_LAYOUT.VERTICAL,
           },
     );
   }, []);
@@ -348,6 +351,16 @@ function App() {
     });
   }, []);
 
+  const handleThemeChange = React.useCallback((theme: AppSettings["theme"]) => {
+    setAppSettings((prev) => (prev ? { ...prev, theme } : prev));
+    saveSettings({ theme }).catch(() => {});
+  }, []);
+
+  const handleEditorLayoutChange = React.useCallback((editorLayout: AppSettings["editorLayout"]) => {
+    setAppSettings((prev) => (prev ? { ...prev, editorLayout } : prev));
+    saveSettings({ editorLayout }).catch(() => {});
+  }, []);
+
   // Keyboard shortcuts (dashboard only — editor handles its own)
   useKeyboardShortcuts(
     React.useMemo(
@@ -363,7 +376,11 @@ function App() {
 
   if (loading) {
     return (
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider
+        defaultTheme={THEME.DARK}
+        initialTheme={appSettings?.theme}
+        onThemeChange={handleThemeChange}
+      >
         <div className="bg-background text-foreground flex h-screen items-center justify-center">
           <p className="text-muted-foreground text-sm">{t("common.loading")}</p>
         </div>
@@ -372,7 +389,11 @@ function App() {
   }
 
   return (
-    <ThemeProvider defaultTheme="dark">
+    <ThemeProvider
+      defaultTheme="dark"
+      initialTheme={appSettings?.theme}
+      onThemeChange={handleThemeChange}
+    >
       <TooltipProvider>
         <div className="bg-background text-foreground flex h-screen">
           {/* Sidebar always visible */}
@@ -425,6 +446,8 @@ function App() {
                 globalUserVariables={appSettings?.globalUserVariables}
                 globalTags={appSettings?.globalTags}
                 onGlobalTagsChange={handleGlobalTagsChange}
+                editorLayout={appSettings?.editorLayout ?? EDITOR_LAYOUT.VERTICAL}
+                onEditorLayoutChange={handleEditorLayoutChange}
               />
             ) : (
               <>

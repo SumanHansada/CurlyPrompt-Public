@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import "../../index.css";
 import "../../i18n";
 import { useTranslation } from "react-i18next";
+import { THEME } from "@/lib/constants";
 import { getSettings } from "@/lib/settings";
 import { applyLocaleFromSettings } from "../../i18n";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -124,7 +125,7 @@ function PopupApp() {
   }, []);
 
   return (
-    <ThemeProvider defaultTheme="dark">
+    <ThemeProvider defaultTheme={THEME.DARK}>
       <TooltipProvider>
         <div className="bg-background text-foreground relative flex h-full min-h-0 w-full max-w-full min-w-[280px] flex-col overflow-hidden">
           <div className="scrollbar-theme min-h-0 flex-1 overflow-y-auto">

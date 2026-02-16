@@ -38,7 +38,7 @@ import {
 } from "@/components/ui/dialog";
 import { useTheme } from "@/components/theme-provider";
 import { Input } from "@/components/ui/input";
-import { LIBRARY_VIEW, type LibraryView } from "@/lib/constants";
+import { EDITOR_LAYOUT, LIBRARY_VIEW, THEME, type LibraryView } from "@/lib/constants";
 import {
   getSettings,
   saveSettings,
@@ -77,6 +77,8 @@ export function SettingsView({
         userLocale: undefined,
         globalUserVariables: {},
         globalTags: [],
+        theme: THEME.DARK,
+        editorLayout: EDITOR_LAYOUT.VERTICAL,
       },
   );
   const [saveStatus, setSaveStatus] = React.useState<"idle" | "saving" | "saved">("idle");
@@ -152,6 +154,9 @@ export function SettingsView({
       googleDriveConnected: false,
       userLocale: undefined,
       globalUserVariables: {},
+      globalTags: [],
+      theme: THEME.DARK,
+      editorLayout: EDITOR_LAYOUT.VERTICAL,
     });
     window.location.reload();
   }, []);
@@ -192,19 +197,19 @@ export function SettingsView({
                   </div>
                   <div className="border-input bg-muted/30 flex shrink-0 gap-0.5 rounded-lg border p-0.5">
                     <Button
-                      variant={theme === "dark" ? "default" : "ghost"}
+                      variant={theme === THEME.DARK ? "default" : "ghost"}
                       size="sm"
                       className="h-9 min-w-[72px] gap-1.5 px-3"
-                      onClick={() => setTheme("dark")}
+                      onClick={() => setTheme(THEME.DARK)}
                     >
                       <Moon className="h-4 w-4" />
                       {t("settings.dark")}
                     </Button>
                     <Button
-                      variant={theme === "light" ? "default" : "ghost"}
+                      variant={theme === THEME.LIGHT ? "default" : "ghost"}
                       size="sm"
                       className="h-9 min-w-[72px] gap-1.5 px-3"
-                      onClick={() => setTheme("light")}
+                      onClick={() => setTheme(THEME.LIGHT)}
                     >
                       <Sun className="h-4 w-4" />
                       {t("settings.light")}
