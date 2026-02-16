@@ -54,7 +54,7 @@ export function DashboardHeader({
         {isMarketplace ? (
           <>
             <ThemeToggle />
-            <Button onClick={onPublishTemplate ?? onCreateNew} className="gap-2">
+            <Button disabled onClick={onPublishTemplate ?? onCreateNew} className="gap-2">
               <Upload className="h-4 w-4" />
               {t("dashboard.marketplacePublish")}
             </Button>
@@ -62,7 +62,7 @@ export function DashboardHeader({
         ) : (
           <>
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
               onClick={() => fileInputRef.current?.click()}
               title={t("dashboard.importTemplates")}
@@ -77,7 +77,7 @@ export function DashboardHeader({
               className="hidden"
             />
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
               onClick={onExport}
               title={t("dashboard.exportTemplates")}
