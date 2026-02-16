@@ -61,8 +61,17 @@ export async function getSettings(): Promise<AppSettings> {
         const merged = raw ? { ...defaults, ...raw } : { ...defaults };
         merged.globalUserVariables = merged.globalUserVariables ?? {};
         merged.globalTags = merged.globalTags ?? [];
-        if (merged.theme !== THEME.DARK && merged.theme !== THEME.LIGHT && merged.theme !== THEME.SYSTEM) merged.theme = defaults.theme;
-        if (merged.editorLayout !== EDITOR_LAYOUT.VERTICAL && merged.editorLayout !== EDITOR_LAYOUT.HORIZONTAL) merged.editorLayout = defaults.editorLayout;
+        if (
+          merged.theme !== THEME.DARK &&
+          merged.theme !== THEME.LIGHT &&
+          merged.theme !== THEME.SYSTEM
+        )
+          merged.theme = defaults.theme;
+        if (
+          merged.editorLayout !== EDITOR_LAYOUT.VERTICAL &&
+          merged.editorLayout !== EDITOR_LAYOUT.HORIZONTAL
+        )
+          merged.editorLayout = defaults.editorLayout;
         resolve(merged);
       });
     });
@@ -73,8 +82,17 @@ export async function getSettings(): Promise<AppSettings> {
       const merged = { ...defaults, ...JSON.parse(raw) };
       merged.globalUserVariables = merged.globalUserVariables ?? {};
       merged.globalTags = merged.globalTags ?? [];
-      if (merged.theme !== THEME.DARK && merged.theme !== THEME.LIGHT && merged.theme !== THEME.SYSTEM) merged.theme = defaults.theme;
-      if (merged.editorLayout !== EDITOR_LAYOUT.VERTICAL && merged.editorLayout !== EDITOR_LAYOUT.HORIZONTAL) merged.editorLayout = defaults.editorLayout;
+      if (
+        merged.theme !== THEME.DARK &&
+        merged.theme !== THEME.LIGHT &&
+        merged.theme !== THEME.SYSTEM
+      )
+        merged.theme = defaults.theme;
+      if (
+        merged.editorLayout !== EDITOR_LAYOUT.VERTICAL &&
+        merged.editorLayout !== EDITOR_LAYOUT.HORIZONTAL
+      )
+        merged.editorLayout = defaults.editorLayout;
       return merged;
     }
   } catch {
@@ -95,7 +113,10 @@ export async function saveSettings(settings: Partial<AppSettings>): Promise<void
   if (next.theme !== THEME.DARK && next.theme !== THEME.LIGHT && next.theme !== THEME.SYSTEM) {
     next.theme = defaults.theme;
   }
-  if (next.editorLayout !== EDITOR_LAYOUT.VERTICAL && next.editorLayout !== EDITOR_LAYOUT.HORIZONTAL) {
+  if (
+    next.editorLayout !== EDITOR_LAYOUT.VERTICAL &&
+    next.editorLayout !== EDITOR_LAYOUT.HORIZONTAL
+  ) {
     next.editorLayout = defaults.editorLayout;
   }
   if (useChrome()) {

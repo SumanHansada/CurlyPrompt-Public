@@ -24,7 +24,12 @@ const MIN_WIDTH = 280;
 const MAX_WIDTH = 800;
 const DEFAULT_WIDTH = 400;
 
-export function EditorPreview({ prompt, multiPrompts = [], className, editorLayout = EDITOR_LAYOUT.VERTICAL }: EditorPreviewProps) {
+export function EditorPreview({
+  prompt,
+  multiPrompts = [],
+  className,
+  editorLayout = EDITOR_LAYOUT.VERTICAL,
+}: EditorPreviewProps) {
   const { t } = useTranslation();
   const [height, setHeight] = React.useState(DEFAULT_HEIGHT);
   const [width, setWidth] = React.useState(DEFAULT_WIDTH);
@@ -36,8 +41,8 @@ export function EditorPreview({ prompt, multiPrompts = [], className, editorLayo
   const startX = React.useRef(0);
   const startWidth = React.useRef(DEFAULT_WIDTH);
 
-  const [is2xl, setIs2xl] = React.useState(
-    () => (typeof window !== "undefined" ? window.matchMedia("(min-width: 96rem)").matches : false),
+  const [is2xl, setIs2xl] = React.useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 96rem)").matches : false,
   );
   React.useEffect(() => {
     const mq = window.matchMedia("(min-width: 96rem)");
@@ -111,23 +116,20 @@ export function EditorPreview({ prompt, multiPrompts = [], className, editorLayo
 
   return (
     <div
-      className={cn(
-        effectiveVertical ? "flex flex-col" : "flex flex-row",
-        className,
-      )}
+      className={cn(effectiveVertical ? "flex flex-col" : "flex flex-row", className)}
       style={!effectiveVertical ? { width } : undefined}
     >
       {/* Resize: vertical layout or horizontal below 2xl = height bar on top; horizontal at 2xl = width bar on left */}
       {effectiveVertical ? (
         <div
-          className="hover:bg-muted/50 flex cursor-row-resize items-center justify-center border-y border-border py-1 transition-colors"
+          className="hover:bg-muted/50 border-border flex cursor-row-resize items-center justify-center border-y py-1 transition-colors"
           onMouseDown={handleVerticalResize}
         >
           <GripHorizontal className="text-muted-foreground h-3 w-3" />
         </div>
       ) : (
         <div
-          className="hover:bg-muted/50 flex cursor-col-resize items-center justify-center border-r border-border w-3 shrink-0 transition-colors"
+          className="hover:bg-muted/50 border-border flex w-3 shrink-0 cursor-col-resize items-center justify-center border-r transition-colors"
           onMouseDown={handleHorizontalResize}
         >
           <GripVertical className="text-muted-foreground h-3 w-3" />
@@ -136,29 +138,29 @@ export function EditorPreview({ prompt, multiPrompts = [], className, editorLayo
 
       {/* Header + content wrapper */}
       <div className={cn("flex min-w-0 flex-1 flex-col", !effectiveVertical && "min-w-0")}>
-      {/* Header */}
-      <div className="flex shrink-0 items-center gap-2 px-4 py-2 h-12">
-        <Eye className="text-primary h-3.5 w-3.5" />
-        <span className="text-xs font-semibold tracking-wider uppercase">
-          {t("editor.livePreview")}
-        </span>
-        {hasMultiOptions && (
-          <Button
-            variant={showMulti ? "default" : "outline"}
-            size="sm"
-            className="h-6 gap-1.5 text-[10px] ml-auto"
-            onClick={() => setShowMulti(!showMulti)}
-          >
-            <Layers className="h-3 w-3" />
-            {showMulti
-              ? t("editor.single")
-              : t("editor.allVariants", { count: multiPrompts.length })}
-          </Button>
-        )}
-      </div>
+        {/* Header */}
+        <div className="flex h-12 shrink-0 items-center gap-2 px-4 py-2">
+          <Eye className="text-primary h-3.5 w-3.5" />
+          <span className="text-xs font-semibold tracking-wider uppercase">
+            {t("editor.livePreview")}
+          </span>
+          {hasMultiOptions && (
+            <Button
+              variant={showMulti ? "default" : "outline"}
+              size="sm"
+              className="ml-auto h-6 gap-1.5 text-[10px]"
+              onClick={() => setShowMulti(!showMulti)}
+            >
+              <Layers className="h-3 w-3" />
+              {showMulti
+                ? t("editor.single")
+                : t("editor.allVariants", { count: multiPrompts.length })}
+            </Button>
+          )}
+        </div>
 
-      {/* Content */}
-      <ScrollArea
+        {/* Content */}
+        <ScrollArea
           style={effectiveVertical ? { height } : undefined}
           className={!effectiveVertical ? "min-h-0 flex-1" : undefined}
         >

@@ -262,10 +262,10 @@ export function TemplateEditorView({
         onEditorLayoutChange={onEditorLayoutChange}
       />
 
-      <div className="flex flex-1 overflow-hidden flex-row">
+      <div className="flex flex-1 flex-row overflow-hidden">
         {/* Main content: editor + live preview. Below 2xl always stacked; at 2xl horizontal when editorLayout is horizontal. Variables stay right. */}
         <div
-          className={`flex min-w-0 flex-1 overflow-hidden flex-col ${editorLayout === EDITOR_LAYOUT.HORIZONTAL ? "2xl:flex-row" : ""}`}
+          className={`flex min-w-0 flex-1 flex-col overflow-hidden ${editorLayout === EDITOR_LAYOUT.HORIZONTAL ? "2xl:flex-row" : ""}`}
         >
           {/* Editor section */}
           <div
@@ -307,7 +307,6 @@ export function TemplateEditorView({
             <div className="flex shrink-0 items-center justify-center border-t px-4 py-2">
               <AutoSaveIndicator lastSaved={lastSaved} />
             </div>
-
           </div>
 
           {/* Live preview: below 2xl always stacked; at 2xl side-by-side when editorLayout is horizontal (resize matches via CSS in EditorPreview) */}
@@ -315,11 +314,7 @@ export function TemplateEditorView({
             prompt={previewPrompt}
             multiPrompts={multiPrompts}
             editorLayout={editorLayout}
-            className={
-              editorLayout === EDITOR_LAYOUT.HORIZONTAL
-                ? "shrink-0 border-l"
-                : undefined
-            }
+            className={editorLayout === EDITOR_LAYOUT.HORIZONTAL ? "shrink-0 border-l" : undefined}
           />
         </div>
 

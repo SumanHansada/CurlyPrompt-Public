@@ -40,7 +40,8 @@ export function EditorHeader({
 }: EditorHeaderProps) {
   const { t } = useTranslation();
   const [historyOpen, setHistoryOpen] = React.useState(false);
-  const nextLayout: EditorLayout = editorLayout === EDITOR_LAYOUT.VERTICAL ? EDITOR_LAYOUT.HORIZONTAL : EDITOR_LAYOUT.VERTICAL;
+  const nextLayout: EditorLayout =
+    editorLayout === EDITOR_LAYOUT.VERTICAL ? EDITOR_LAYOUT.HORIZONTAL : EDITOR_LAYOUT.VERTICAL;
 
   return (
     <header className="bg-background flex items-center justify-between border-b px-6 py-3">
@@ -70,7 +71,11 @@ export function EditorHeader({
             className="hidden 2xl:inline-flex"
             onClick={() => onEditorLayoutChange(nextLayout)}
             aria-label={t("editor.layoutToggle")}
-            title={editorLayout === EDITOR_LAYOUT.VERTICAL ? t("editor.layoutHorizontal") : t("editor.layoutVertical")}
+            title={
+              editorLayout === EDITOR_LAYOUT.VERTICAL
+                ? t("editor.layoutHorizontal")
+                : t("editor.layoutVertical")
+            }
           >
             {editorLayout === EDITOR_LAYOUT.VERTICAL ? (
               <PanelBottom className="h-4 w-4" />

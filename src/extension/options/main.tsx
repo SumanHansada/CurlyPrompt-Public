@@ -356,10 +356,13 @@ function App() {
     saveSettings({ theme }).catch(() => {});
   }, []);
 
-  const handleEditorLayoutChange = React.useCallback((editorLayout: AppSettings["editorLayout"]) => {
-    setAppSettings((prev) => (prev ? { ...prev, editorLayout } : prev));
-    saveSettings({ editorLayout }).catch(() => {});
-  }, []);
+  const handleEditorLayoutChange = React.useCallback(
+    (editorLayout: AppSettings["editorLayout"]) => {
+      setAppSettings((prev) => (prev ? { ...prev, editorLayout } : prev));
+      saveSettings({ editorLayout }).catch(() => {});
+    },
+    [],
+  );
 
   // Keyboard shortcuts (dashboard only — editor handles its own)
   useKeyboardShortcuts(
