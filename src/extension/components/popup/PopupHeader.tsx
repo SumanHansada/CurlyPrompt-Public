@@ -3,6 +3,7 @@ import { FileText, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "../shared/Logo";
 import { ThemeToggle } from "../shared/ThemeToggle";
+import { getExtensionVersion } from "@/extension/version";
 
 interface PopupHeaderProps {
   onOpenTemplates?: () => void;
@@ -19,7 +20,7 @@ export function PopupHeader({ onOpenTemplates, onOpenSettings }: PopupHeaderProp
         <div>
           <h1 className="text-sm leading-tight font-bold">{t("common.appName")}</h1>
           <span className="text-primary text-[10px] font-medium tracking-wider uppercase">
-            {t("popup.version", { version: "2.4.0" })}
+            {t("popup.version", { version: getExtensionVersion() })}
           </span>
         </div>
       </div>

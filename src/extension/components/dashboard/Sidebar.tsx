@@ -30,6 +30,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { COLLECTION_ID_PREFIX, DASHBOARD_HASH, SECTION } from "@/extension/options/constants";
+import { getExtensionVersion } from "@/extension/version";
 import type { TagRecord } from "@/lib/types";
 
 function getLibraryHref(id: string): string {
@@ -160,8 +161,15 @@ export function Sidebar({
         className="focus-visible:ring-ring mb-3 flex h-16 w-full shrink-0 cursor-pointer items-center gap-2.5 px-4 text-left hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset"
         aria-label={t("dashboard.goHome")}
       >
-        <Logo size="md" />
-        <span className="text-base font-bold">{t("common.appName")}</span>
+        <div className="flex items-center gap-2.5">
+          <Logo size="md" />
+          <div className="flex min-w-0 flex-col">
+            <span className="text-base font-bold">{t("common.appName")}</span>
+            <span className="text-primary text-[10px] font-medium tracking-wider uppercase">
+              {t("popup.version", { version: getExtensionVersion() })}
+            </span>
+          </div>
+        </div>
       </a>
 
       <ScrollArea className="flex-1">
