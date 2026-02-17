@@ -54,6 +54,10 @@ import { exportTemplatesAsJSON } from "@/lib/templateIO";
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { SuccessToast } from "../popup/SuccessToast";
 import { ThemeToggle } from "../shared/ThemeToggle";
+import {
+  ThemeToggler,
+  type ThemeSelection,
+} from "@/components/animate-ui/primitives/effects/theme-toggler";
 
 interface SettingsViewProps {
   onExport?: () => void;
@@ -75,7 +79,7 @@ export function SettingsView({
   onSignIn,
 }: SettingsViewProps) {
   const { t } = useTranslation();
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const { templates, tags } = useTemplateStore();
 
   const [settings, setSettings] = React.useState<AppSettings>(
@@ -205,27 +209,35 @@ export function SettingsView({
                       </p>
                     </div>
                   </div>
-                  <ToggleGroup
-                    type="single"
-                    value={theme}
-                    onValueChange={(v) => {
-                      if (v) setTheme(v as typeof theme);
-                    }}
-                    className="bg-muted/50"
+                  <ThemeToggler
+                    theme={theme}
+                    resolvedTheme={resolvedTheme}
+                    setTheme={setTheme}
                   >
-                    <ToggleGroupItem value={THEME.DARK} size="sm" className="gap-1.5 px-3">
-                      <Moon className="h-4 w-4" />
-                      {t("settings.dark")}
-                    </ToggleGroupItem>
-                    <ToggleGroupItem value={THEME.LIGHT} size="sm" className="gap-1.5 px-3">
-                      <Sun className="h-4 w-4" />
-                      {t("settings.light")}
-                    </ToggleGroupItem>
-                    <ToggleGroupItem value={THEME.SYSTEM} size="sm" className="gap-1.5 px-3">
-                      <Monitor className="h-4 w-4" />
-                      {t("settings.system")}
-                    </ToggleGroupItem>
-                  </ToggleGroup>
+                    {({ toggleTheme }) => (
+                      <ToggleGroup
+                        type="single"
+                        value={theme}
+                        onValueChange={(v) => {
+                          if (v) toggleTheme(v as ThemeSelection);
+                        }}
+                        className="bg-muted/50"
+                      >
+                        <ToggleGroupItem value={THEME.DARK} size="sm" className="gap-1.5 px-3">
+                          <Moon className="h-4 w-4" />
+                          {t("settings.dark")}
+                        </ToggleGroupItem>
+                        <ToggleGroupItem value={THEME.LIGHT} size="sm" className="gap-1.5 px-3">
+                          <Sun className="h-4 w-4" />
+                          {t("settings.light")}
+                        </ToggleGroupItem>
+                        <ToggleGroupItem value={THEME.SYSTEM} size="sm" className="gap-1.5 px-3">
+                          <Monitor className="h-4 w-4" />
+                          {t("settings.system")}
+                        </ToggleGroupItem>
+                      </ToggleGroup>
+                    )}
+                  </ThemeToggler>
                 </div>
                 <div className="bg-card border-input flex flex-col items-start gap-4 rounded-lg border p-4 xl:flex-row xl:items-center xl:justify-between">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
