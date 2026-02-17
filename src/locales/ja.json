@@ -97,6 +97,7 @@
     "edit": "編集",
     "untitledTemplate": "タイトルなしテンプレート",
     "saveTemplate": "テンプレートを保存",
+    "saveDisabledWarnings": "保存する前にテンプレートの警告を修正してください",
     "history": "履歴 ({{count}})",
     "versionHistory": "バージョン履歴",
     "versionHistoryDescription": "このテンプレートの以前のバージョンを参照して復元します。",

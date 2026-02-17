@@ -20,6 +20,8 @@ interface EditorHeaderProps {
   isNew: boolean;
   onCancel: () => void;
   onSave: () => void;
+  /** Disable save button (e.g. validation warnings present). */
+  saveDisabled?: boolean;
   versions?: TemplateVersion[];
   onRestoreVersion?: (version: TemplateVersion) => void;
   /** Current editor layout; when set, show layout toggle. */
@@ -33,6 +35,7 @@ export function EditorHeader({
   isNew,
   onCancel,
   onSave,
+  saveDisabled = false,
   versions = [],
   onRestoreVersion,
   editorLayout = EDITOR_LAYOUT.VERTICAL,
@@ -99,7 +102,12 @@ export function EditorHeader({
         <Button variant="ghost" onClick={onCancel}>
           {t("common.cancel")}
         </Button>
-        <Button onClick={onSave} className="gap-2">
+        <Button
+          onClick={onSave}
+          disabled={saveDisabled}
+          className="gap-2"
+          title={saveDisabled ? t("editor.saveDisabledWarnings") : undefined}
+        >
           <Save className="h-4 w-4" />
           {t("editor.saveTemplate")}
         </Button>

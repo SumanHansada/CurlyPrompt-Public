@@ -97,6 +97,7 @@
     "edit": "Редактировать",
     "untitledTemplate": "Шаблон без названия",
     "saveTemplate": "Сохранить шаблон",
+    "saveDisabledWarnings": "Исправьте предупреждения шаблона перед сохранением",
     "history": "История ({{count}})",
     "versionHistory": "История версий",
     "versionHistoryDescription": "Просмотрите и восстановите предыдущую версию этого шаблона.",

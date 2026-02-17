@@ -97,6 +97,7 @@
     "edit": "Edit",
     "untitledTemplate": "Templat tanpa judul",
     "saveTemplate": "Simpan templat",
+    "saveDisabledWarnings": "Perbaiki peringatan template sebelum menyimpan",
     "history": "Riwayat ({{count}})",
     "versionHistory": "Riwayat versi",
     "versionHistoryDescription": "Jelajahi dan pulihkan versi sebelumnya templat ini.",

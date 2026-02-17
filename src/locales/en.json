@@ -97,6 +97,7 @@
     "edit": "Edit",
     "untitledTemplate": "Untitled Template",
     "saveTemplate": "Save Template",
+    "saveDisabledWarnings": "Fix template warnings before saving",
     "history": "History ({{count}})",
     "versionHistory": "Version History",
     "versionHistoryDescription": "Browse and restore a previous version of this template.",

@@ -295,6 +295,7 @@ export function TemplateEditorView({
         isNew={isNew}
         onCancel={onCancel}
         onSave={handleSave}
+        saveDisabled={templateWarnings.length > 0}
         versions={versions}
         onRestoreVersion={handleRestoreVersion}
         editorLayout={editorLayout}

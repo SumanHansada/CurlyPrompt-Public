@@ -97,6 +97,7 @@
     "edit": "संपादित करें",
     "untitledTemplate": "बिना शीर्षक टेम्पलेट",
     "saveTemplate": "टेम्पलेट सहेजें",
+    "saveDisabledWarnings": "सहेजने से पहले टेम्पलेट चेतावनियाँ ठीक करें",
     "history": "इतिहास ({{count}})",
     "versionHistory": "संस्करण इतिहास",
     "versionHistoryDescription": "इस टेम्पलेट के पिछले संस्करण देखें और पुनर्स्थापित करें।",

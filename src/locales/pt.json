@@ -97,6 +97,7 @@
     "edit": "Editar",
     "untitledTemplate": "Modelo sem título",
     "saveTemplate": "Salvar modelo",
+    "saveDisabledWarnings": "Corrija os avisos do modelo antes de salvar",
     "history": "Histórico ({{count}})",
     "versionHistory": "Histórico de versões",
     "versionHistoryDescription": "Navegue e restaure uma versão anterior deste modelo.",

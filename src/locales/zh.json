@@ -97,6 +97,7 @@
     "edit": "编辑",
     "untitledTemplate": "未命名模板",
     "saveTemplate": "保存模板",
+    "saveDisabledWarnings": "保存前请修复模板警告",
     "history": "历史 ({{count}})",
     "versionHistory": "版本历史",
     "versionHistoryDescription": "浏览并恢复此模板的先前版本。",

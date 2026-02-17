@@ -97,6 +97,7 @@
     "edit": "Bearbeiten",
     "untitledTemplate": "Unbenannte Vorlage",
     "saveTemplate": "Vorlage speichern",
+    "saveDisabledWarnings": "Beheben Sie Vorlagenwarnungen vor dem Speichern",
     "history": "Verlauf ({{count}})",
     "versionHistory": "Versionsverlauf",
     "versionHistoryDescription": "Durchsuchen und wiederherstellen Sie eine frühere Version dieser Vorlage.",

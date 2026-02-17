@@ -97,6 +97,7 @@
     "edit": "Editar",
     "untitledTemplate": "Plantilla sin título",
     "saveTemplate": "Guardar plantilla",
+    "saveDisabledWarnings": "Corrija las advertencias de la plantilla antes de guardar",
     "history": "Historial ({{count}})",
     "versionHistory": "Historial de versiones",
     "versionHistoryDescription": "Consulta y restaura una versión anterior de esta plantilla.",
