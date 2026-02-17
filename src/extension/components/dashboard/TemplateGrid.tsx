@@ -1,3 +1,4 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { Plus, LayoutGrid, List, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,9 @@ import { LIBRARY_VIEW, type LibraryView } from "@/lib/constants";
 import { SECTION } from "@/extension/options/constants";
 import type { TagRecord, Template } from "@/lib/types";
 import { TemplateCard } from "./TemplateCard";
+
+const INITIAL_RENDER_COUNT = 24;
+const LOAD_MORE_COUNT = 16;
 
 interface TemplateGridProps {
   templates: Template[];
@@ -38,6 +42,32 @@ export function TemplateGrid({
   globalTags = [],
 }: TemplateGridProps) {
   const { t } = useTranslation();
+  const [visibleCount, setVisibleCount] = React.useState(INITIAL_RENDER_COUNT);
+  const sentinelRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    setVisibleCount(INITIAL_RENDER_COUNT);
+  }, [templates, activeSection]);
+
+  React.useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || visibleCount >= templates.length) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisibleCount((prev) => Math.min(prev + LOAD_MORE_COUNT, templates.length));
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [visibleCount, templates.length]);
+
+  const visibleTemplates =
+    templates.length > INITIAL_RENDER_COUNT ? templates.slice(0, visibleCount) : templates;
+  const hasMore = visibleCount < templates.length;
+
   const isFavorites = activeSection === SECTION.FAVORITES;
   const isRecent = activeSection === SECTION.RECENT;
   const title = isFavorites
@@ -99,7 +129,7 @@ export function TemplateGrid({
       {!isFavorites || templates.length > 0 ? (
         viewMode === LIBRARY_VIEW.GRID ? (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {templates.map((tpl) => (
+            {visibleTemplates.map((tpl) => (
               <TemplateCard
                 key={tpl.id}
                 template={tpl}
@@ -113,7 +143,6 @@ export function TemplateGrid({
                 onDragStart={onDragStart}
               />
             ))}
-            {/* Create New Card (only in All Templates / collections, not Favorites or Recent) */}
             {!isFavorites && !isRecent && (
               <Card
                 role="button"
@@ -133,10 +162,11 @@ export function TemplateGrid({
                 </CardContent>
               </Card>
             )}
+            {hasMore && <div ref={sentinelRef} className="h-1" />}
           </div>
         ) : (
           <div className="space-y-4">
-            {templates.map((tpl) => (
+            {visibleTemplates.map((tpl) => (
               <TemplateCard
                 key={tpl.id}
                 template={tpl}
@@ -150,6 +180,7 @@ export function TemplateGrid({
                 onDragStart={onDragStart}
               />
             ))}
+            {hasMore && <div ref={sentinelRef} className="h-1" />}
           </div>
         )
       ) : null}
