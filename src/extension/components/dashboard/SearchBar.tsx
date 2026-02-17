@@ -3,11 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-
-function isMac(): boolean {
-  if (typeof navigator === "undefined") return false;
-  return /Mac|iPod|iPhone|iPad/.test(navigator.platform);
-}
+import { isMac } from "@/lib/platform";
 
 interface SearchBarProps {
   value: string;
