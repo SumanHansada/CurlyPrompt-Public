@@ -33,7 +33,8 @@
     "copyPromptToClipboard": "Salin prompt ke clipboard",
     "proTipTitle": "Tip: Pintasan",
     "proTipDescription": "Tekan Cmd + Enter untuk cepat menyuntik ke alat AI terakhir Anda.",
-    "promptInjected": "Prompt berhasil disuntikkan!"
+    "promptInjected": "Prompt berhasil disuntikkan!",
+    "injectFailed": "Gagal menyuntikkan prompt. Coba muat ulang halaman."
   },
   "dashboard": {
     "library": "Perpustakaan",
@@ -139,7 +140,9 @@
     "tagsHelp": "Gunakan tag untuk mengatur dan menemukan template lebih cepat. Terlihat di seluruh workspace.",
     "layoutToggle": "Alihkan tata letak editor",
     "layoutVertical": "Beralih ke tata letak berdampingan",
-    "layoutHorizontal": "Beralih ke tata letak bertumpuk"
+    "layoutHorizontal": "Beralih ke tata letak bertumpuk",
+    "nestedVariableWarning": "Variabel bersarang terdeteksi (contoh: {{foo{{bar}}}}). Ini tidak didukung.",
+    "invalidVariableWarning": "Nama variabel tidak valid: {{names}}. Nama harus diawali huruf dan hanya boleh berisi huruf, angka, garis bawah, atau tanda hubung."
   },
   "theme": {
     "toggle": "Alihkan tema"

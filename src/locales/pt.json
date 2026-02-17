@@ -33,7 +33,8 @@
     "copyPromptToClipboard": "Copiar prompt para a área de transferência",
     "proTipTitle": "Dica: Atalhos",
     "proTipDescription": "Pressione Cmd + Enter para injetar rapidamente na sua última ferramenta de IA.",
-    "promptInjected": "Prompt injetado com sucesso!"
+    "promptInjected": "Prompt injetado com sucesso!",
+    "injectFailed": "Falha ao injetar o prompt. Tente atualizar a página."
   },
   "dashboard": {
     "library": "Biblioteca",
@@ -139,7 +140,9 @@
     "tagsHelp": "Use tags para organizar e encontrar modelos mais rápido. Visível em todo o seu espaço de trabalho.",
     "layoutToggle": "Alternar layout do editor",
     "layoutVertical": "Mudar para layout lado a lado",
-    "layoutHorizontal": "Mudar para layout empilhado"
+    "layoutHorizontal": "Mudar para layout empilhado",
+    "nestedVariableWarning": "Variáveis aninhadas detectadas (ex. {{foo{{bar}}}}). Isso não é suportado.",
+    "invalidVariableWarning": "Nomes de variáveis inválidos: {{names}}. Os nomes devem começar com uma letra e conter apenas letras, números, sublinhados ou hífens."
   },
   "theme": {
     "toggle": "Alternar tema"

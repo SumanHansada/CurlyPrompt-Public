@@ -33,7 +33,8 @@
     "copyPromptToClipboard": "Copy Prompt to Clipboard",
     "proTipTitle": "Pro Tip: Shortcuts",
     "proTipDescription": "Press Cmd + Enter to quickly inject into your last used AI tool.",
-    "promptInjected": "Prompt successfully injected!"
+    "promptInjected": "Prompt successfully injected!",
+    "injectFailed": "Failed to inject prompt. Try refreshing the page."
   },
   "dashboard": {
     "library": "Library",
@@ -139,7 +140,9 @@
     "tagsHelp": "Use tags to organize and find templates faster. Visible across your entire workspace.",
     "layoutToggle": "Toggle editor layout",
     "layoutVertical": "Switch to side-by-side layout",
-    "layoutHorizontal": "Switch to stacked layout"
+    "layoutHorizontal": "Switch to stacked layout",
+    "nestedVariableWarning": "Nested variables detected (e.g. {{foo{{bar}}}}). This is not supported.",
+    "invalidVariableWarning": "Invalid variable names: {{names}}. Names must start with a letter and contain only letters, numbers, underscores, or hyphens."
   },
   "theme": {
     "toggle": "Toggle theme"

@@ -33,7 +33,8 @@
     "copyPromptToClipboard": "复制提示到剪贴板",
     "proTipTitle": "提示：快捷键",
     "proTipDescription": "按 Cmd + Enter 可快速注入到上次使用的 AI 工具。",
-    "promptInjected": "提示已成功注入！"
+    "promptInjected": "提示已成功注入！",
+    "injectFailed": "提示注入失败。请尝试刷新页面。"
   },
   "dashboard": {
     "library": "库",
@@ -139,7 +140,9 @@
     "tagsHelp": "用标签整理并更快找到模板。在整个工作区中可见。",
     "layoutToggle": "切换编辑区布局",
     "layoutVertical": "切换至并排布局",
-    "layoutHorizontal": "切换至堆叠布局"
+    "layoutHorizontal": "切换至堆叠布局",
+    "nestedVariableWarning": "检测到嵌套变量（例如 {{foo{{bar}}}}）。不支持此用法。",
+    "invalidVariableWarning": "无效的变量名: {{names}}。名称必须以字母开头，且只能包含字母、数字、下划线或连字符。"
   },
   "theme": { "toggle": "切换主题" },
   "settings": {

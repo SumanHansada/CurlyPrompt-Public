@@ -33,7 +33,8 @@
     "copyPromptToClipboard": "Copiar prompt al portapapeles",
     "proTipTitle": "Consejo: Atajos",
     "proTipDescription": "Pulsa Cmd + Enter para inyectar rápidamente en tu última herramienta de IA.",
-    "promptInjected": "¡Prompt inyectado correctamente!"
+    "promptInjected": "¡Prompt inyectado correctamente!",
+    "injectFailed": "Error al inyectar el prompt. Intenta actualizar la página."
   },
   "dashboard": {
     "library": "Biblioteca",
@@ -139,7 +140,9 @@
     "tagsHelp": "Usa etiquetas para organizar y encontrar plantillas más rápido. Visible en todo tu espacio de trabajo.",
     "layoutToggle": "Cambiar diseño del editor",
     "layoutVertical": "Cambiar a vista lado a lado",
-    "layoutHorizontal": "Cambiar a vista apilada"
+    "layoutHorizontal": "Cambiar a vista apilada",
+    "nestedVariableWarning": "Se detectaron variables anidadas (ej. {{foo{{bar}}}}). Esto no es compatible.",
+    "invalidVariableWarning": "Nombres de variable no válidos: {{names}}. Los nombres deben comenzar con una letra y contener solo letras, números, guiones bajos o guiones."
   },
   "theme": {
     "toggle": "Cambiar tema"

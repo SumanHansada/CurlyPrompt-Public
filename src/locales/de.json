@@ -33,7 +33,8 @@
     "copyPromptToClipboard": "Prompt in Zwischenablage kopieren",
     "proTipTitle": "Tipp: Shortcuts",
     "proTipDescription": "Drücken Sie Cmd + Enter, um schnell in Ihr zuletzt genutztes KI-Tool einzufügen.",
-    "promptInjected": "Prompt erfolgreich eingefügt!"
+    "promptInjected": "Prompt erfolgreich eingefügt!",
+    "injectFailed": "Prompt konnte nicht eingefügt werden. Versuche die Seite neu zu laden."
   },
   "dashboard": {
     "library": "Bibliothek",
@@ -139,7 +140,9 @@
     "tagsHelp": "Nutzen Sie Tags zum Organisieren und schnelleren Finden von Vorlagen. Über Ihre gesamte Arbeitsumgebung sichtbar.",
     "layoutToggle": "Editor-Layout umschalten",
     "layoutVertical": "Zu Seite-an-Seite-Layout wechseln",
-    "layoutHorizontal": "Zu gestapeltem Layout wechseln"
+    "layoutHorizontal": "Zu gestapeltem Layout wechseln",
+    "nestedVariableWarning": "Verschachtelte Variablen erkannt (z. B. {{foo{{bar}}}}). Dies wird nicht unterstützt.",
+    "invalidVariableWarning": "Ungültige Variablennamen: {{names}}. Namen müssen mit einem Buchstaben beginnen und dürfen nur Buchstaben, Zahlen, Unterstriche oder Bindestriche enthalten."
   },
   "theme": {
     "toggle": "Design umschalten"

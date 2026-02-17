@@ -33,7 +33,8 @@
     "copyPromptToClipboard": "プロンプトをクリップボードにコピー",
     "proTipTitle": "ヒント: ショートカット",
     "proTipDescription": "Cmd + Enter を押して、最後に使用した AI ツールに素早く挿入できます。",
-    "promptInjected": "プロンプトを正常に挿入しました！"
+    "promptInjected": "プロンプトを正常に挿入しました！",
+    "injectFailed": "プロンプトの挿入に失敗しました。ページを更新してみてください。"
   },
   "dashboard": {
     "library": "ライブラリ",
@@ -139,7 +140,9 @@
     "tagsHelp": "タグでテンプレートを整理して素早く見つけましょう。ワークスペース全体で表示されます。",
     "layoutToggle": "エディタレイアウトを切り替え",
     "layoutVertical": "横並びレイアウトに切り替え",
-    "layoutHorizontal": "縦積みレイアウトに切り替え"
+    "layoutHorizontal": "縦積みレイアウトに切り替え",
+    "nestedVariableWarning": "ネストされた変数が検出されました（例: {{foo{{bar}}}}）。これはサポートされていません。",
+    "invalidVariableWarning": "無効な変数名: {{names}}。名前は文字で始まり、文字・数字・アンダースコア・ハイフンのみ使用できます。"
   },
   "theme": {
     "toggle": "テーマを切り替え"
