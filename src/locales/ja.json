@@ -61,6 +61,11 @@
     "docsAndSettings": "ドキュメントと設定",
     "syncTemplates": "デバイス間でテンプレートを同期",
     "signInWithGoogle": "Googleでサインイン",
+    "signOut": "サインアウト",
+    "plan": "プラン",
+    "freePlan": "無料プラン",
+    "syncStatus": "同期",
+    "synced": "同期済み",
     "helpDocsPageDescription": "テンプレートと変数の使い方のガイド、ヒント、ドキュメント。",
     "viewDocs": "ドキュメントを見る",
     "community": "コミュニティ",
@@ -196,6 +201,7 @@
     "exportTemplates": "テンプレートをエクスポート (.json)",
     "clearAllLocalData": "すべてのローカルデータを消去",
     "lastSynced": "最終同期",
+    "connected": "接続済み",
     "syncNow": "今すぐ同期",
     "active": "有効"
   }

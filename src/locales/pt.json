@@ -61,6 +61,11 @@
     "docsAndSettings": "Docs e Configurações",
     "syncTemplates": "Sincronizar modelos entre dispositivos",
     "signInWithGoogle": "Entrar com o Google",
+    "signOut": "Sair",
+    "plan": "Plano",
+    "freePlan": "Plano Gratuito",
+    "syncStatus": "Sincronização",
+    "synced": "Sincronizado",
     "helpDocsPageDescription": "Guias, dicas e documentação para usar modelos e variáveis.",
     "viewDocs": "Ver Documentação",
     "community": "Comunidade",
@@ -196,6 +201,7 @@
     "exportTemplates": "Exportar modelos (.json)",
     "clearAllLocalData": "Limpar todos os dados locais",
     "lastSynced": "Última sincronização",
+    "connected": "Conectado",
     "syncNow": "Sincronizar agora",
     "active": "Ativo"
   }

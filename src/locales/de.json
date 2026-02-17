@@ -61,6 +61,11 @@
     "docsAndSettings": "Doku & Einstellungen",
     "syncTemplates": "Vorlagen geräteübergreifend synchronisieren",
     "signInWithGoogle": "Mit Google anmelden",
+    "signOut": "Abmelden",
+    "plan": "Tarif",
+    "freePlan": "Kostenlos",
+    "syncStatus": "Sync",
+    "synced": "Synchronisiert",
     "helpDocsPageDescription": "Anleitungen, Tipps und Dokumentation zur Nutzung von Vorlagen und Variablen.",
     "viewDocs": "Dokumentation Ansehen",
     "community": "Gemeinschaft",
@@ -196,6 +201,7 @@
     "exportTemplates": "Vorlagen exportieren (.json)",
     "clearAllLocalData": "Alle lokalen Daten löschen",
     "lastSynced": "Zuletzt synchronisiert",
+    "connected": "Verbunden",
     "syncNow": "Jetzt synchronisieren",
     "active": "Aktiv"
   }

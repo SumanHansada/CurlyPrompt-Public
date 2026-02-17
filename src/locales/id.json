@@ -61,6 +61,11 @@
     "docsAndSettings": "Dokumen & Pengaturan",
     "syncTemplates": "Sinkronkan template di seluruh perangkat",
     "signInWithGoogle": "Masuk dengan Google",
+    "signOut": "Keluar",
+    "plan": "Paket",
+    "freePlan": "Paket Gratis",
+    "syncStatus": "Sinkronisasi",
+    "synced": "Tersinkronisasi",
     "helpDocsPageDescription": "Panduan, tip, dan dokumentasi untuk menggunakan templat dan variabel.",
     "viewDocs": "Lihat Dokumentasi",
     "community": "Komunitas",
@@ -196,6 +201,7 @@
     "exportTemplates": "Ekspor templat (.json)",
     "clearAllLocalData": "Hapus semua data lokal",
     "lastSynced": "Terakhir disinkronkan",
+    "connected": "Terhubung",
     "syncNow": "Sinkronkan sekarang",
     "active": "Aktif"
   }

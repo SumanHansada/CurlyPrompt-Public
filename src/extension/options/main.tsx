@@ -38,6 +38,7 @@ import { useTemplateStore } from "@/lib/useTemplateStore";
 import { EDITOR_LAYOUT, THEME } from "@/lib/constants";
 import { getSettings, saveSettings, SETTINGS_KEY, type AppSettings } from "@/lib/settings";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
+import { useAuth } from "@/lib/auth/useAuth";
 import type { Template } from "@/lib/types";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -125,6 +126,7 @@ function updateHash(view: View, editId: string | null, section?: string, tagId?:
 
 function App() {
   const { t } = useTranslation();
+  const { user: authUser, loading: authLoading, signIn, signOut } = useAuth();
   const {
     templates,
     setTemplates,
@@ -507,6 +509,10 @@ function App() {
               updateHash(VIEW.SETTINGS, null);
             }}
             settingsActive={view === VIEW.SETTINGS}
+            authUser={authUser}
+            authLoading={authLoading}
+            onSignIn={signIn}
+            onSignOut={signOut}
           />
 
           <div className="flex h-screen min-h-0 flex-1 flex-col overflow-hidden">
@@ -529,6 +535,8 @@ function App() {
                     setView(VIEW.DASHBOARD);
                     updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
                   }}
+                  isSignedIn={!!authUser}
+                  onSignIn={signIn}
                 />
               ) : view === VIEW.EDITOR ? (
                 <TemplateEditorView

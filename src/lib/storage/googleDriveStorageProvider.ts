@@ -1,17 +1,35 @@
 import type { StorageProvider } from "./types";
 import type { TemplateStore } from "../types";
-
-// Placeholder for a future Google Drive–backed storage implementation.
-// The interface matches LocalStorageProvider so we can swap providers later.
+import { findOrCreateFolder, readTemplatesFile, writeTemplatesFile } from "../auth/googleDrive";
 
 export class GoogleDriveStorageProvider implements StorageProvider {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  async getTemplates(): Promise<TemplateStore> {
-    throw new Error("GoogleDriveStorageProvider.getTemplates is not implemented yet.");
+  private token: string;
+  private folderId: string | null = null;
+
+  constructor(token: string) {
+    this.token = token;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  async saveTemplates(_store: TemplateStore): Promise<void> {
-    throw new Error("GoogleDriveStorageProvider.saveTemplates is not implemented yet.");
+  private async getFolderId(): Promise<string> {
+    if (!this.folderId) {
+      this.folderId = await findOrCreateFolder(this.token);
+    }
+    return this.folderId;
+  }
+
+  async getTemplates(): Promise<TemplateStore> {
+    const folderId = await this.getFolderId();
+    const raw = await readTemplatesFile(this.token, folderId);
+    if (!raw) return { templates: [] };
+    try {
+      return JSON.parse(raw) as TemplateStore;
+    } catch {
+      return { templates: [] };
+    }
+  }
+
+  async saveTemplates(store: TemplateStore): Promise<void> {
+    const folderId = await this.getFolderId();
+    await writeTemplatesFile(this.token, folderId, JSON.stringify(store));
   }
 }

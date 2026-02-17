@@ -61,6 +61,11 @@
     "docsAndSettings": "문서 및 설정",
     "syncTemplates": "기기 간 템플릿 동기화",
     "signInWithGoogle": "Google로 로그인",
+    "signOut": "로그아웃",
+    "plan": "요금제",
+    "freePlan": "무료 요금제",
+    "syncStatus": "동기화",
+    "synced": "동기화됨",
     "helpDocsPageDescription": "템플릿과 변수 사용을 위한 가이드, 팁 및 문서.",
     "viewDocs": "문서 보기",
     "community": "커뮤니티",
@@ -196,6 +201,7 @@
     "exportTemplates": "템플릿 내보내기 (.json)",
     "clearAllLocalData": "모든 로컬 데이터 지우기",
     "lastSynced": "마지막 동기화",
+    "connected": "연결됨",
     "syncNow": "지금 동기화",
     "active": "활성"
   }

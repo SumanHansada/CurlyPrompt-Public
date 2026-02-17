@@ -61,6 +61,11 @@
     "docsAndSettings": "Docs & Settings",
     "syncTemplates": "Sync templates across devices",
     "signInWithGoogle": "Sign in with Google",
+    "signOut": "Sign out",
+    "plan": "Plan",
+    "freePlan": "Free Plan",
+    "syncStatus": "Sync",
+    "synced": "Synced",
     "helpDocsPageDescription": "Guides, tips, and documentation for using templates and variables.",
     "viewDocs": "View Docs",
     "community": "Community",
@@ -196,6 +201,7 @@
     "exportTemplates": "Export Templates (.json)",
     "clearAllLocalData": "Clear All Local Data",
     "lastSynced": "Last synced",
+    "connected": "Connected",
     "syncNow": "Sync Now",
     "active": "Active"
   }

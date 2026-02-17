@@ -61,6 +61,11 @@
     "docsAndSettings": "Docs y Ajustes",
     "syncTemplates": "Sincronizar plantillas entre dispositivos",
     "signInWithGoogle": "Iniciar sesión con Google",
+    "signOut": "Cerrar sesión",
+    "plan": "Plan",
+    "freePlan": "Plan Gratuito",
+    "syncStatus": "Sync",
+    "synced": "Sincronizado",
     "helpDocsPageDescription": "Guías, consejos y documentación para usar plantillas y variables.",
     "viewDocs": "Ver Documentación",
     "community": "Comunidad",
@@ -196,6 +201,7 @@
     "exportTemplates": "Exportar plantillas (.json)",
     "clearAllLocalData": "Borrar todos los datos locales",
     "lastSynced": "Última sincronización",
+    "connected": "Conectado",
     "syncNow": "Sincronizar ahora",
     "active": "Activo"
   }

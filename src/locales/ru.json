@@ -61,6 +61,11 @@
     "docsAndSettings": "Документы и настройки",
     "syncTemplates": "Синхронизация шаблонов между устройствами",
     "signInWithGoogle": "Войти через Google",
+    "signOut": "Выйти",
+    "plan": "Тариф",
+    "freePlan": "Бесплатный",
+    "syncStatus": "Синхронизация",
+    "synced": "Синхронизировано",
     "helpDocsPageDescription": "Руководства, советы и документация по шаблонам и переменным.",
     "viewDocs": "Просмотр Документации",
     "community": "Сообщество",
@@ -196,6 +201,7 @@
     "exportTemplates": "Экспорт шаблонов (.json)",
     "clearAllLocalData": "Очистить все локальные данные",
     "lastSynced": "Последняя синхронизация",
+    "connected": "Подключено",
     "syncNow": "Синхронизировать",
     "active": "Активно"
   }

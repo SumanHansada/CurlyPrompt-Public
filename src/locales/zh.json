@@ -61,6 +61,11 @@
     "docsAndSettings": "文档与设置",
     "syncTemplates": "跨设备同步模板",
     "signInWithGoogle": "使用 Google 登录",
+    "signOut": "退出登录",
+    "plan": "套餐",
+    "freePlan": "免费版",
+    "syncStatus": "同步",
+    "synced": "已同步",
     "helpDocsPageDescription": "使用模板和变量的指南、提示与文档。",
     "viewDocs": "查看文档",
     "community": "社区",
@@ -194,6 +199,7 @@
     "exportTemplates": "导出模板 (.json)",
     "clearAllLocalData": "清除全部本地数据",
     "lastSynced": "上次同步",
+    "connected": "已连接",
     "syncNow": "立即同步",
     "active": "已启用"
   }

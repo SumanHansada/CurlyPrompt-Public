@@ -14,6 +14,8 @@ import {
   Database,
   Shield,
   BarChart3,
+  CirclePlus,
+  CloudUpload,
   Download,
   Trash2,
   Globe,
@@ -56,6 +58,10 @@ interface SettingsViewProps {
   initialSettings?: AppSettings | null;
   onSettingsChange?: (settings: AppSettings) => void;
   onAfterSave?: () => void;
+  /** Whether the user is signed in with Google. */
+  isSignedIn?: boolean;
+  /** Trigger Google sign-in from the Connect button. */
+  onSignIn?: () => void;
 }
 
 export function SettingsView({
@@ -63,6 +69,8 @@ export function SettingsView({
   initialSettings = null,
   onSettingsChange,
   onAfterSave,
+  isSignedIn = false,
+  onSignIn,
 }: SettingsViewProps) {
   const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
@@ -317,6 +325,7 @@ export function SettingsView({
                         setGlobalVarDialogOpen(true);
                       }}
                     >
+                      <CirclePlus className="h-4 w-4" />
                       {t("settings.addVariable")}
                     </Button>
                   </div>
@@ -459,9 +468,11 @@ export function SettingsView({
                       {t("settings.syncAndStorage")}
                     </h2>
                   </div>
-                  <span className="bg-success/15 text-success shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-wide uppercase">
-                    {t("settings.lastSynced")} 2m ago
-                  </span>
+                  {isSignedIn && (
+                    <span className="bg-success/15 text-success shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-wide uppercase">
+                      {t("settings.connected")}
+                    </span>
+                  )}
                 </div>
                 <p className="text-muted-foreground pl-8 text-sm">
                   {t("settings.syncAndStorageDescription")}
@@ -484,20 +495,19 @@ export function SettingsView({
                       </p>
                     </div>
                   </div>
-                  {!settings.googleDriveConnected ? (
-                    <Button
-                      size="sm"
-                      className="h-9 min-w-[140px] shrink-0"
-                      onClick={() =>
-                        setSettings((prev) => ({ ...prev, googleDriveConnected: true }))
-                      }
-                    >
-                      {t("settings.connectGoogleDrive")}
-                    </Button>
-                  ) : (
+                  {isSignedIn ? (
                     <span className="text-muted-foreground shrink-0 text-xs">
                       {t("settings.active")}
                     </span>
+                  ) : (
+                    <Button
+                      size="sm"
+                      className="h-9 min-w-[140px] shrink-0 gap-1.5"
+                      onClick={onSignIn}
+                    >
+                      <CloudUpload className="h-4 w-4" />
+                      {t("settings.connectGoogleDrive")}
+                    </Button>
                   )}
                 </div>
                 <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
@@ -519,7 +529,12 @@ export function SettingsView({
                   />
                 </div>
                 <div className="flex justify-end rounded-lg border border-transparent p-1">
-                  <Button variant="outline" size="sm" className="h-9 min-w-[120px] gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-9 min-w-[120px] gap-2"
+                    disabled={!isSignedIn}
+                  >
                     <RefreshCw className="h-4 w-4" />
                     {t("settings.syncNow")}
                   </Button>
