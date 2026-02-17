@@ -26,6 +26,9 @@ playwright-report/
 coverage/
 coverage-e2e/
 
+# Bundle analysis
+bundle-report.html
+
 # Misc
 .env
 .env.local

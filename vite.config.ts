@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { visualizer } from "rollup-plugin-visualizer";
 import { resolve } from "node:path";
 
 function devDashboardUrl(): import("vite").Plugin {
@@ -16,7 +17,18 @@ function devDashboardUrl(): import("vite").Plugin {
 }
 
 export default defineConfig({
-  plugins: [devDashboardUrl(), react()],
+  plugins: [
+    devDashboardUrl(),
+    react(),
+    process.env.ANALYZE === "true" &&
+      visualizer({
+        open: true,
+        filename: "bundle-report.html",
+        gzipSize: true,
+        brotliSize: true,
+        template: "treemap",
+      }),
+  ],
   server: {
     open: "/extension/index.html"
   },
