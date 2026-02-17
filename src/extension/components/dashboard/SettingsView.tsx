@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Select,
   SelectContent,
@@ -52,6 +53,7 @@ import { LOCALE_OPTIONS } from "@/lib/localeOptions";
 import { exportTemplatesAsJSON } from "@/lib/templateIO";
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { SuccessToast } from "../popup/SuccessToast";
+import { ThemeToggle } from "../shared/ThemeToggle";
 
 interface SettingsViewProps {
   onExport?: () => void;
@@ -170,8 +172,9 @@ export function SettingsView({
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <header className="bg-background flex h-16 shrink-0 items-center border-b px-6">
+      <header className="bg-background flex h-16 shrink-0 items-center justify-between border-b px-6">
         <h1 className="text-foreground text-lg font-semibold">{t("settings.title")}</h1>
+        <ThemeToggle size="sm" />
       </header>
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="scrollbar-theme flex-1 overflow-y-auto p-6">
@@ -190,7 +193,7 @@ export function SettingsView({
                 </p>
               </header>
               <div className="space-y-3">
-                <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="bg-card border-input flex flex-col items-start gap-4 rounded-lg border p-4 xl:flex-row xl:items-center xl:justify-between">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                       <Palette className="text-muted-foreground h-4 w-4" />
@@ -202,37 +205,29 @@ export function SettingsView({
                       </p>
                     </div>
                   </div>
-                  <div className="border-input bg-muted/30 flex shrink-0 gap-0.5 rounded-lg border p-0.5">
-                    <Button
-                      variant={theme === THEME.DARK ? "default" : "ghost"}
-                      size="sm"
-                      className="h-9 min-w-[72px] gap-1.5 px-3"
-                      onClick={() => setTheme(THEME.DARK)}
-                    >
+                  <ToggleGroup
+                    type="single"
+                    value={theme}
+                    onValueChange={(v) => {
+                      if (v) setTheme(v as typeof theme);
+                    }}
+                    className="bg-muted/50"
+                  >
+                    <ToggleGroupItem value={THEME.DARK} size="sm" className="gap-1.5 px-3">
                       <Moon className="h-4 w-4" />
                       {t("settings.dark")}
-                    </Button>
-                    <Button
-                      variant={theme === THEME.LIGHT ? "default" : "ghost"}
-                      size="sm"
-                      className="h-9 min-w-[72px] gap-1.5 px-3"
-                      onClick={() => setTheme(THEME.LIGHT)}
-                    >
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value={THEME.LIGHT} size="sm" className="gap-1.5 px-3">
                       <Sun className="h-4 w-4" />
                       {t("settings.light")}
-                    </Button>
-                    <Button
-                      variant={theme === THEME.SYSTEM ? "default" : "ghost"}
-                      size="sm"
-                      className="h-9 min-w-[72px] gap-1.5 px-3"
-                      onClick={() => setTheme(THEME.SYSTEM)}
-                    >
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value={THEME.SYSTEM} size="sm" className="gap-1.5 px-3">
                       <Monitor className="h-4 w-4" />
                       {t("settings.system")}
-                    </Button>
-                  </div>
+                    </ToggleGroupItem>
+                  </ToggleGroup>
                 </div>
-                <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="bg-card border-input flex flex-col items-start gap-4 rounded-lg border p-4 xl:flex-row xl:items-center xl:justify-between">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                       <LayoutGrid className="text-muted-foreground h-4 w-4" />
@@ -244,28 +239,26 @@ export function SettingsView({
                       </p>
                     </div>
                   </div>
-                  <div className="border-input bg-muted/30 flex shrink-0 gap-0.5 rounded-lg border p-0.5">
-                    <Button
-                      variant={settings.libraryView === LIBRARY_VIEW.GRID ? "default" : "ghost"}
-                      size="sm"
-                      className="h-9 min-w-[72px] gap-1.5 px-3"
-                      onClick={() => handleLibraryViewChange(LIBRARY_VIEW.GRID)}
-                    >
+                  <ToggleGroup
+                    type="single"
+                    value={settings.libraryView}
+                    onValueChange={(v) => {
+                      if (v === LIBRARY_VIEW.GRID || v === LIBRARY_VIEW.LIST)
+                        handleLibraryViewChange(v);
+                    }}
+                    className="bg-muted/50"
+                  >
+                    <ToggleGroupItem value={LIBRARY_VIEW.GRID} size="sm" className="gap-1.5 px-3">
                       <LayoutGrid className="h-4 w-4" />
                       {t("settings.grid")}
-                    </Button>
-                    <Button
-                      variant={settings.libraryView === LIBRARY_VIEW.LIST ? "default" : "ghost"}
-                      size="sm"
-                      className="h-9 min-w-[72px] gap-1.5 px-3"
-                      onClick={() => handleLibraryViewChange(LIBRARY_VIEW.LIST)}
-                    >
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value={LIBRARY_VIEW.LIST} size="sm" className="gap-1.5 px-3">
                       <List className="h-4 w-4" />
                       {t("settings.list")}
-                    </Button>
-                  </div>
+                    </ToggleGroupItem>
+                  </ToggleGroup>
                 </div>
-                <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="bg-card border-input flex flex-col items-start gap-4 rounded-lg border p-4 xl:flex-row xl:items-center xl:justify-between">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                       <Globe className="text-muted-foreground h-4 w-4" />
@@ -277,7 +270,7 @@ export function SettingsView({
                       </p>
                     </div>
                   </div>
-                  <div className="shrink-0 self-end">
+                  <div className="shrink-0 xl:self-end">
                     <Select
                       value={settings.userLocale ?? "auto"}
                       onValueChange={(value) =>
@@ -302,8 +295,8 @@ export function SettingsView({
                   </div>
                 </div>
                 {/* Global User Variables */}
-                <div className="bg-card border-input rounded-lg border p-4">
-                  <div className="flex items-center justify-between gap-4">
+                <div className="bg-card border-input flex flex-col items-start gap-4 rounded-lg border p-4 xl:flex-row xl:items-center xl:justify-between">
+                  <div className="flex flex-col items-start gap-4 xl:flex-row xl:items-center xl:justify-between">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
                       <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                         <User className="text-muted-foreground h-4 w-4" />
@@ -479,7 +472,7 @@ export function SettingsView({
                 </p>
               </header>
               <div className="space-y-3">
-                <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="bg-card border-input flex flex-col gap-4 rounded-lg border p-4 xl:flex-row xl:items-center xl:justify-between">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                       <HugeiconsIcon
@@ -510,7 +503,7 @@ export function SettingsView({
                     </Button>
                   )}
                 </div>
-                <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="bg-card border-input flex items-start gap-4 rounded-lg border p-4">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                       <Database className="text-muted-foreground h-4 w-4" />
@@ -556,7 +549,7 @@ export function SettingsView({
                 </p>
               </header>
               <div className="space-y-3">
-                <div className="bg-card border-input flex items-center justify-between gap-4 rounded-lg border p-4">
+                <div className="bg-card border-input flex items-start gap-4 rounded-lg border p-4">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                       <BarChart3 className="text-muted-foreground h-4 w-4" />

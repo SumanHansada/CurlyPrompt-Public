@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Plus, LayoutGrid, List, Star } from "lucide-react";
+import { MOD_KEY_LABEL } from "@/lib/platform";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -159,6 +160,9 @@ export function TemplateGrid({
                 <CardContent className="text-muted-foreground flex flex-col items-center gap-2 p-8">
                   <Plus className="h-8 w-8" />
                   <span className="text-sm font-medium">{t("dashboard.createNew")}</span>
+                  <kbd className="bg-muted text-muted-foreground rounded border px-1.5 py-0.5 text-[10px] font-medium">
+                    {MOD_KEY_LABEL} E
+                  </kbd>
                 </CardContent>
               </Card>
             )}

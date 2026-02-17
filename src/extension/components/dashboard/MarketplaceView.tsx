@@ -96,29 +96,26 @@ export function MarketplaceView({
   return (
     <div>
       {/* Header — structure matches TemplateGrid for consistent padding */}
-      <div className="mb-6 flex items-end justify-between">
+      <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <h1 className="text-2xl font-bold">{t("dashboard.marketplaceTitle")}</h1>
           <p className="text-muted-foreground mt-1 text-sm">{t("dashboard.marketplaceDesc")}</p>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="bg-muted/50 flex gap-1 rounded-md p-1">
+        <div className="flex items-center gap-3 max-xl:w-full max-xl:justify-between">
+          <ToggleGroup
+            type="single"
+            value={sortMode}
+            onValueChange={(v) => {
+              if (v) setSortMode(v as MarketplaceSort);
+            }}
+            className="bg-muted/50"
+          >
             {sortButtons.map(({ value, labelKey }) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setSortMode(value)}
-                className={cn(
-                  "cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-                  sortMode === value
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
-              >
+              <ToggleGroupItem key={value} value={value} size="sm" className="px-3">
                 {t(labelKey)}
-              </button>
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
           <ToggleGroup
             type="single"
             value={viewMode}
