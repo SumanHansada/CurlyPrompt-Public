@@ -209,11 +209,7 @@ export function SettingsView({
                       </p>
                     </div>
                   </div>
-                  <ThemeToggler
-                    theme={theme}
-                    resolvedTheme={resolvedTheme}
-                    setTheme={setTheme}
-                  >
+                  <ThemeToggler theme={theme} resolvedTheme={resolvedTheme} setTheme={setTheme}>
                     {({ toggleTheme }) => (
                       <ToggleGroup
                         type="single"
