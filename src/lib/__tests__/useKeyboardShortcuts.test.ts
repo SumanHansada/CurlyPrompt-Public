@@ -20,11 +20,11 @@ describe("useKeyboardShortcuts", () => {
     expect(onSave).toHaveBeenCalledTimes(1);
   });
 
-  it("calls mod+n handler on Ctrl+N", () => {
+  it("calls mod+e handler on Ctrl+E", () => {
     const onNew = vi.fn();
-    renderHook(() => useKeyboardShortcuts({ "mod+n": onNew }));
+    renderHook(() => useKeyboardShortcuts({ "mod+e": onNew }));
 
-    fireEvent.keyDown(window, { key: "n", ctrlKey: true });
+    fireEvent.keyDown(window, { key: "e", ctrlKey: true });
     expect(onNew).toHaveBeenCalledTimes(1);
   });
 
@@ -48,7 +48,7 @@ describe("useKeyboardShortcuts", () => {
     const onSave = vi.fn();
     renderHook(() => useKeyboardShortcuts({ "mod+s": onSave }));
 
-    fireEvent.keyDown(window, { key: "n", ctrlKey: true });
+    fireEvent.keyDown(window, { key: "e", ctrlKey: true });
     expect(onSave).not.toHaveBeenCalled();
   });
 
