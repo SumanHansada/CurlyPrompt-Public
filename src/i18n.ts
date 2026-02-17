@@ -1,42 +1,46 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import en from "./locales/en.json";
-import ja from "./locales/ja.json";
-import zh from "./locales/zh.json";
-import hi from "./locales/hi.json";
-import ru from "./locales/ru.json";
-import ko from "./locales/ko.json";
-import de from "./locales/de.json";
-import es from "./locales/es.json";
-import pt from "./locales/pt.json";
-import id from "./locales/id.json";
 import { getResolvedLanguage } from "@/lib/localeOptions";
 import type { AppSettings } from "@/lib/settings";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const localeLoaders: Record<string, () => Promise<{ default: Record<string, any> }>> = {
+  ja: () => import("./locales/ja.json"),
+  zh: () => import("./locales/zh.json"),
+  hi: () => import("./locales/hi.json"),
+  ru: () => import("./locales/ru.json"),
+  ko: () => import("./locales/ko.json"),
+  de: () => import("./locales/de.json"),
+  es: () => import("./locales/es.json"),
+  pt: () => import("./locales/pt.json"),
+  id: () => import("./locales/id.json"),
+};
+
+async function loadLocale(lng: string): Promise<void> {
+  if (lng === "en" || i18n.hasResourceBundle(lng, "translation")) return;
+  const loader = localeLoaders[lng];
+  if (!loader) return;
+  const mod = await loader();
+  i18n.addResourceBundle(lng, "translation", mod.default, true, true);
+}
 
 i18n.use(initReactI18next).init({
   resources: {
     en: { translation: en },
-    ja: { translation: ja },
-    zh: { translation: zh },
-    hi: { translation: hi },
-    ru: { translation: ru },
-    ko: { translation: ko },
-    de: { translation: de },
-    es: { translation: es },
-    pt: { translation: pt },
-    id: { translation: id },
   },
   lng: "en",
   fallbackLng: "en",
   interpolation: {
-    escapeValue: false, // React already escapes
+    escapeValue: false,
   },
 });
 
 export default i18n;
 
-/** Apply UI language from app settings (User > Browser > System). Call after loading or saving settings. Returns a promise so callers can await before rendering. */
-export function applyLocaleFromSettings(settings: AppSettings): Promise<void> {
+/** Apply UI language from app settings. Lazy-loads the locale bundle if needed. */
+export async function applyLocaleFromSettings(settings: AppSettings): Promise<void> {
   const lng = getResolvedLanguage(settings);
-  return i18n.changeLanguage(lng).then(() => {});
+  await loadLocale(lng);
+  await i18n.changeLanguage(lng);
 }
