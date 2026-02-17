@@ -37,6 +37,8 @@ function PopupApp() {
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [values, setValues] = React.useState<Record<string, unknown>>({});
   const [toastVisible, setToastVisible] = React.useState(false);
+  const [toastVariant, setToastVariant] = React.useState<"success" | "error">("success");
+  const [toastMessage, setToastMessage] = React.useState("");
   const [injectTarget, setInjectTarget] = React.useState<InjectTarget>(null);
   const [settings, setSettings] = React.useState<Awaited<ReturnType<typeof getSettings>> | null>(
     null,
@@ -151,13 +153,31 @@ function PopupApp() {
     setValues((prev) => ({ ...prev, [key]: value }));
   }, []);
 
-  const handleInject = React.useCallback((promptToInject: string) => {
-    if (chrome?.runtime?.sendMessage && promptToInject.trim()) {
-      chrome.runtime.sendMessage({ type: "INJECT_PROMPT", prompt: promptToInject });
-    }
+  const showToast = React.useCallback((variant: "success" | "error", message: string) => {
+    setToastVariant(variant);
+    setToastMessage(message);
     setToastVisible(true);
     setTimeout(() => setToastVisible(false), 3000);
   }, []);
+
+  const handleInject = React.useCallback(
+    (promptToInject: string) => {
+      if (!chrome?.runtime?.sendMessage || !promptToInject.trim()) return;
+      chrome.runtime.sendMessage(
+        { type: "INJECT_PROMPT", prompt: promptToInject },
+        (response: { ok: boolean; error?: string } | undefined) => {
+          if (chrome.runtime.lastError || !response?.ok) {
+            const error =
+              response?.error ?? chrome.runtime.lastError?.message ?? t("popup.injectFailed");
+            showToast("error", error);
+          } else {
+            showToast("success", t("popup.promptInjected"));
+          }
+        },
+      );
+    },
+    [showToast, t],
+  );
 
   const handleOpenTemplates = React.useCallback(() => {
     if (chrome?.runtime?.sendMessage) {
@@ -236,8 +256,9 @@ function PopupApp() {
           )}
 
           <SuccessToast
-            message={t("popup.promptInjected")}
+            message={toastMessage}
             visible={toastVisible}
+            variant={toastVariant}
             onDismiss={() => setToastVisible(false)}
           />
         </div>

@@ -13,7 +13,6 @@ function detectPlatform(): SupportedPlatform {
 
 function findInput(platform: SupportedPlatform): HTMLElement | null {
   if (platform === "chatgpt") {
-    // Same flow as Claude/Gemini: use contenteditable div (ChatGPT uses it for the prompt area)
     return document.querySelector<HTMLDivElement>('div[contenteditable="true"]');
   }
 
@@ -29,7 +28,6 @@ function findInput(platform: SupportedPlatform): HTMLElement | null {
 }
 
 function setPromptValue(element: HTMLElement, value: string) {
-  // Focus the element first
   element.focus();
 
   if (element instanceof HTMLTextAreaElement) {
@@ -39,11 +37,21 @@ function setPromptValue(element: HTMLElement, value: string) {
   }
 
   if (element.getAttribute("contenteditable") === "true") {
-    // For contenteditable, we might need to clear existing content or append.
-    // Usually replacing is expected for a template injection.
     element.textContent = value;
     element.dispatchEvent(new Event("input", { bubbles: true }));
     return;
+  }
+}
+
+function sendInjectionResult(ok: boolean, error?: string) {
+  try {
+    chrome.runtime.sendMessage({
+      type: "INJECT_RESULT",
+      ok,
+      error: error ?? null,
+    });
+  } catch {
+    // Extension context may be invalidated; nothing to do.
   }
 }
 
@@ -54,13 +62,22 @@ window.addEventListener("message", (event) => {
   if (data.source !== "curlyprompt" || data.type !== "INJECT_PROMPT") return;
 
   const platform = detectPlatform();
-  if (!platform) return;
-
-  const target = findInput(platform);
-  if (!target) {
-    console.warn("[CurlyPrompt] Could not find input element for platform:", platform);
+  if (!platform) {
+    sendInjectionResult(false, "Unsupported platform");
     return;
   }
 
-  setPromptValue(target, String(data.prompt ?? ""));
+  const target = findInput(platform);
+  if (!target) {
+    sendInjectionResult(false, `Could not find input element on ${platform}`);
+    return;
+  }
+
+  try {
+    setPromptValue(target, String(data.prompt ?? ""));
+    sendInjectionResult(true);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Unknown injection error";
+    sendInjectionResult(false, message);
+  }
 });

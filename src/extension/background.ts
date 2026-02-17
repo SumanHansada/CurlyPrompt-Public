@@ -5,44 +5,78 @@
 
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+const messageHandler = (
+  message: unknown,
+  _sender: chrome.runtime.MessageSender,
+  sendResponse: (response?: unknown) => void,
+): boolean | void => {
   if (!message || typeof message !== "object") return;
+  const msg = message as Record<string, unknown>;
 
-  if (message.type === "PING") {
+  if (msg.type === "PING") {
     sendResponse({ ok: true, type: "PONG" });
     return;
   }
 
-  if (message.type === "OPEN_DASHBOARD") {
+  if (msg.type === "OPEN_DASHBOARD") {
     const url = chrome.runtime.getURL("dist/extension/index.html");
     chrome.tabs.create({ url });
     return;
   }
 
-  if (message.type === "OPEN_SETTINGS") {
+  if (msg.type === "OPEN_SETTINGS") {
     const url = chrome.runtime.getURL("dist/extension/index.html#/settings");
     chrome.tabs.create({ url });
     return;
   }
 
-  if (message.type === "INJECT_PROMPT") {
-    const { prompt } = message as { prompt: string };
+  if (msg.type === "INJECT_PROMPT") {
+    const prompt = typeof msg.prompt === "string" ? msg.prompt : "";
+    if (!prompt.trim()) {
+      sendResponse({ ok: false, error: "Empty prompt" });
+      return;
+    }
 
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tab = tabs[0];
       const tabId = tab?.id;
       const url = tab?.url;
-      if (!tabId || !url) return;
-      // Scripting is not allowed on chrome://, edge://, or other restricted URLs
-      if (!url.startsWith("http://") && !url.startsWith("https://")) return;
 
-      chrome.scripting.executeScript({
-        target: { tabId },
-        func: (p: string) => {
-          window.postMessage({ source: "curlyprompt", type: "INJECT_PROMPT", prompt: p }, "*");
-        },
-        args: [prompt],
-      });
+      if (!tabId || !url) {
+        sendResponse({ ok: false, error: "No active tab found" });
+        return;
+      }
+
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        sendResponse({ ok: false, error: "Cannot inject into this page" });
+        return;
+      }
+
+      try {
+        chrome.scripting.executeScript(
+          {
+            target: { tabId },
+            func: (p: string) => {
+              window.postMessage({ source: "curlyprompt", type: "INJECT_PROMPT", prompt: p }, "*");
+            },
+            args: [prompt],
+          },
+          () => {
+            if (chrome.runtime.lastError) {
+              sendResponse({ ok: false, error: chrome.runtime.lastError.message });
+            } else {
+              sendResponse({ ok: true });
+            }
+          },
+        );
+      } catch (err) {
+        const errorMsg = err instanceof Error ? err.message : "Injection failed";
+        sendResponse({ ok: false, error: errorMsg });
+      }
     });
+
+    return true;
   }
-});
+};
+
+chrome.runtime.onMessage.addListener(messageHandler);
