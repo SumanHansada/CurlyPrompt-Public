@@ -457,7 +457,7 @@ function App() {
       () =>
         view === VIEW.DASHBOARD
           ? {
-              "mod+n": handleCreateNew,
+              "mod+e": handleCreateNew,
             }
           : {},
       [view, handleCreateNew],
@@ -554,6 +554,8 @@ function App() {
                   editorLayout={appSettings?.editorLayout ?? EDITOR_LAYOUT.VERTICAL}
                   onEditorLayoutChange={handleEditorLayoutChange}
                 />
+              ) : activeSection === SECTION.DOCS ? (
+                <HelpDocsView />
               ) : (
                 <>
                   <DashboardHeader
@@ -573,9 +575,7 @@ function App() {
                   <div className="flex min-h-0 flex-1 flex-col">
                     <ScrollArea className="flex-1">
                       <main className="p-6">
-                        {activeSection === SECTION.DOCS ? (
-                          <HelpDocsView />
-                        ) : activeSection === SECTION.MARKETPLACE ? (
+                        {activeSection === SECTION.MARKETPLACE ? (
                           <MarketplaceView
                             searchQuery={searchQuery}
                             onAddToLibrary={handleAddCommunityTemplate}
