@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "CurlyPrompt",
-    "loading": "टेम्पलेट लोड हो रहे हैं...",
+    "loading": "लोड हो रहा है...",
     "cancel": "रद्द करें",
     "create": "बनाएं",
     "delete": "हटाएं",

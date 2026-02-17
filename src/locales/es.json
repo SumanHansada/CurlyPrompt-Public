@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "CurlyPrompt",
-    "loading": "Cargando plantillas...",
+    "loading": "Cargando...",
     "cancel": "Cancelar",
     "create": "Crear",
     "delete": "Eliminar",

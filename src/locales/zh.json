@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "CurlyPrompt",
-    "loading": "正在加载模板…",
+    "loading": "加载中…",
     "cancel": "取消",
     "create": "创建",
     "delete": "删除",

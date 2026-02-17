@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "CurlyPrompt",
-    "loading": "Memuat templat...",
+    "loading": "Memuat...",
     "cancel": "Batal",
     "create": "Buat",
     "delete": "Hapus",

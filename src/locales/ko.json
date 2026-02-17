@@ -1,7 +1,7 @@
 {
   "common": {
     "appName": "CurlyPrompt",
-    "loading": "템플릿 로딩 중...",
+    "loading": "로딩 중...",
     "cancel": "취소",
     "create": "만들기",
     "delete": "삭제",
