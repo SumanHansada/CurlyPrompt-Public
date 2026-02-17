@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Plus, Upload } from "lucide-react";
+import { CirclePlus, Download, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchBar } from "./SearchBar";
 import { ThemeToggle } from "../shared/ThemeToggle";
@@ -86,7 +86,7 @@ export function DashboardHeader({
             </Button>
             <ThemeToggle />
             <Button onClick={onCreateNew} className="gap-2">
-              <Plus className="h-4 w-4" />
+              <CirclePlus className="h-4 w-4" />
               {t("dashboard.createNew")}
             </Button>
           </>
