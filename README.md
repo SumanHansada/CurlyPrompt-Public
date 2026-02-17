@@ -13,8 +13,11 @@ CurlyPrompt is a **prompt template builder and injector** for AI tools, packaged
 | **Component Primitives** | Radix UI (via shadcn/ui pattern) |
 | **Component Utilities** | `class-variance-authority`, `clsx`, `tailwind-merge` |
 | **Icons** | `lucide-react` |
-| **i18n** | `i18next` + `react-i18next` (10 languages) |
+| **i18n** | `i18next` + `react-i18next` (10 languages, lazy-loaded) |
+| **Auth** | Google OAuth2 via `chrome.identity` |
+| **Cloud Sync** | Google Drive REST API (`drive.file` scope) |
 | **Build** | Vite 7 + SWC (`@vitejs/plugin-react-swc`) |
+| **Bundle Analysis** | `rollup-plugin-visualizer` |
 | **Extension** | Chrome Manifest V3 |
 | **Formatting** | Prettier + `prettier-plugin-tailwindcss` |
 | **Unit/Integration Tests** | Vitest + React Testing Library + jsdom |
@@ -37,7 +40,7 @@ CurlyPrompt/
 │   └── dist/                   # Vite build output (gitignored)
 ├── src/
 │   ├── index.css               # Tailwind v4 config (@theme, @variant, @layer)
-│   ├── i18n.ts                 # i18next setup with 10 locale bundles
+│   ├── i18n.ts                 # i18next setup (EN bundled; 9 locales lazy-loaded)
 │   ├── locales/                # Translation JSON files (en, ja, zh, hi, ru, ko, de, es, pt, id)
 │   ├── components/
 │   │   ├── ui/                 # shadcn/ui base components (button, input, card, etc.)
@@ -58,7 +61,8 @@ CurlyPrompt/
 │   │   ├── localeOptions.ts    # Locale mapping and resolution
 │   │   ├── utils.ts            # cn() utility (clsx + tailwind-merge)
 │   │   ├── sampleData.ts       # Sample template data for first-time users
-│   │   ├── storage/            # Storage abstraction (local + Google Drive stub)
+│   │   ├── auth/               # Google OAuth (googleAuth.ts, googleDrive.ts, useAuth.ts)
+│   │   ├── storage/            # Storage abstraction (local + Google Drive)
 │   │   └── __tests__/          # Unit tests
 │   └── extension/
 │       ├── background.ts       # MV3 service worker
@@ -145,6 +149,7 @@ This runs `vite build` (output into `extension/dist/`) and copies generated asse
 | `npm run test:e2e` | Run Playwright e2e tests (starts dev server if needed) |
 | `npm run test:e2e:coverage` | Run e2e with code coverage; report in `coverage-e2e/` |
 | `npm run test:all` | Run all tests (Vitest + Playwright) |
+| `npm run analyze` | Build with bundle size treemap report |
 | `npm run format` | Format code with Prettier |
 | `npm run format:check` | Check formatting without writing |
 
@@ -155,7 +160,7 @@ This runs `vite build` (output into `extension/dist/`) and copies generated asse
 - **Side Panel** (`popup.html`): Overlay triggered by clicking the extension icon. Select a template, fill variables, preview and inject the prompt.
 - **Dashboard** (`index.html`): Full-page tab with sidebar navigation, template library, collections, favorites, recent, tags, drag-and-drop organization, and search.
 - **Editor**: Template editing with `{{variable}}` syntax highlighting, variable config panel, live preview, multi-prompt generation for select variables with multiple options.
-- **Settings**: General (theme, layout, localization, global user variables), Sync & Storage (Google Drive placeholder), Privacy & Data (analytics, export, clear data).
+- **Settings**: General (theme, layout, localization, global user variables), Sync & Storage (Google Drive), Privacy & Data (analytics, export, clear data).
 - **Background** (`background.ts`): Service worker handling `OPEN_DASHBOARD`, `OPEN_SETTINGS`, and `INJECT_PROMPT` messages. Opens side panel on icon click.
 - **Content Script** (`content-script.ts`): Single content script for ChatGPT, Claude, and Gemini (contenteditable/textarea). Detects platform by hostname.
 
@@ -201,8 +206,14 @@ Defined once in Settings, available in all templates: `{{default_tone}}`, `{{bra
 ### Storage Providers
 
 - **`LocalStorageProvider`**: Production-ready, wraps `chrome.storage.local` (falls back to `window.localStorage` in dev). Template CRUD, tags, versions.
-- **`GoogleDriveStorageProvider`**: Stub implementation. Will handle Google Account auth + Drive sync for cross-device template library (planned for next release).
+- **`GoogleDriveStorageProvider`**: Reads/writes a `templates.json` file inside a `CurlyPrompt` folder on the user's Google Drive (uses `drive.file` scope).
 - Storage abstraction in `src/lib/storage/` with a common `StorageProvider` interface so providers are swappable.
+
+### Authentication
+
+- Google Sign-In via `chrome.identity.getAuthToken` (OAuth2 with `drive.file`, `userinfo.email`, `userinfo.profile` scopes).
+- Auth state managed by `useAuth` hook; user info persisted in `chrome.storage.local`.
+- Sign-out clears local token without revoking on Google's side for instant re-authentication.
 
 ---
 
@@ -238,7 +249,10 @@ Defined once in Settings, available in all templates: `{{default_tone}}`, `{{bra
 - [x] **Tags** with global tag registry and tag-based filtering
 - [x] Keyboard shortcuts (Cmd/Ctrl+S save, Cmd/Ctrl+N new, Cmd/Ctrl+K search, Escape cancel)
 - [x] Extension settings (dashboard view; open via side panel Settings icon)
-- [x] **Internationalization** (10 languages: EN, JA, ZH, HI, RU, KO, DE, ES, PT, ID)
+- [x] **Internationalization** (10 languages: EN, JA, ZH, HI, RU, KO, DE, ES, PT, ID; lazy-loaded)
+- [x] **Google Sign-In** via Chrome Identity API with OAuth2
+- [x] **Google Drive sync** (templates saved to `CurlyPrompt/templates.json` on user's Drive)
+- [x] **Bundle size optimization** (lazy-loaded locales, code splitting, bundle analyzer)
 - [x] Prettier + Tailwind plugin for code formatting
 - [x] Unit tests (templateParser, promptGenerator, conditionals, utils, systemVariables, globalUserVariables, settings, templateIO, localeOptions, useKeyboardShortcuts)
 - [x] Integration tests (ThemeProvider, TemplateCard, EditorPreview, VariableForm)
@@ -249,11 +263,8 @@ Defined once in Settings, available in all templates: `{{default_tone}}`, `{{bra
 ### Not Integrated in This Release
 
 - [ ] **Marketplace**: UI placeholder exists in the dashboard sidebar; not connected to any backend. Will require the web platform (`curlyprompt.app`) and backend API.
-- [ ] **Google Drive storage provider**: Stub implementation only. Cross-device sync is the next planned feature.
 
 ### Future Work
-
-- [ ] Google Drive storage provider (cross-device sync)
 - [ ] Public prompt library web platform (`curlyprompt.app`)
 - [ ] Template sharing, search, categories, marketplace backend
 - [ ] Creator profiles and follower relationships
