@@ -303,8 +303,8 @@ export function SettingsView({
                   </div>
                 </div>
                 {/* Global User Variables */}
-                <div className="bg-card border-input flex flex-col items-start gap-4 rounded-lg border p-4 xl:flex-row xl:items-center xl:justify-between">
-                  <div className="flex flex-col items-start gap-4 xl:flex-row xl:items-center xl:justify-between">
+                <div className="bg-card border-input flex flex-col items-start justify-between gap-4 rounded-lg border p-4">
+                  <div className="flex w-full flex-col items-start justify-between gap-4 xl:flex-row xl:justify-between">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
                       <div className="border-input flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
                         <User className="text-muted-foreground h-4 w-4" />
