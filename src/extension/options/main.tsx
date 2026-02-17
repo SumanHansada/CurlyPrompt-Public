@@ -9,6 +9,7 @@ import { Sidebar } from "../components/dashboard/Sidebar";
 import { DashboardHeader } from "../components/dashboard/DashboardHeader";
 import { TemplateGrid } from "../components/dashboard/TemplateGrid";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Spinner } from "@/components/ui/spinner";
 
 const SettingsView = React.lazy(() =>
   import("../components/dashboard/SettingsView").then((m) => ({ default: m.SettingsView })),
@@ -471,8 +472,8 @@ function App() {
         initialTheme={appSettings?.theme}
         onThemeChange={handleThemeChange}
       >
-        <div className="bg-background text-foreground flex h-screen items-center justify-center">
-          <p className="text-muted-foreground text-sm">{t("common.loading")}</p>
+        <div className="bg-background flex h-screen items-center justify-center">
+          <Spinner />
         </div>
       </ThemeProvider>
     );
@@ -519,7 +520,7 @@ function App() {
             <React.Suspense
               fallback={
                 <div className="flex flex-1 items-center justify-center">
-                  <p className="text-muted-foreground text-sm">{t("common.loading")}</p>
+                  <Spinner />
                 </div>
               }
             >

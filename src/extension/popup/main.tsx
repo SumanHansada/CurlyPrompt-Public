@@ -8,6 +8,7 @@ import { THEME } from "@/lib/constants";
 import { getSettings, saveSettings, SETTINGS_KEY } from "@/lib/settings";
 import { applyLocaleFromSettings } from "../../i18n";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Spinner } from "@/components/ui/spinner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { generatePrompt } from "@/lib/promptGenerator";
 import { useTemplateStore } from "@/lib/useTemplateStore";
@@ -208,8 +209,8 @@ function PopupApp() {
   // Wait for settings so theme and locale are applied before first paint (single source of truth).
   if (settings === null) {
     return (
-      <div className="bg-background text-foreground flex h-full min-h-[280px] w-full min-w-[280px] items-center justify-center">
-        <p className="text-muted-foreground text-sm">{t("common.loading")}</p>
+      <div className="bg-background flex h-full min-h-[280px] w-full min-w-[280px] items-center justify-center">
+        <Spinner />
       </div>
     );
   }
