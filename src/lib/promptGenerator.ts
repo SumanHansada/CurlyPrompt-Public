@@ -11,12 +11,15 @@ function isTruthy(value: unknown): boolean {
   return true;
 }
 
+const MAX_CONDITIONAL_ITERATIONS = 50;
+
 function resolveConditionals(template: string, getValue: (key: string) => unknown): string {
-  const CURLY_REGEX = /\{\{[^}]*\}\}/g;
   let result = template;
   let changed = true;
+  let iterations = 0;
 
   while (changed) {
+    if (++iterations > MAX_CONDITIONAL_ITERATIONS) break;
     changed = false;
     const tokens = findConditionalTokens(result);
     if (tokens.length === 0) break;
