@@ -13,10 +13,20 @@ import { generatePrompt } from "@/lib/promptGenerator";
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { PopupHeader } from "../components/popup/PopupHeader";
 import { TemplateSelector } from "../components/popup/TemplateSelector";
-import { VariableForm } from "../components/popup/VariableForm";
-import { LivePromptPreview } from "../components/popup/LivePromptPreview";
-import { InjectActions, type InjectTarget } from "../components/popup/InjectActions";
 import { SuccessToast } from "../components/popup/SuccessToast";
+import type { InjectTarget } from "../components/popup/InjectActions";
+
+const VariableForm = React.lazy(() =>
+  import("../components/popup/VariableForm").then((m) => ({ default: m.VariableForm })),
+);
+const LivePromptPreview = React.lazy(() =>
+  import("../components/popup/LivePromptPreview").then((m) => ({
+    default: m.LivePromptPreview,
+  })),
+);
+const InjectActions = React.lazy(() =>
+  import("../components/popup/InjectActions").then((m) => ({ default: m.InjectActions })),
+);
 
 function getInjectTargetFromUrl(url: string | undefined): InjectTarget {
   if (!url) return null;
@@ -223,16 +233,18 @@ function PopupApp() {
               onSelect={handleSelectTemplate}
             />
             {selectedTemplate && (
-              <VariableForm
-                variables={selectedTemplate.variables}
-                values={values}
-                onChange={handleVariableChange}
-              />
+              <React.Suspense fallback={null}>
+                <VariableForm
+                  variables={selectedTemplate.variables}
+                  values={values}
+                  onChange={handleVariableChange}
+                />
+              </React.Suspense>
             )}
           </div>
 
           {selectedTemplate && (
-            <>
+            <React.Suspense fallback={null}>
               <div
                 className="hover:bg-muted/40 border-border flex h-4 w-full shrink-0 cursor-row-resize items-center justify-center border-y px-4 transition-colors"
                 onMouseDown={handleResizeStart}
@@ -252,7 +264,7 @@ function PopupApp() {
                   onInject={handleInject}
                 />
               </div>
-            </>
+            </React.Suspense>
           )}
 
           <SuccessToast

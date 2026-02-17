@@ -8,10 +8,24 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Sidebar } from "../components/dashboard/Sidebar";
 import { DashboardHeader } from "../components/dashboard/DashboardHeader";
 import { TemplateGrid } from "../components/dashboard/TemplateGrid";
-import { MarketplaceView } from "../components/dashboard/MarketplaceView";
-import { HelpDocsView } from "../components/dashboard/HelpDocsView";
-import { TemplateEditorView } from "../components/editor/TemplateEditorView";
 import { ScrollArea } from "@/components/ui/scroll-area";
+
+const SettingsView = React.lazy(() =>
+  import("../components/dashboard/SettingsView").then((m) => ({ default: m.SettingsView })),
+);
+const TemplateEditorView = React.lazy(() =>
+  import("../components/editor/TemplateEditorView").then((m) => ({
+    default: m.TemplateEditorView,
+  })),
+);
+const MarketplaceView = React.lazy(() =>
+  import("../components/dashboard/MarketplaceView").then((m) => ({
+    default: m.MarketplaceView,
+  })),
+);
+const HelpDocsView = React.lazy(() =>
+  import("../components/dashboard/HelpDocsView").then((m) => ({ default: m.HelpDocsView })),
+);
 import {
   Dialog,
   DialogContent,
@@ -23,16 +37,10 @@ import {
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { EDITOR_LAYOUT, THEME } from "@/lib/constants";
 import { getSettings, saveSettings, SETTINGS_KEY, type AppSettings } from "@/lib/settings";
-import {
-  exportTemplateAsJSON,
-  exportTemplatesAsJSON,
-  importTemplatesFromJSON,
-} from "@/lib/templateIO";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import type { Template } from "@/lib/types";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { SettingsView } from "../components/dashboard/SettingsView";
 import {
   COLLECTION_ID_PREFIX,
   DASHBOARD_HASH,
@@ -315,22 +323,24 @@ function App() {
     [saveTemplate, editingTemplate],
   );
 
-  const handleExport = React.useCallback(() => {
+  const handleExport = React.useCallback(async () => {
+    const { exportTemplatesAsJSON } = await import("@/lib/templateIO");
     exportTemplatesAsJSON(templates, tags, appSettings?.globalUserVariables);
   }, [templates, tags, appSettings?.globalUserVariables]);
 
   const handleDownloadTemplate = React.useCallback(
-    (id: string) => {
+    async (id: string) => {
       const template = templates.find((t) => t.id === id);
-      if (template) {
-        exportTemplateAsJSON(template, tags, appSettings?.globalUserVariables);
-      }
+      if (!template) return;
+      const { exportTemplateAsJSON } = await import("@/lib/templateIO");
+      exportTemplateAsJSON(template, tags, appSettings?.globalUserVariables);
     },
     [templates, tags, appSettings?.globalUserVariables],
   );
 
   const handleImport = React.useCallback(
     async (file: File) => {
+      const { importTemplatesFromJSON } = await import("@/lib/templateIO");
       const result = await importTemplatesFromJSON(file, tags);
       if (result.tags.length > 0) {
         setTags((prev) => [...prev, ...result.tags]);
@@ -500,104 +510,114 @@ function App() {
           />
 
           <div className="flex h-screen min-h-0 flex-1 flex-col overflow-hidden">
-            {view === VIEW.SETTINGS ? (
-              <SettingsView
-                initialSettings={appSettings}
-                onSettingsChange={(s) => {
-                  setAppSettings(s);
-                  applyLocaleFromSettings(s);
-                }}
-                onExport={handleExport}
-                onAfterSave={() => {
-                  setView(VIEW.DASHBOARD);
-                  updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
-                }}
-              />
-            ) : view === VIEW.EDITOR ? (
-              <TemplateEditorView
-                template={editingTemplate}
-                versions={editingTemplate ? getVersions(editingTemplate.id) : []}
-                onSave={handleSave}
-                onCancel={() => {
-                  setView(VIEW.DASHBOARD);
-                  setEditingTemplate(null);
-                  updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
-                }}
-                globalUserVariables={appSettings?.globalUserVariables}
-                globalTags={tags}
-                onCreateTag={createTag}
-                editorLayout={appSettings?.editorLayout ?? EDITOR_LAYOUT.VERTICAL}
-                onEditorLayoutChange={handleEditorLayoutChange}
-              />
-            ) : (
-              <>
-                <DashboardHeader
-                  searchQuery={searchQuery}
-                  onSearchChange={setSearchQuery}
-                  onCreateNew={handleCreateNew}
-                  onExport={handleExport}
-                  onImport={handleImport}
-                  isMarketplace={activeSection === SECTION.MARKETPLACE}
-                  searchPlaceholderKey={
-                    activeSection === SECTION.MARKETPLACE
-                      ? "dashboard.marketplaceSearchPlaceholder"
-                      : undefined
-                  }
-                />
-
-                <div className="flex min-h-0 flex-1 flex-col">
-                  <ScrollArea className="flex-1">
-                    <main className="p-6">
-                      {activeSection === SECTION.DOCS ? (
-                        <HelpDocsView />
-                      ) : activeSection === SECTION.MARKETPLACE ? (
-                        <MarketplaceView
-                          searchQuery={searchQuery}
-                          onAddToLibrary={handleAddCommunityTemplate}
-                          viewMode={viewMode}
-                          onViewModeChange={setViewMode}
-                        />
-                      ) : (
-                        <TemplateGrid
-                          templates={filteredTemplates}
-                          viewMode={viewMode}
-                          onViewModeChange={setViewMode}
-                          activeSection={activeSection}
-                          onEdit={handleEdit}
-                          onCopy={handleCopy}
-                          onDownload={handleDownloadTemplate}
-                          onDelete={handleDelete}
-                          onToggleFavorite={handleToggleFavorite}
-                          onCreateNew={handleCreateNew}
-                          onDragStart={handleDragStart}
-                          globalTags={tags}
-                        />
-                      )}
-                    </main>
-                  </ScrollArea>
+            <React.Suspense
+              fallback={
+                <div className="flex flex-1 items-center justify-center">
+                  <p className="text-muted-foreground text-sm">{t("common.loading")}</p>
                 </div>
+              }
+            >
+              {view === VIEW.SETTINGS ? (
+                <SettingsView
+                  initialSettings={appSettings}
+                  onSettingsChange={(s) => {
+                    setAppSettings(s);
+                    applyLocaleFromSettings(s);
+                  }}
+                  onExport={handleExport}
+                  onAfterSave={() => {
+                    setView(VIEW.DASHBOARD);
+                    updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
+                  }}
+                />
+              ) : view === VIEW.EDITOR ? (
+                <TemplateEditorView
+                  template={editingTemplate}
+                  versions={editingTemplate ? getVersions(editingTemplate.id) : []}
+                  onSave={handleSave}
+                  onCancel={() => {
+                    setView(VIEW.DASHBOARD);
+                    setEditingTemplate(null);
+                    updateHash(VIEW.DASHBOARD, null, SECTION.ALL, null);
+                  }}
+                  globalUserVariables={appSettings?.globalUserVariables}
+                  globalTags={tags}
+                  onCreateTag={createTag}
+                  editorLayout={appSettings?.editorLayout ?? EDITOR_LAYOUT.VERTICAL}
+                  onEditorLayoutChange={handleEditorLayoutChange}
+                />
+              ) : (
+                <>
+                  <DashboardHeader
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    onCreateNew={handleCreateNew}
+                    onExport={handleExport}
+                    onImport={handleImport}
+                    isMarketplace={activeSection === SECTION.MARKETPLACE}
+                    searchPlaceholderKey={
+                      activeSection === SECTION.MARKETPLACE
+                        ? "dashboard.marketplaceSearchPlaceholder"
+                        : undefined
+                    }
+                  />
 
-                <Dialog
-                  open={!!templateToDeleteId}
-                  onOpenChange={(open) => !open && setTemplateToDeleteId(null)}
-                >
-                  <DialogContent className="sm:max-w-md">
-                    <DialogHeader>
-                      <DialogTitle>{t("dashboard.deleteTemplate")}</DialogTitle>
-                      <DialogDescription>{t("dashboard.deleteTemplateWarning")}</DialogDescription>
-                    </DialogHeader>
-                    <DialogFooter>
-                      <Button variant="outline" onClick={() => setTemplateToDeleteId(null)}>
-                        {t("common.cancel")}
-                      </Button>
-                      <Button variant="destructive" onClick={confirmDeleteTemplate}>
-                        {t("common.delete")}
-                      </Button>
-                    </DialogFooter>
-                  </DialogContent>
-                </Dialog>
-              </>
-            )}
+                  <div className="flex min-h-0 flex-1 flex-col">
+                    <ScrollArea className="flex-1">
+                      <main className="p-6">
+                        {activeSection === SECTION.DOCS ? (
+                          <HelpDocsView />
+                        ) : activeSection === SECTION.MARKETPLACE ? (
+                          <MarketplaceView
+                            searchQuery={searchQuery}
+                            onAddToLibrary={handleAddCommunityTemplate}
+                            viewMode={viewMode}
+                            onViewModeChange={setViewMode}
+                          />
+                        ) : (
+                          <TemplateGrid
+                            templates={filteredTemplates}
+                            viewMode={viewMode}
+                            onViewModeChange={setViewMode}
+                            activeSection={activeSection}
+                            onEdit={handleEdit}
+                            onCopy={handleCopy}
+                            onDownload={handleDownloadTemplate}
+                            onDelete={handleDelete}
+                            onToggleFavorite={handleToggleFavorite}
+                            onCreateNew={handleCreateNew}
+                            onDragStart={handleDragStart}
+                            globalTags={tags}
+                          />
+                        )}
+                      </main>
+                    </ScrollArea>
+                  </div>
+
+                  <Dialog
+                    open={!!templateToDeleteId}
+                    onOpenChange={(open) => !open && setTemplateToDeleteId(null)}
+                  >
+                    <DialogContent className="sm:max-w-md">
+                      <DialogHeader>
+                        <DialogTitle>{t("dashboard.deleteTemplate")}</DialogTitle>
+                        <DialogDescription>
+                          {t("dashboard.deleteTemplateWarning")}
+                        </DialogDescription>
+                      </DialogHeader>
+                      <DialogFooter>
+                        <Button variant="outline" onClick={() => setTemplateToDeleteId(null)}>
+                          {t("common.cancel")}
+                        </Button>
+                        <Button variant="destructive" onClick={confirmDeleteTemplate}>
+                          {t("common.delete")}
+                        </Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
+                </>
+              )}
+            </React.Suspense>
           </div>
         </div>
       </TooltipProvider>
