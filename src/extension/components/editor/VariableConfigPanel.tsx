@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
+  AlertTriangle,
   ChevronDown,
   ChevronUp,
   Download,
@@ -25,7 +26,9 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { TagRecord, VariableConfig, VariableType } from "@/lib/types";
+import { isValidVariableName } from "@/lib/templateParser";
 import { cn } from "@/lib/utils";
 
 const TEMPLATE_JSON_MIME = "application/json";
@@ -72,6 +75,8 @@ function VariableConfigItem({
     setOptionsRaw(variable.options?.join(", ") ?? "");
   }, [variable.options]);
 
+  const isInvalidName = !isValidVariableName(variable.key);
+
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <CollapsibleTrigger asChild>
@@ -80,9 +85,23 @@ function VariableConfigItem({
           className={cn(
             "flex w-full cursor-pointer items-center justify-between rounded-lg border px-3 py-2.5 text-left transition-colors",
             open ? "border-primary bg-primary/5" : "hover:bg-muted/50",
+            isInvalidName && "border-amber-500/50",
           )}
         >
-          <span className="font-mono text-sm font-medium">{variable.key}</span>
+          <span className="flex items-center gap-1.5">
+            <span className="font-mono text-sm font-medium">{variable.key}</span>
+            {isInvalidName && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                </TooltipTrigger>
+                <TooltipContent side="top" className="max-w-[220px] text-xs">
+                  Invalid name. Use letters, numbers, underscores, or hyphens (must start with a
+                  letter).
+                </TooltipContent>
+              </Tooltip>
+            )}
+          </span>
           {open ? (
             <ChevronUp className="text-muted-foreground h-4 w-4" />
           ) : (

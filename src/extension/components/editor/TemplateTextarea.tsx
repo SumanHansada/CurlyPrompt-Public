@@ -1,6 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import { validateConditionalSyntax } from "@/lib/conditionals";
+import { isValidVariableName } from "@/lib/templateParser";
 
 const CURLY_REGEX = /\{\{[^}]*\}\}/g;
 
@@ -13,7 +14,8 @@ type Segment =
   | string
   | { type: "variable"; text: string }
   | { type: "conditional"; keyword: string; condition?: string; text: string }
-  | { type: "error"; text: string; message: string };
+  | { type: "error"; text: string; message: string }
+  | { type: "warning"; text: string; message: string };
 
 function parseCurlyInner(raw: string): string {
   return raw.replace(/^\{\{/, "").replace(/\}\}$/, "").trim();
@@ -73,6 +75,17 @@ function buildSegments(text: string): Segment[] {
         text: m[0],
         message: err?.message ?? "Invalid syntax",
       });
+    } else if (segment && typeof segment === "object" && segment.type === "variable") {
+      const varName = parseCurlyInner(m[0]);
+      if (varName && !isValidVariableName(varName)) {
+        parts.push({
+          type: "warning",
+          text: m[0],
+          message: `Invalid variable name "${varName}". Use letters, numbers, underscores, or hyphens (must start with a letter).`,
+        });
+      } else {
+        parts.push(segment);
+      }
     } else if (segment) {
       parts.push(segment);
     } else {
@@ -192,6 +205,18 @@ export const TemplateTextarea = React.forwardRef<TemplateTextareaHandle, Templat
           <span
             key={i}
             className="bg-destructive/15 text-destructive rounded font-mono underline underline-offset-1"
+            title={part.message}
+          >
+            {part.text}
+          </span>
+        );
+      }
+
+      if (part.type === "warning") {
+        return (
+          <span
+            key={i}
+            className="rounded font-mono text-amber-500 underline decoration-amber-500/60 decoration-wavy underline-offset-2"
             title={part.message}
           >
             {part.text}

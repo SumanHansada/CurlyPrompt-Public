@@ -6,7 +6,7 @@ import { TemplateTextarea, type TemplateTextareaHandle } from "./TemplateTextare
 import { VariableConfigPanel } from "./VariableConfigPanel";
 import { EditorPreview } from "./EditorPreview";
 import { AutoSaveIndicator } from "./AutoSaveIndicator";
-import { parseVariables } from "@/lib/templateParser";
+import { parseVariables, getInvalidVariables, hasNestedVariables } from "@/lib/templateParser";
 import { generatePrompt, generateMultiplePrompts } from "@/lib/promptGenerator";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import { isSystemVariable } from "@/lib/systemVariables";
@@ -64,6 +64,13 @@ export function TemplateEditorView({
 
   const globalVars = globalUserVariables ?? {};
 
+  // Debounced template text for preview (avoids regenerating on every keystroke)
+  const [debouncedText, setDebouncedText] = React.useState(templateText);
+  React.useEffect(() => {
+    const timer = setTimeout(() => setDebouncedText(templateText), 300);
+    return () => clearTimeout(timer);
+  }, [templateText]);
+
   // Auto-detect variables from template text (exclude system and global vars - they auto-resolve)
   const detectedKeys = React.useMemo(() => {
     const keys = parseVariables(templateText);
@@ -94,21 +101,33 @@ export function TemplateEditorView({
 
   const charCount = templateText.length;
 
+  const templateWarnings = React.useMemo(() => {
+    const warnings: string[] = [];
+    if (hasNestedVariables(templateText)) {
+      warnings.push(t("editor.nestedVariableWarning"));
+    }
+    const invalid = getInvalidVariables(templateText);
+    if (invalid.length > 0) {
+      warnings.push(t("editor.invalidVariableWarning", { names: invalid.join(", ") }));
+    }
+    return warnings;
+  }, [templateText, t]);
+
   const promptOptions = React.useMemo(
     () => (globalUserVariables ? { globalUserVariables } : undefined),
     [globalUserVariables],
   );
 
-  // Live preview
+  // Live preview (uses debounced text to avoid re-rendering on every keystroke)
   const previewPrompt = React.useMemo(
-    () => generatePrompt(templateText, variables, {}, promptOptions),
-    [templateText, variables, promptOptions],
+    () => generatePrompt(debouncedText, variables, {}, promptOptions),
+    [debouncedText, variables, promptOptions],
   );
 
   // Multi-prompt variants for select variables
   const multiPrompts = React.useMemo(
-    () => generateMultiplePrompts(templateText, variables, {}, promptOptions),
-    [templateText, variables, promptOptions],
+    () => generateMultiplePrompts(debouncedText, variables, {}, promptOptions),
+    [debouncedText, variables, promptOptions],
   );
 
   const handleUpdateVariable = React.useCallback(
@@ -317,6 +336,20 @@ export function TemplateEditorView({
               onSelectVariable={handleSelectVariable}
               onInsertIfElse={handleInsertIfElse}
             />
+
+            {templateWarnings.length > 0 && (
+              <div className="flex shrink-0 flex-col gap-1 border-b bg-amber-500/5 px-4 py-2">
+                {templateWarnings.map((w) => (
+                  <p
+                    key={w}
+                    className="flex items-center gap-1.5 text-[11px] text-amber-600 dark:text-amber-400"
+                  >
+                    <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                    {w}
+                  </p>
+                ))}
+              </div>
+            )}
 
             <TemplateTextarea
               ref={textareaRef}
