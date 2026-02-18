@@ -4,6 +4,7 @@ import { CirclePlus, Download, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchBar } from "./SearchBar";
 import { ThemeToggle } from "../shared/ThemeToggle";
+import { MOD_KEY_LABEL } from "@/lib/platform";
 
 interface DashboardHeaderProps {
   searchQuery: string;
@@ -91,6 +92,9 @@ export function DashboardHeader({
             <Button onClick={onCreateNew} className="gap-2" data-tour="create-template">
               <CirclePlus className="h-4 w-4" />
               {t("dashboard.createNew")}
+              <kbd className="bg-primary-foreground/20 ml-1 rounded px-1.5 py-0.5 text-[10px] font-medium">
+                {MOD_KEY_LABEL} E
+              </kbd>
             </Button>
           </>
         )}

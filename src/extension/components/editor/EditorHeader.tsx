@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronRight, History, LayoutPanelLeft, PanelBottom, Save } from "lucide-react";
+import { MOD_KEY_LABEL } from "@/lib/platform";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -110,6 +111,9 @@ export function EditorHeader({
         >
           <Save className="h-4 w-4" />
           {t("editor.saveTemplate")}
+          <kbd className="bg-primary-foreground/20 ml-1 rounded px-1.5 py-0.5 text-[10px] font-medium">
+            {MOD_KEY_LABEL} S
+          </kbd>
         </Button>
       </div>
 
