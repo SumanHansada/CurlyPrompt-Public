@@ -82,7 +82,8 @@ export function usePopupTour({ settings, onOpenDashboardTour }: UsePopupTourOpti
     ]);
 
     return instance;
-  }, [onOpenDashboardTour]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onOpenDashboardTour, i18n.language]);
 
   useEffect(() => {
     const onComplete = () => {

@@ -101,7 +101,8 @@ export function useDashboardTour({ settings }: UseDashboardTourOptions) {
     ]);
 
     return instance;
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i18n.language]);
 
   useEffect(() => {
     tourRef.current = tour;
