@@ -48,7 +48,7 @@ export function InjectActions({ prompt, injectTarget, onInject }: InjectActionsP
   const Icon = injectTarget ? INJECT_ICONS[injectTarget] : Copy;
 
   return (
-    <div className="flex items-center gap-2 border-t px-4 py-3">
+    <div className="flex items-center gap-2 border-t px-4 py-3" data-tour="inject-actions">
       <Button
         onClick={() => (isUnsupported ? handleCopy() : onInject(prompt))}
         disabled={disabled}

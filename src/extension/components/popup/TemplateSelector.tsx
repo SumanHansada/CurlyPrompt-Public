@@ -14,7 +14,7 @@ export function TemplateSelector({ templates, selectedId, onSelect }: TemplateSe
   const options = templates.map((tpl) => ({ value: tpl.id, label: tpl.name }));
 
   return (
-    <div className="px-4 py-3">
+    <div className="px-4 py-3" data-tour="template-selector">
       <label
         htmlFor="template-select"
         className="text-primary mb-1.5 block text-[10px] font-semibold tracking-wider uppercase"

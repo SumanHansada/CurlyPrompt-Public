@@ -28,6 +28,8 @@ export interface AppSettings {
   theme: Theme;
   /** Editor layout: vertical (side-by-side) or horizontal (stacked). */
   editorLayout: EditorLayout;
+  /** Whether the user has completed the onboarding tour. */
+  hasCompletedOnboarding: boolean;
 }
 
 const defaults: AppSettings = {
@@ -39,6 +41,7 @@ const defaults: AppSettings = {
   globalUserVariables: {},
   theme: THEME.DARK,
   editorLayout: EDITOR_LAYOUT.VERTICAL,
+  hasCompletedOnboarding: false,
 };
 
 function useChrome(): boolean {

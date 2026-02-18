@@ -40,6 +40,7 @@ import { EDITOR_LAYOUT, THEME } from "@/lib/constants";
 import { getSettings, saveSettings, SETTINGS_KEY, type AppSettings } from "@/lib/settings";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 import { useAuth } from "@/lib/auth/useAuth";
+import { useDashboardTour } from "@/hooks/use-dashboard-tour";
 import type { Template } from "@/lib/types";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -168,6 +169,7 @@ function App() {
             globalUserVariables: {},
             theme: THEME.DARK,
             editorLayout: EDITOR_LAYOUT.VERTICAL,
+            hasCompletedOnboarding: false,
           },
     );
   }, []);
@@ -195,6 +197,8 @@ function App() {
     chrome.storage.onChanged.addListener(listener);
     return () => chrome.storage.onChanged.removeListener(listener);
   }, []);
+
+  const { startTour } = useDashboardTour({ settings: appSettings });
 
   // Build a tag-name lookup from registry for filtering/search
   const tagNameById = React.useMemo(() => {

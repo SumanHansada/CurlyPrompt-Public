@@ -19,7 +19,8 @@ const messageHandler = (
   }
 
   if (msg.type === "OPEN_DASHBOARD") {
-    const url = chrome.runtime.getURL("dist/extension/index.html");
+    const base = chrome.runtime.getURL("dist/extension/index.html");
+    const url = msg.tour ? `${base}?tour=true` : base;
     chrome.tabs.create({ url });
     return;
   }

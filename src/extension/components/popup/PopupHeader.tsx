@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FileText, Settings } from "lucide-react";
+import { CircleHelp, FileText, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "../shared/Logo";
 import { ThemeToggle } from "../shared/ThemeToggle";
@@ -8,9 +8,10 @@ import { getExtensionVersion } from "@/extension/version";
 interface PopupHeaderProps {
   onOpenTemplates?: () => void;
   onOpenSettings?: () => void;
+  onOpenTour?: () => void;
 }
 
-export function PopupHeader({ onOpenTemplates, onOpenSettings }: PopupHeaderProps) {
+export function PopupHeader({ onOpenTemplates, onOpenSettings, onOpenTour }: PopupHeaderProps) {
   const { t } = useTranslation();
 
   return (
@@ -26,7 +27,10 @@ export function PopupHeader({ onOpenTemplates, onOpenSettings }: PopupHeaderProp
       </div>
       <div className="flex items-center gap-1">
         <ThemeToggle size="sm" />
-        <Button variant="ghost" size="icon-sm" onClick={onOpenTemplates}>
+        <Button variant="ghost" size="icon-sm" onClick={onOpenTour} title={t("popup.takeTour")}>
+          <CircleHelp className="h-4 w-4" />
+        </Button>
+        <Button variant="ghost" size="icon-sm" onClick={onOpenTemplates} data-tour="open-dashboard">
           <FileText className="h-4 w-4" />
         </Button>
         <Button variant="ghost" size="icon-sm" onClick={onOpenSettings}>

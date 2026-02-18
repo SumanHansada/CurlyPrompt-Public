@@ -166,6 +166,7 @@ export function Sidebar({
     <aside
       className={cn("bg-card flex h-screen min-h-0 w-64 shrink-0 flex-col border-r", className)}
       aria-label={t("dashboard.navLabel")}
+      data-tour="sidebar"
     >
       {/* Logo */}
       <a
@@ -193,7 +194,11 @@ export function Sidebar({
           >
             {t("dashboard.library")}
           </div>
-          <nav className="space-y-0.5" aria-labelledby="sidebar-library-heading">
+          <nav
+            className="space-y-0.5"
+            aria-labelledby="sidebar-library-heading"
+            data-tour="sidebar-library"
+          >
             {libraryItems.map((item) => (
               <a
                 key={item.id}
@@ -232,7 +237,11 @@ export function Sidebar({
               <Plus className="h-3 w-3" />
             </Button>
           </div>
-          <nav className="space-y-0.5" aria-labelledby="sidebar-collections-heading">
+          <nav
+            className="space-y-0.5"
+            aria-labelledby="sidebar-collections-heading"
+            data-tour="sidebar-collections"
+          >
             {collections.map((col) => (
               <div
                 key={col.id}
@@ -402,7 +411,7 @@ export function Sidebar({
       </ScrollArea>
 
       {/* Docs & Settings — pinned above sign-in */}
-      <div className="shrink-0 px-3 pt-3 pb-2">
+      <div className="shrink-0 px-3 pt-3 pb-2" data-tour="sidebar-settings">
         <Separator className="my-3" />
         <div
           className="text-muted-foreground mb-1 px-2 text-[10px] font-semibold tracking-wider uppercase"

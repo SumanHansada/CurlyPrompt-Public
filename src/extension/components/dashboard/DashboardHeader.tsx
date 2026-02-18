@@ -43,7 +43,10 @@ export function DashboardHeader({
   );
 
   return (
-    <header className="bg-background flex h-16 shrink-0 items-center gap-4 border-b px-6">
+    <header
+      className="bg-background flex h-16 shrink-0 items-center gap-4 border-b px-6"
+      data-tour="dashboard-header"
+    >
       <SearchBar
         value={searchQuery}
         onChange={onSearchChange}
@@ -85,7 +88,7 @@ export function DashboardHeader({
               <Download className="h-4 w-4" />
             </Button>
             <ThemeToggle />
-            <Button onClick={onCreateNew} className="gap-2">
+            <Button onClick={onCreateNew} className="gap-2" data-tour="create-template">
               <CirclePlus className="h-4 w-4" />
               {t("dashboard.createNew")}
             </Button>

@@ -83,7 +83,7 @@ export function TemplateGrid({
       : t("dashboard.templateLibraryDesc");
 
   return (
-    <div>
+    <div data-tour="template-grid">
       {/* Header */}
       <div className="mb-6 flex items-end justify-between">
         <div>

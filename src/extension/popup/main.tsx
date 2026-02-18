@@ -13,6 +13,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { generatePrompt } from "@/lib/promptGenerator";
 import { useTemplateStore } from "@/lib/useTemplateStore";
 import { PopupHeader } from "../components/popup/PopupHeader";
+import { usePopupTour } from "@/hooks/use-popup-tour";
 import { TemplateSelector } from "../components/popup/TemplateSelector";
 import { SuccessToast } from "../components/popup/SuccessToast";
 import type { InjectTarget } from "../components/popup/InjectActions";
@@ -202,9 +203,20 @@ function PopupApp() {
     }
   }, []);
 
+  const handleOpenTour = React.useCallback(() => {
+    if (chrome?.runtime?.sendMessage) {
+      chrome.runtime.sendMessage({ type: "OPEN_DASHBOARD", tour: true });
+    }
+  }, []);
+
   const handleThemeChange = React.useCallback((theme: "dark" | "light" | "system") => {
     void saveSettings({ theme }).catch(() => {});
   }, []);
+
+  const { startTour: startPopupTour } = usePopupTour({
+    settings,
+    onOpenDashboardTour: handleOpenTour,
+  });
 
   // Wait for settings so theme and locale are applied before first paint (single source of truth).
   if (settings === null) {
@@ -226,7 +238,11 @@ function PopupApp() {
           ref={popupBodyRef}
           className="bg-background text-foreground relative flex h-full min-h-0 w-full max-w-full min-w-[280px] flex-col overflow-hidden"
         >
-          <PopupHeader onOpenTemplates={handleOpenTemplates} onOpenSettings={handleOpenSettings} />
+          <PopupHeader
+            onOpenTemplates={handleOpenTemplates}
+            onOpenSettings={handleOpenSettings}
+            onOpenTour={startPopupTour}
+          />
           <div className="scrollbar-theme min-h-0 flex-1 overflow-y-auto">
             <TemplateSelector
               templates={templates}

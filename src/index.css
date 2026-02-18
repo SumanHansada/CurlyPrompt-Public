@@ -1,3 +1,4 @@
+@import "shepherd.js/dist/css/shepherd.css";
 @import "tailwindcss";
 @config "../tailwind.config.cjs";
 
@@ -137,4 +138,165 @@
   .scrollbar-theme::-webkit-scrollbar-thumb:hover {
     background-color: hsl(var(--muted-foreground) / 0.4);
   }
+}
+
+/* ── Shepherd.js Tour ────────────────────────────────────── */
+
+.shepherd-has-active-tour {
+  overflow: unset !important;
+}
+
+/* Element — override white bg, gray shadow, border-radius */
+.shepherd-element {
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow:
+    0 10px 25px -5px hsl(var(--foreground) / 0.12),
+    0 8px 10px -6px hsl(var(--foreground) / 0.08);
+  max-width: 380px;
+  font-family: inherit;
+}
+
+/* Arrow — override white bg */
+.shepherd-arrow::before {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+}
+.shepherd-element.shepherd-has-title[data-popper-placement^="bottom"] > .shepherd-arrow::before {
+  background: hsl(var(--card));
+}
+
+/* Content — override border-radius (inherited from element) */
+.shepherd-content {
+  border-radius: var(--radius);
+  padding: 0;
+}
+
+/* Header — override gray #e6e6e6 background */
+.shepherd-header {
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  line-height: normal;
+}
+.shepherd-has-title .shepherd-content .shepherd-header {
+  background: none;
+  padding: 0;
+}
+
+/* Title — override black text */
+.shepherd-title {
+  color: hsl(var(--card-foreground));
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Cancel icon — override gray color, large font-size */
+.shepherd-cancel-icon {
+  color: hsl(var(--muted-foreground));
+  font-size: 1.25rem;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  font-weight: 400;
+  transition: color 0.15s;
+}
+.shepherd-cancel-icon:hover,
+.shepherd-has-title .shepherd-content .shepherd-cancel-icon:hover {
+  color: hsl(var(--foreground));
+}
+.shepherd-has-title .shepherd-content .shepherd-cancel-icon {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Text — override black color, large font-size */
+.shepherd-text {
+  padding: 1.25rem 1.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: hsl(var(--card-foreground));
+}
+.shepherd-text p {
+  margin: 0;
+}
+
+/* Footer — override padding, border-radius */
+.shepherd-footer {
+  padding: 0.75rem 1.25rem 1.25rem;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.shepherd-footer .shepherd-button:last-child {
+  margin-right: 0;
+}
+
+/* Buttons — override blue bg, gray secondary */
+.shepherd-button {
+  margin-right: 0;
+  padding: 0.5rem 1rem;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+.tour-btn-primary,
+.tour-btn-primary.shepherd-button {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: none;
+}
+.tour-btn-primary:not(:disabled):hover {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  opacity: 0.9;
+}
+.tour-btn-secondary,
+.tour-btn-secondary.shepherd-button {
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  border: 1px solid hsl(var(--border));
+}
+.tour-btn-secondary:not(:disabled):hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+
+/* Modal overlay (disabled but keep styles minimal) */
+.shepherd-modal-overlay-container {
+  fill: hsl(var(--foreground) / 0.55);
+}
+
+/* Tour step content */
+.tour-step-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: hsl(var(--card-foreground));
+}
+.tour-step-content p {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+}
+.tour-step-content code {
+  background: hsl(var(--muted));
+  color: hsl(var(--variable));
+  padding: 0.125rem 0.375rem;
+  border-radius: calc(var(--radius) - 4px);
+  font-size: 0.8125rem;
+  font-family: monospace;
 }
