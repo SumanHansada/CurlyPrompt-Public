@@ -97,6 +97,7 @@ export function TemplateGrid({
             if (v === LIBRARY_VIEW.GRID || v === LIBRARY_VIEW.LIST) onViewModeChange(v);
           }}
           className="bg-muted/50"
+          size="icon"
         >
           <ToggleGroupItem value={LIBRARY_VIEW.GRID} size="sm">
             <LayoutGrid className="h-4 w-4" />

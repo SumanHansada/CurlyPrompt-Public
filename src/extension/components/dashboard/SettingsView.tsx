@@ -218,6 +218,7 @@ export function SettingsView({
                           if (v) toggleTheme(v as ThemeSelection);
                         }}
                         className="bg-muted/50"
+                        size="default"
                       >
                         <ToggleGroupItem value={THEME.DARK} size="sm" className="gap-1.5 px-3">
                           <Moon className="h-4 w-4" />
@@ -255,6 +256,7 @@ export function SettingsView({
                         handleLibraryViewChange(v);
                     }}
                     className="bg-muted/50"
+                    size="default"
                   >
                     <ToggleGroupItem value={LIBRARY_VIEW.GRID} size="sm" className="gap-1.5 px-3">
                       <LayoutGrid className="h-4 w-4" />

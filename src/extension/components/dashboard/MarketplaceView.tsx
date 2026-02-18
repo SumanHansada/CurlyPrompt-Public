@@ -109,6 +109,7 @@ export function MarketplaceView({
               if (v) setSortMode(v as MarketplaceSort);
             }}
             className="bg-muted/50"
+            size="default"
           >
             {sortButtons.map(({ value, labelKey }) => (
               <ToggleGroupItem key={value} value={value} size="sm" className="px-3">
@@ -123,6 +124,7 @@ export function MarketplaceView({
               if (v === LIBRARY_VIEW.GRID || v === LIBRARY_VIEW.LIST) onViewModeChange(v);
             }}
             className="bg-muted/50"
+            size="icon"
           >
             <ToggleGroupItem value={LIBRARY_VIEW.GRID} size="sm">
               <LayoutGrid className="h-4 w-4" />
