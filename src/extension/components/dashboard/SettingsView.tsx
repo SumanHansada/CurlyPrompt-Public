@@ -93,6 +93,7 @@ export function SettingsView({
         globalUserVariables: {},
         theme: THEME.DARK,
         editorLayout: EDITOR_LAYOUT.VERTICAL,
+        hasCompletedOnboarding: false,
       },
   );
   const [saveStatus, setSaveStatus] = React.useState<"idle" | "saving" | "saved">("idle");
@@ -170,6 +171,7 @@ export function SettingsView({
       globalUserVariables: {},
       theme: THEME.DARK,
       editorLayout: EDITOR_LAYOUT.VERTICAL,
+      hasCompletedOnboarding: false,
     });
     window.location.reload();
   }, []);
