@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { VariableConfig } from "@/lib/types";
@@ -165,20 +165,7 @@ function VariableField({
               {`{{${variable.key}}}`}
             </Badge>
           </div>
-          <ToggleGroup
-            type="single"
-            value={stringValue || "true"}
-            onValueChange={(v) => {
-              if (v) onChange(v === "true");
-            }}
-          >
-            <ToggleGroupItem value="true" size="sm" className="text-xs">
-              {t("common.yes")}
-            </ToggleGroupItem>
-            <ToggleGroupItem value="false" size="sm" className="text-xs">
-              {t("common.no")}
-            </ToggleGroupItem>
-          </ToggleGroup>
+          <Switch checked={value === true || stringValue === "true"} onCheckedChange={onChange} />
         </div>
       );
 
