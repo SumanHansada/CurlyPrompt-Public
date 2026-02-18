@@ -11,13 +11,17 @@ const badgeVariants = cva(
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         destructive: "border-transparent bg-destructive text-destructive-foreground",
         outline: "text-foreground",
-        success: "border-transparent bg-emerald-500/15 text-emerald-500",
-        warning: "border-transparent bg-amber-500/15 text-amber-500",
-        info: "border-transparent bg-blue-500/15 text-blue-500",
-        coding: "border-transparent bg-blue-600/20 text-blue-400",
-        marketing: "border-transparent bg-green-600/20 text-green-400",
-        content: "border-transparent bg-purple-600/20 text-purple-400",
-        security: "border-transparent bg-red-600/20 text-red-400",
+        success: "border-transparent bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+        warning: "border-transparent bg-amber-500/15 text-amber-700 dark:text-amber-400",
+        info: "border-transparent bg-blue-500/15 text-blue-700 dark:text-blue-400",
+        coding:
+          "border-transparent bg-blue-600/15 text-blue-700 dark:bg-blue-600/20 dark:text-blue-400",
+        marketing:
+          "border-transparent bg-green-600/15 text-green-700 dark:bg-green-600/20 dark:text-green-400",
+        content:
+          "border-transparent bg-purple-600/15 text-purple-700 dark:bg-purple-600/20 dark:text-purple-400",
+        security:
+          "border-transparent bg-red-600/15 text-red-700 dark:bg-red-600/20 dark:text-red-400",
       },
     },
     defaultVariants: {
