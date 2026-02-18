@@ -34,6 +34,7 @@
     "proTipTitle": "Pro Tip: Shortcuts",
     "proTipDescription": "Press Cmd + Enter to quickly inject into your last used AI tool.",
     "promptInjected": "Prompt successfully injected!",
+    "takeTour": "Take a tour",
     "injectFailed": "Failed to inject prompt. Try refreshing the page."
   },
   "dashboard": {
@@ -155,6 +156,32 @@
   },
   "theme": {
     "toggle": "Toggle theme"
+  },
+  "tour": {
+    "skip": "Skip",
+    "start": "Start",
+    "next": "Next",
+    "back": "Back",
+    "done": "Done",
+    "continueDashboard": "Continue in Dashboard →",
+    "popupWelcomeTitle": "Welcome to CurlyPrompt!",
+    "popupWelcomeDesc": "This is your quick-access panel. Let's see how it works.",
+    "popupSelectTitle": "Select a Template",
+    "popupSelectDesc": "Pick a prompt template from your library. Variables will appear below for you to fill in.",
+    "popupInjectTitle": "Inject or Copy",
+    "popupInjectDesc": "Inject the generated prompt directly into ChatGPT, Claude, or Gemini — or copy it to clipboard.",
+    "popupDashboardTitle": "Open Dashboard",
+    "popupDashboardDesc": "Click here to open the full dashboard where you can create, edit, and manage all your templates.",
+    "dashLibraryTitle": "Your Library",
+    "dashLibraryDesc": "Browse all templates, favorites, recent, or explore the community marketplace.",
+    "dashCollectionsTitle": "Collections",
+    "dashCollectionsDesc": "Organize templates into collections. Drag and drop any template onto a collection to add it.",
+    "dashCreateTitle": "Create a Template",
+    "dashCreateDesc": "Click here to create your first prompt template. Use <code>{{variables}}</code> for dynamic placeholders.",
+    "dashGridTitle": "Template Library",
+    "dashGridDesc": "All your templates appear here. Click to edit, star to favorite, or drag to a collection.",
+    "dashSettingsTitle": "Docs & Settings",
+    "dashSettingsDesc": "View documentation or customize theme, language, editor layout, global variables, and Google Drive sync."
   },
   "settings": {
     "title": "Settings",

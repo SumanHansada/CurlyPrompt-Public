@@ -34,6 +34,7 @@
     "proTipTitle": "Dica: Atalhos",
     "proTipDescription": "Pressione Cmd + Enter para injetar rapidamente na sua última ferramenta de IA.",
     "promptInjected": "Prompt injetado com sucesso!",
+    "takeTour": "Fazer um tour",
     "injectFailed": "Falha ao injetar o prompt. Tente atualizar a página."
   },
   "dashboard": {
@@ -155,6 +156,32 @@
   },
   "theme": {
     "toggle": "Alternar tema"
+  },
+  "tour": {
+    "skip": "Pular",
+    "start": "Iniciar",
+    "next": "Próximo",
+    "back": "Voltar",
+    "done": "Concluído",
+    "continueDashboard": "Continuar no Dashboard →",
+    "popupWelcomeTitle": "Bem-vindo ao CurlyPrompt!",
+    "popupWelcomeDesc": "Este é o seu painel de acesso rápido. Vamos ver como funciona.",
+    "popupSelectTitle": "Selecionar modelo",
+    "popupSelectDesc": "Escolha um modelo de prompt da sua biblioteca. As variáveis aparecerão abaixo para preencher.",
+    "popupInjectTitle": "Injetar ou copiar",
+    "popupInjectDesc": "Injete o prompt diretamente no ChatGPT, Claude ou Gemini — ou copie para a área de transferência.",
+    "popupDashboardTitle": "Abrir Dashboard",
+    "popupDashboardDesc": "Clique aqui para abrir o dashboard completo onde você pode criar, editar e gerenciar todos os seus modelos.",
+    "dashLibraryTitle": "Sua biblioteca",
+    "dashLibraryDesc": "Navegue por todos os modelos, favoritos, recentes ou explore o mercado da comunidade.",
+    "dashCollectionsTitle": "Coleções",
+    "dashCollectionsDesc": "Organize modelos em coleções. Arraste e solte um modelo sobre uma coleção para adicioná-lo.",
+    "dashCreateTitle": "Criar modelo",
+    "dashCreateDesc": "Clique aqui para criar seu primeiro modelo de prompt. Use <code>{{variables}}</code> como marcadores dinâmicos.",
+    "dashGridTitle": "Biblioteca de modelos",
+    "dashGridDesc": "Todos os seus modelos aparecem aqui. Clique para editar, marque com estrela ou arraste para uma coleção.",
+    "dashSettingsTitle": "Docs e Configurações",
+    "dashSettingsDesc": "Consulte a documentação ou personalize tema, idioma, layout do editor, variáveis globais e sincronização com Google Drive."
   },
   "settings": {
     "title": "Configurações",

@@ -34,6 +34,7 @@
     "proTipTitle": "Tipp: Shortcuts",
     "proTipDescription": "Drücken Sie Cmd + Enter, um schnell in Ihr zuletzt genutztes KI-Tool einzufügen.",
     "promptInjected": "Prompt erfolgreich eingefügt!",
+    "takeTour": "Tour starten",
     "injectFailed": "Prompt konnte nicht eingefügt werden. Versuche die Seite neu zu laden."
   },
   "dashboard": {
@@ -155,6 +156,32 @@
   },
   "theme": {
     "toggle": "Design umschalten"
+  },
+  "tour": {
+    "skip": "Überspringen",
+    "start": "Starten",
+    "next": "Weiter",
+    "back": "Zurück",
+    "done": "Fertig",
+    "continueDashboard": "Weiter im Dashboard →",
+    "popupWelcomeTitle": "Willkommen bei CurlyPrompt!",
+    "popupWelcomeDesc": "Dies ist Ihr Schnellzugriff. Sehen wir uns an, wie es funktioniert.",
+    "popupSelectTitle": "Vorlage auswählen",
+    "popupSelectDesc": "Wählen Sie eine Prompt-Vorlage aus Ihrer Bibliothek. Variablen werden unten angezeigt.",
+    "popupInjectTitle": "Einfügen oder kopieren",
+    "popupInjectDesc": "Fügen Sie den Prompt direkt in ChatGPT, Claude oder Gemini ein — oder kopieren Sie ihn.",
+    "popupDashboardTitle": "Dashboard öffnen",
+    "popupDashboardDesc": "Klicken Sie hier, um das vollständige Dashboard zum Erstellen, Bearbeiten und Verwalten Ihrer Vorlagen zu öffnen.",
+    "dashLibraryTitle": "Ihre Bibliothek",
+    "dashLibraryDesc": "Durchsuchen Sie alle Vorlagen, Favoriten, zuletzt verwendet oder entdecken Sie den Marktplatz.",
+    "dashCollectionsTitle": "Sammlungen",
+    "dashCollectionsDesc": "Organisieren Sie Vorlagen in Sammlungen. Ziehen Sie eine Vorlage per Drag & Drop auf eine Sammlung.",
+    "dashCreateTitle": "Vorlage erstellen",
+    "dashCreateDesc": "Klicken Sie hier, um Ihre erste Prompt-Vorlage zu erstellen. Verwenden Sie <code>{{variables}}</code> für dynamische Platzhalter.",
+    "dashGridTitle": "Vorlagenbibliothek",
+    "dashGridDesc": "Alle Ihre Vorlagen erscheinen hier. Klicken zum Bearbeiten, Stern für Favoriten oder in eine Sammlung ziehen.",
+    "dashSettingsTitle": "Doku & Einstellungen",
+    "dashSettingsDesc": "Dokumentation anzeigen oder Design, Sprache, Editor-Layout, globale Variablen und Google Drive-Sync anpassen."
   },
   "settings": {
     "title": "Einstellungen",

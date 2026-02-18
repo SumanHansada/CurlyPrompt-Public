@@ -34,6 +34,7 @@
     "proTipTitle": "提示：快捷键",
     "proTipDescription": "按 Cmd + Enter 可快速注入到上次使用的 AI 工具。",
     "promptInjected": "提示已成功注入！",
+    "takeTour": "开始导览",
     "injectFailed": "提示注入失败。请尝试刷新页面。"
   },
   "dashboard": {
@@ -154,6 +155,32 @@
     "invalidVariableWarning": "无效的变量名: {{names}}。名称必须以字母开头，且只能包含字母、数字、下划线或连字符。"
   },
   "theme": { "toggle": "切换主题" },
+  "tour": {
+    "skip": "跳过",
+    "start": "开始",
+    "next": "下一步",
+    "back": "上一步",
+    "done": "完成",
+    "continueDashboard": "继续到仪表盘 →",
+    "popupWelcomeTitle": "欢迎使用 CurlyPrompt！",
+    "popupWelcomeDesc": "这是您的快速访问面板。让我们看看它是如何工作的。",
+    "popupSelectTitle": "选择模板",
+    "popupSelectDesc": "从您的库中选择一个提示模板。变量将在下方显示以供填写。",
+    "popupInjectTitle": "注入或复制",
+    "popupInjectDesc": "将生成的提示直接注入 ChatGPT、Claude 或 Gemini，或复制到剪贴板。",
+    "popupDashboardTitle": "打开仪表盘",
+    "popupDashboardDesc": "点击此处打开完整仪表盘，您可以创建、编辑和管理所有模板。",
+    "dashLibraryTitle": "您的库",
+    "dashLibraryDesc": "浏览所有模板、收藏、最近使用的，或探索社区市场。",
+    "dashCollectionsTitle": "合集",
+    "dashCollectionsDesc": "将模板整理到合集中。拖放模板到合集即可添加。",
+    "dashCreateTitle": "创建模板",
+    "dashCreateDesc": "点击此处创建您的第一个提示模板。使用 <code>{{variables}}</code> 作为动态占位符。",
+    "dashGridTitle": "模板库",
+    "dashGridDesc": "您的所有模板都显示在这里。点击编辑、加星收藏或拖到合集中。",
+    "dashSettingsTitle": "文档与设置",
+    "dashSettingsDesc": "查看文档或自定义主题、语言、编辑器布局、全局变量和 Google 云端硬盘同步。"
+  },
   "settings": {
     "title": "设置",
     "general": "常规",

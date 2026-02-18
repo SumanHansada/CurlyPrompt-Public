@@ -34,6 +34,7 @@
     "proTipTitle": "Consejo: Atajos",
     "proTipDescription": "Pulsa Cmd + Enter para inyectar rápidamente en tu última herramienta de IA.",
     "promptInjected": "¡Prompt inyectado correctamente!",
+    "takeTour": "Hacer un recorrido",
     "injectFailed": "Error al inyectar el prompt. Intenta actualizar la página."
   },
   "dashboard": {
@@ -155,6 +156,32 @@
   },
   "theme": {
     "toggle": "Cambiar tema"
+  },
+  "tour": {
+    "skip": "Omitir",
+    "start": "Comenzar",
+    "next": "Siguiente",
+    "back": "Atrás",
+    "done": "Listo",
+    "continueDashboard": "Continuar en el Dashboard →",
+    "popupWelcomeTitle": "¡Bienvenido a CurlyPrompt!",
+    "popupWelcomeDesc": "Este es tu panel de acceso rápido. Veamos cómo funciona.",
+    "popupSelectTitle": "Seleccionar plantilla",
+    "popupSelectDesc": "Elige una plantilla de tu biblioteca. Las variables aparecerán abajo para completar.",
+    "popupInjectTitle": "Inyectar o copiar",
+    "popupInjectDesc": "Inyecta el prompt directamente en ChatGPT, Claude o Gemini, o cópialo al portapapeles.",
+    "popupDashboardTitle": "Abrir Dashboard",
+    "popupDashboardDesc": "Haz clic aquí para abrir el dashboard completo donde puedes crear, editar y gestionar todas tus plantillas.",
+    "dashLibraryTitle": "Tu biblioteca",
+    "dashLibraryDesc": "Explora todas las plantillas, favoritos, recientes o descubre el mercado de la comunidad.",
+    "dashCollectionsTitle": "Colecciones",
+    "dashCollectionsDesc": "Organiza plantillas en colecciones. Arrastra y suelta una plantilla sobre una colección para añadirla.",
+    "dashCreateTitle": "Crear plantilla",
+    "dashCreateDesc": "Haz clic aquí para crear tu primera plantilla. Usa <code>{{variables}}</code> como marcadores dinámicos.",
+    "dashGridTitle": "Biblioteca de plantillas",
+    "dashGridDesc": "Todas tus plantillas aparecen aquí. Haz clic para editar, marca con estrella o arrastra a una colección.",
+    "dashSettingsTitle": "Docs y Ajustes",
+    "dashSettingsDesc": "Consulta la documentación o personaliza tema, idioma, diseño del editor, variables globales y sincronización con Google Drive."
   },
   "settings": {
     "title": "Ajustes",

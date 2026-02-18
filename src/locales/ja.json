@@ -34,6 +34,7 @@
     "proTipTitle": "ヒント: ショートカット",
     "proTipDescription": "Cmd + Enter を押して、最後に使用した AI ツールに素早く挿入できます。",
     "promptInjected": "プロンプトを正常に挿入しました！",
+    "takeTour": "ツアーを開始",
     "injectFailed": "プロンプトの挿入に失敗しました。ページを更新してみてください。"
   },
   "dashboard": {
@@ -155,6 +156,32 @@
   },
   "theme": {
     "toggle": "テーマを切り替え"
+  },
+  "tour": {
+    "skip": "スキップ",
+    "start": "開始",
+    "next": "次へ",
+    "back": "戻る",
+    "done": "完了",
+    "continueDashboard": "ダッシュボードへ続く →",
+    "popupWelcomeTitle": "CurlyPrompt へようこそ！",
+    "popupWelcomeDesc": "これはクイックアクセスパネルです。使い方を見てみましょう。",
+    "popupSelectTitle": "テンプレートを選択",
+    "popupSelectDesc": "ライブラリからプロンプトテンプレートを選んでください。変数が下に表示されます。",
+    "popupInjectTitle": "挿入またはコピー",
+    "popupInjectDesc": "生成したプロンプトを ChatGPT、Claude、Gemini に直接挿入、またはクリップボードにコピーします。",
+    "popupDashboardTitle": "ダッシュボードを開く",
+    "popupDashboardDesc": "ここをクリックして、テンプレートの作成・編集・管理ができるフルダッシュボードを開きます。",
+    "dashLibraryTitle": "ライブラリ",
+    "dashLibraryDesc": "すべてのテンプレート、お気に入り、最近使用したもの、またはコミュニティマーケットプレイスを探索できます。",
+    "dashCollectionsTitle": "コレクション",
+    "dashCollectionsDesc": "テンプレートをコレクションに整理します。テンプレートをドラッグ＆ドロップして追加してください。",
+    "dashCreateTitle": "テンプレートを作成",
+    "dashCreateDesc": "ここをクリックして最初のプロンプトテンプレートを作成します。<code>{{variables}}</code> をプレースホルダーとして使用してください。",
+    "dashGridTitle": "テンプレートライブラリ",
+    "dashGridDesc": "すべてのテンプレートがここに表示されます。クリックで編集、スターでお気に入り、コレクションにドラッグできます。",
+    "dashSettingsTitle": "ドキュメントと設定",
+    "dashSettingsDesc": "ドキュメントを表示、またはテーマ・言語・エディタレイアウト・グローバル変数・Google ドライブ同期をカスタマイズします。"
   },
   "settings": {
     "title": "設定",

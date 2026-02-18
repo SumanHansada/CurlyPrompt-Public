@@ -34,6 +34,7 @@
     "proTipTitle": "Tip: Pintasan",
     "proTipDescription": "Tekan Cmd + Enter untuk cepat menyuntik ke alat AI terakhir Anda.",
     "promptInjected": "Prompt berhasil disuntikkan!",
+    "takeTour": "Mulai tur",
     "injectFailed": "Gagal menyuntikkan prompt. Coba muat ulang halaman."
   },
   "dashboard": {
@@ -155,6 +156,32 @@
   },
   "theme": {
     "toggle": "Alihkan tema"
+  },
+  "tour": {
+    "skip": "Lewati",
+    "start": "Mulai",
+    "next": "Berikutnya",
+    "back": "Kembali",
+    "done": "Selesai",
+    "continueDashboard": "Lanjut ke Dashboard →",
+    "popupWelcomeTitle": "Selamat datang di CurlyPrompt!",
+    "popupWelcomeDesc": "Ini adalah panel akses cepat Anda. Mari lihat cara kerjanya.",
+    "popupSelectTitle": "Pilih Templat",
+    "popupSelectDesc": "Pilih templat prompt dari perpustakaan Anda. Variabel akan muncul di bawah untuk diisi.",
+    "popupInjectTitle": "Suntik atau Salin",
+    "popupInjectDesc": "Suntikkan prompt langsung ke ChatGPT, Claude, atau Gemini — atau salin ke clipboard.",
+    "popupDashboardTitle": "Buka Dashboard",
+    "popupDashboardDesc": "Klik di sini untuk membuka dashboard lengkap tempat Anda membuat, mengedit, dan mengelola semua templat.",
+    "dashLibraryTitle": "Perpustakaan Anda",
+    "dashLibraryDesc": "Jelajahi semua templat, favorit, terbaru, atau temukan pasar komunitas.",
+    "dashCollectionsTitle": "Koleksi",
+    "dashCollectionsDesc": "Atur templat ke dalam koleksi. Seret dan lepas templat ke koleksi untuk menambahkannya.",
+    "dashCreateTitle": "Buat Templat",
+    "dashCreateDesc": "Klik di sini untuk membuat templat prompt pertama Anda. Gunakan <code>{{variables}}</code> sebagai placeholder dinamis.",
+    "dashGridTitle": "Perpustakaan Templat",
+    "dashGridDesc": "Semua templat Anda muncul di sini. Klik untuk mengedit, bintangi untuk favorit, atau seret ke koleksi.",
+    "dashSettingsTitle": "Dokumen & Pengaturan",
+    "dashSettingsDesc": "Lihat dokumentasi atau sesuaikan tema, bahasa, tata letak editor, variabel global, dan sinkronisasi Google Drive."
   },
   "settings": {
     "title": "Pengaturan",

@@ -34,6 +34,7 @@
     "proTipTitle": "팁: 단축키",
     "proTipDescription": "Cmd + Enter를 눌러 마지막으로 사용한 AI 도구에 빠르게 삽입할 수 있습니다.",
     "promptInjected": "프롬프트가 성공적으로 삽입되었습니다!",
+    "takeTour": "투어하기",
     "injectFailed": "프롬프트 삽입에 실패했습니다. 페이지를 새로고침해 보세요."
   },
   "dashboard": {
@@ -155,6 +156,32 @@
   },
   "theme": {
     "toggle": "테마 전환"
+  },
+  "tour": {
+    "skip": "건너뛰기",
+    "start": "시작",
+    "next": "다음",
+    "back": "이전",
+    "done": "완료",
+    "continueDashboard": "대시보드에서 계속 →",
+    "popupWelcomeTitle": "CurlyPrompt에 오신 것을 환영합니다!",
+    "popupWelcomeDesc": "이것은 빠른 액세스 패널입니다. 어떻게 작동하는지 알아봅시다.",
+    "popupSelectTitle": "템플릿 선택",
+    "popupSelectDesc": "라이브러리에서 프롬프트 템플릿을 선택하세요. 변수가 아래에 표시됩니다.",
+    "popupInjectTitle": "삽입 또는 복사",
+    "popupInjectDesc": "생성된 프롬프트를 ChatGPT, Claude 또는 Gemini에 직접 삽입하거나 클립보드에 복사합니다.",
+    "popupDashboardTitle": "대시보드 열기",
+    "popupDashboardDesc": "여기를 클릭하여 모든 템플릿을 만들고 편집하고 관리할 수 있는 전체 대시보드를 엽니다.",
+    "dashLibraryTitle": "내 라이브러리",
+    "dashLibraryDesc": "모든 템플릿, 즐겨찾기, 최근 항목을 찾아보거나 커뮤니티 마켓플레이스를 탐색하세요.",
+    "dashCollectionsTitle": "컬렉션",
+    "dashCollectionsDesc": "템플릿을 컬렉션으로 정리하세요. 템플릿을 컬렉션에 드래그 앤 드롭하여 추가합니다.",
+    "dashCreateTitle": "템플릿 만들기",
+    "dashCreateDesc": "여기를 클릭하여 첫 번째 프롬프트 템플릿을 만드세요. 동적 자리표시자로 <code>{{variables}}</code>를 사용하세요.",
+    "dashGridTitle": "템플릿 라이브러리",
+    "dashGridDesc": "모든 템플릿이 여기에 표시됩니다. 클릭하여 편집, 별표로 즐겨찾기, 컬렉션으로 드래그하세요.",
+    "dashSettingsTitle": "문서 및 설정",
+    "dashSettingsDesc": "문서를 보거나 테마, 언어, 편집기 레이아웃, 전역 변수, Google 드라이브 동기화를 사용자 지정합니다."
   },
   "settings": {
     "title": "설정",
