@@ -18,6 +18,7 @@ describe("settings (localStorage fallback)", () => {
       expect(settings.globalUserVariables).toEqual({});
       expect(settings.theme).toBe(THEME.DARK);
       expect(settings.editorLayout).toBe(EDITOR_LAYOUT.VERTICAL);
+      expect(settings.hasCompletedOnboarding).toBe(false);
     });
 
     it("reads persisted settings from localStorage", async () => {
@@ -100,6 +101,18 @@ describe("settings (localStorage fallback)", () => {
       const settings = await getSettings();
       expect(settings.theme).toBe(THEME.DARK);
       expect(settings.libraryView).toBe(LIBRARY_VIEW.LIST);
+    });
+
+    it("persists hasCompletedOnboarding", async () => {
+      await saveSettings({ hasCompletedOnboarding: true });
+      const settings = await getSettings();
+      expect(settings.hasCompletedOnboarding).toBe(true);
+    });
+
+    it("defaults hasCompletedOnboarding to false for legacy data", async () => {
+      window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ theme: THEME.DARK }));
+      const settings = await getSettings();
+      expect(settings.hasCompletedOnboarding).toBe(false);
     });
   });
 });
