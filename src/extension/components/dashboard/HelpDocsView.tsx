@@ -1,5 +1,5 @@
 import React from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import {
   BookOpen,
   Braces,
@@ -34,6 +34,17 @@ function DocSection({
   );
 }
 
+const B = (props: { children?: React.ReactNode }) => (
+  <strong className="text-foreground">{props.children}</strong>
+);
+const C = (props: { children?: React.ReactNode }) => (
+  <code className="bg-muted rounded px-1.5 py-0.5">{props.children}</code>
+);
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="text-foreground font-medium">{children}</p>;
+}
+
 const SYSTEM_VARIABLES = [
   "current_date",
   "current_day",
@@ -44,8 +55,11 @@ const SYSTEM_VARIABLES = [
   "platform",
 ];
 
+const transComponents = { b: <B />, c: <C /> };
+
 export function HelpDocsView() {
   const { t } = useTranslation();
+  const d = (key: string) => t(`docs.${key}`);
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
@@ -58,57 +72,55 @@ export function HelpDocsView() {
         <div className="scrollbar-theme flex-1 overflow-y-auto p-6">
           <div className="mx-auto max-w-3xl space-y-6">
             {/* Getting Started */}
-            <DocSection icon={BookOpen} title="Getting Started">
+            <DocSection icon={BookOpen} title={d("gettingStartedTitle")}>
               <p>
-                CurlyPrompt is a Chrome extension that lets you build reusable prompt templates with{" "}
-                <code className="bg-muted rounded px-1.5 py-0.5">{"{{variable}}"}</code>{" "}
-                placeholders and inject them directly into AI tools like ChatGPT, Claude, and
-                Gemini.
+                <Trans
+                  i18nKey="docs.gettingStartedP1"
+                  components={transComponents}
+                  values={{ syntax: "{{variable}}" }}
+                />
               </p>
               <p>
-                Use the <strong className="text-foreground">popup side panel</strong> for quick
-                template selection and injection, or open the full{" "}
-                <strong className="text-foreground">dashboard</strong> to manage your template
-                library, collections, and settings.
+                <Trans i18nKey="docs.gettingStartedP2" components={transComponents} />
               </p>
-              <p className="text-foreground font-medium">Basic workflow:</p>
+              <Label>{d("gettingStartedWorkflow")}</Label>
               <ol className="list-inside list-decimal space-y-1 pl-1">
-                <li>Create a template with variable placeholders</li>
-                <li>Fill in the variables when you need to use it</li>
-                <li>Inject the generated prompt into your AI tool or copy to clipboard</li>
+                <li>{d("gettingStartedStep1")}</li>
+                <li>{d("gettingStartedStep2")}</li>
+                <li>{d("gettingStartedStep3")}</li>
               </ol>
             </DocSection>
 
             {/* Templates & Variables */}
-            <DocSection icon={Braces} title="Templates & Variables">
+            <DocSection icon={Braces} title={d("templatesVarsTitle")}>
               <p>
-                Wrap any word in double curly braces to create a variable:{" "}
-                <code className="bg-muted rounded px-1.5 py-0.5">{"{{variable_name}}"}</code>.
-                Variables are auto-detected and can be configured with types, labels, and default
-                values.
+                <Trans
+                  i18nKey="docs.templatesVarsDesc"
+                  components={transComponents}
+                  values={{ syntax: "{{variable_name}}" }}
+                />
               </p>
 
-              <p className="text-foreground font-medium">Variable types:</p>
+              <Label>{d("varTypesTitle")}</Label>
               <ul className="list-inside list-disc space-y-1 pl-1">
                 <li>
-                  <strong className="text-foreground">Text</strong> — single-line text input
+                  <B>{d("varTypeText")}</B> — {d("varTypeTextDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Text Area</strong> — multi-line text input
+                  <B>{d("varTypeTextArea")}</B> — {d("varTypeTextAreaDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Dropdown Select</strong> — choose from
-                  predefined options
+                  <B>{d("varTypeDropdown")}</B> — {d("varTypeDropdownDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Number</strong> — numeric slider (100–2,000)
+                  <B>{d("varTypeNumber")}</B> — {d("varTypeNumberDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Boolean</strong> — yes / no toggle
+                  <B>{d("varTypeBoolean")}</B> — {d("varTypeBooleanDesc")}
                 </li>
               </ul>
 
-              <p className="text-foreground font-medium">System variables (auto-resolved):</p>
+              <Label>{d("systemVarsTitle")}</Label>
               <div className="flex flex-wrap gap-1.5">
                 {SYSTEM_VARIABLES.map((v) => (
                   <code key={v} className="bg-muted rounded px-1.5 py-0.5 text-xs">
@@ -117,241 +129,203 @@ export function HelpDocsView() {
                 ))}
               </div>
 
-              <p className="text-foreground font-medium">Global user variables:</p>
+              <Label>{d("globalVarsTitle")}</Label>
               <p>
-                Define variables once in{" "}
-                <strong className="text-foreground">Settings → Global User Variables</strong> and
-                they are auto-filled across all templates. Useful for values like{" "}
-                <code className="bg-muted rounded px-1.5 py-0.5">{"{{company_name}}"}</code>,{" "}
-                <code className="bg-muted rounded px-1.5 py-0.5">{"{{brand_voice}}"}</code>, or{" "}
-                <code className="bg-muted rounded px-1.5 py-0.5">{"{{default_tone}}"}</code>.
+                <Trans
+                  i18nKey="docs.globalVarsDesc"
+                  components={transComponents}
+                  values={{
+                    v1: "{{company_name}}",
+                    v2: "{{brand_voice}}",
+                    v3: "{{default_tone}}",
+                  }}
+                />
               </p>
 
-              <p className="text-foreground font-medium">Conditionals:</p>
-              <p>Use conditional blocks to include or exclude sections based on variable values:</p>
+              <Label>{d("conditionalsTitle")}</Label>
+              <p>{d("conditionalsDesc")}</p>
               <code className="bg-muted block rounded p-3 text-xs leading-relaxed">
                 {"{{#if variable}}"}
                 <br />
-                {"  Content shown when variable has a value"}
+                {"  "}
+                {d("conditionalsShown")}
                 <br />
                 {"{{else}}"}
                 <br />
-                {"  Fallback content"}
+                {"  "}
+                {d("conditionalsFallback")}
                 <br />
                 {"{{/if}}"}
               </code>
 
-              <p className="text-foreground font-medium">Resolution order:</p>
-              <p>
-                When a template is rendered, values are resolved in this order: user input → default
-                values → global user variables → system variables.
-              </p>
+              <Label>{d("resolutionTitle")}</Label>
+              <p>{d("resolutionDesc")}</p>
             </DocSection>
 
             {/* Template Editor */}
-            <DocSection icon={PenLine} title="Template Editor">
-              <p>
-                The full-featured editor lets you create and configure prompt templates with a live
-                preview.
-              </p>
+            <DocSection icon={PenLine} title={d("editorTitle")}>
+              <p>{d("editorDesc")}</p>
               <ul className="list-inside list-disc space-y-1.5 pl-1">
                 <li>
-                  <strong className="text-foreground">Variable auto-detection</strong> — variables
-                  are detected as you type using the{" "}
-                  <code className="bg-muted rounded px-1.5 py-0.5">{"{{var}}"}</code> syntax
+                  <B>{d("editorAutoDetect")}</B> —{" "}
+                  <Trans
+                    i18nKey="docs.editorAutoDetectDesc"
+                    components={transComponents}
+                    values={{ syntax: "{{var}}" }}
+                  />
                 </li>
                 <li>
-                  <strong className="text-foreground">Variable configuration</strong> — set the
-                  type, display label, default value, and options for each detected variable
+                  <B>{d("editorVarConfig")}</B> — {d("editorVarConfigDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Toolbar</strong> — insert variables, add
-                  if/else conditional blocks, apply bold/italic/underline formatting, and view word
-                  and character counts
+                  <B>{d("editorToolbar")}</B> — {d("editorToolbarDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Tags</strong> — assign tags to organize and
-                  categorize templates across your workspace
+                  <B>{d("editorTags")}</B> — {d("editorTagsDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Live preview</strong> — see the rendered
-                  prompt update in real time as you edit variables and template text
+                  <B>{d("editorLivePreview")}</B> — {d("editorLivePreviewDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Multi-prompt generation</strong> — for
-                  select-type variables with multiple options, generate one prompt variant per
-                  option and preview or copy each variant individually
+                  <B>{d("editorMultiPrompt")}</B> — {d("editorMultiPromptDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Version history</strong> — browse and restore
-                  up to 20 previous versions of each template
+                  <B>{d("editorVersionHistory")}</B> — {d("editorVersionHistoryDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Editor layout</strong> — toggle between
-                  vertical (stacked) and horizontal (side-by-side) layouts
+                  <B>{d("editorLayout")}</B> — {d("editorLayoutDesc")}
                 </li>
               </ul>
             </DocSection>
 
             {/* Popup (Side Panel) */}
-            <DocSection icon={PanelRight} title="Popup (Side Panel)">
-              <p>
-                Click the CurlyPrompt extension icon to open the side panel for quick access to your
-                templates.
-              </p>
+            <DocSection icon={PanelRight} title={d("popupTitle")}>
+              <p>{d("popupDesc")}</p>
               <ul className="list-inside list-disc space-y-1.5 pl-1">
                 <li>
-                  <strong className="text-foreground">Template selector</strong> — search and select
-                  from your full template library
+                  <B>{d("popupSelector")}</B> — {d("popupSelectorDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Variable form</strong> — fill in values for
-                  all detected variables with type-aware inputs (text, textarea, select, number,
-                  boolean)
+                  <B>{d("popupVarForm")}</B> — {d("popupVarFormDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Live preview</strong> — see the generated
-                  prompt in a resizable preview panel
+                  <B>{d("popupLivePreview")}</B> — {d("popupLivePreviewDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Inject</strong> — send the prompt directly
-                  into the active ChatGPT, Claude, or Gemini tab with one click
+                  <B>{d("popupInject")}</B> — {d("popupInjectDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Copy</strong> — copy the prompt to your
-                  clipboard when no supported AI tool is open
+                  <B>{d("popupCopy")}</B> — {d("popupCopyDesc")}
                 </li>
               </ul>
             </DocSection>
 
             {/* Library & Collections */}
-            <DocSection icon={Library} title="Library & Collections">
-              <p>
-                The dashboard provides a full template library with powerful organization tools.
-              </p>
+            <DocSection icon={Library} title={d("libraryTitle")}>
+              <p>{d("libraryDesc")}</p>
               <ul className="list-inside list-disc space-y-1.5 pl-1">
                 <li>
-                  <strong className="text-foreground">Grid & List views</strong> — toggle between
-                  visual grid cards and a compact list layout
+                  <B>{d("libraryGridList")}</B> — {d("libraryGridListDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Search</strong> — find templates by name,
-                  description, tags, or content (
+                  <B>{d("librarySearch")}</B> — {d("librarySearchDesc")} (
                   <kbd className="bg-muted rounded px-1.5 py-0.5 text-xs">⌘ K</kbd>)
                 </li>
                 <li>
-                  <strong className="text-foreground">Favorites</strong> — star templates for quick
-                  access from the sidebar
+                  <B>{d("libraryFavorites")}</B> — {d("libraryFavoritesDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Recent</strong> — view templates sorted by
-                  most recently updated
+                  <B>{d("libraryRecent")}</B> — {d("libraryRecentDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Collections</strong> — group templates into
-                  custom collections for better organization
+                  <B>{d("libraryCollections")}</B> — {d("libraryCollectionsDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Tags</strong> — categorize templates and
-                  filter by tag across your workspace
+                  <B>{d("libraryTags")}</B> — {d("libraryTagsDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Drag & drop</strong> — drag template cards
-                  onto collections in the sidebar to add them
+                  <B>{d("libraryDragDrop")}</B> — {d("libraryDragDropDesc")}
                 </li>
               </ul>
             </DocSection>
 
             {/* AI Tool Injection */}
-            <DocSection icon={Zap} title="AI Tool Injection">
-              <p>
-                CurlyPrompt can inject prompts directly into the text input of supported AI tools.
-              </p>
-              <p className="text-foreground font-medium">Supported tools:</p>
+            <DocSection icon={Zap} title={d("injectionTitle")}>
+              <p>{d("injectionDesc")}</p>
+              <Label>{d("injectionSupportedTitle")}</Label>
               <ul className="list-inside list-disc space-y-1 pl-1">
                 <li>
-                  <strong className="text-foreground">ChatGPT</strong> — chatgpt.com and
-                  chat.openai.com
+                  <B>{d("injectionChatGPT")}</B> — {d("injectionChatGPTDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Claude</strong> — claude.ai
+                  <B>{d("injectionClaude")}</B> — {d("injectionClaudeDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Gemini</strong> — gemini.google.com
+                  <B>{d("injectionGemini")}</B> — {d("injectionGeminiDesc")}
                 </li>
               </ul>
-              <p>
-                The extension automatically detects which AI tool is in the active tab and shows the
-                appropriate inject button. When no supported tool is detected, the primary action
-                switches to copy to clipboard.
-              </p>
+              <p>{d("injectionDetection")}</p>
             </DocSection>
 
             {/* Import & Export */}
-            <DocSection icon={ArrowDownUp} title="Import & Export">
-              <p>Move templates between browsers or share them with others using JSON files.</p>
+            <DocSection icon={ArrowDownUp} title={d("importExportTitle")}>
+              <p>{d("importExportDesc")}</p>
               <ul className="list-inside list-disc space-y-1.5 pl-1">
                 <li>
-                  <strong className="text-foreground">Export all</strong> — download your entire
-                  library (templates, tags, and global variables) as a single JSON file
+                  <B>{d("exportAll")}</B> — {d("exportAllDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Export single</strong> — export an individual
-                  template from the editor or from a library card
+                  <B>{d("exportSingle")}</B> — {d("exportSingleDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Import</strong> — import templates from a JSON
-                  file with automatic tag merging and duplicate handling
+                  <B>{d("importTemplates")}</B> — {d("importTemplatesDesc")}
                 </li>
               </ul>
             </DocSection>
 
             {/* Settings Overview */}
-            <DocSection icon={Settings2} title="Settings Overview">
-              <p>Access settings from the sidebar to configure your workspace.</p>
+            <DocSection icon={Settings2} title={d("settingsTitle")}>
+              <p>{d("settingsDesc")}</p>
               <ul className="list-inside list-disc space-y-1.5 pl-1">
                 <li>
-                  <strong className="text-foreground">Theme</strong> — Dark, Light, or System
-                  (follows your device preference)
+                  <B>{d("settingsTheme")}</B> — {d("settingsThemeDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Library View</strong> — set the default layout
-                  to Grid or List
+                  <B>{d("settingsLibraryView")}</B> — {d("settingsLibraryViewDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Localization</strong> — choose from 10+
-                  supported languages
+                  <B>{d("settingsLocalization")}</B> — {d("settingsLocalizationDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Global User Variables</strong> — define
-                  key-value pairs available across all templates
+                  <B>{d("settingsGlobalVars")}</B> — {d("settingsGlobalVarsDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Google Drive Sync</strong> — connect Google
-                  Drive to auto-backup your templates to the cloud
+                  <B>{d("settingsGoogleDrive")}</B> — {d("settingsGoogleDriveDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Browser Local Storage</strong> — toggle
-                  offline storage for your templates
+                  <B>{d("settingsLocalStorage")}</B> — {d("settingsLocalStorageDesc")}
                 </li>
                 <li>
-                  <strong className="text-foreground">Export & Clear</strong> — export all templates
-                  as JSON or clear all local data
+                  <B>{d("settingsExportClear")}</B> — {d("settingsExportClearDesc")}
                 </li>
               </ul>
             </DocSection>
 
             {/* Keyboard Shortcuts */}
-            <DocSection icon={Keyboard} title="Keyboard Shortcuts">
+            <DocSection icon={Keyboard} title={d("shortcutsTitle")}>
               <div className="border-input overflow-hidden rounded-lg border">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-input bg-muted/30 border-b">
                       <th className="text-foreground px-4 py-2.5 text-left font-medium">
-                        Shortcut
+                        {d("shortcutsColShortcut")}
                       </th>
-                      <th className="text-foreground px-4 py-2.5 text-left font-medium">Context</th>
-                      <th className="text-foreground px-4 py-2.5 text-left font-medium">Action</th>
+                      <th className="text-foreground px-4 py-2.5 text-left font-medium">
+                        {d("shortcutsColContext")}
+                      </th>
+                      <th className="text-foreground px-4 py-2.5 text-left font-medium">
+                        {d("shortcutsColAction")}
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-input divide-y">
@@ -359,29 +333,29 @@ export function HelpDocsView() {
                       <td className="px-4 py-2.5">
                         <kbd className="bg-muted rounded px-1.5 py-0.5 text-xs">⌘ / Ctrl + K</kbd>
                       </td>
-                      <td className="px-4 py-2.5">Dashboard</td>
-                      <td className="px-4 py-2.5">Focus search bar</td>
+                      <td className="px-4 py-2.5">{d("shortcutsContextDashboard")}</td>
+                      <td className="px-4 py-2.5">{d("shortcutFocusSearch")}</td>
                     </tr>
                     <tr>
                       <td className="px-4 py-2.5">
                         <kbd className="bg-muted rounded px-1.5 py-0.5 text-xs">⌘ / Ctrl + E</kbd>
                       </td>
-                      <td className="px-4 py-2.5">Dashboard</td>
-                      <td className="px-4 py-2.5">Create new template</td>
+                      <td className="px-4 py-2.5">{d("shortcutsContextDashboard")}</td>
+                      <td className="px-4 py-2.5">{d("shortcutCreateTemplate")}</td>
                     </tr>
                     <tr>
                       <td className="px-4 py-2.5">
                         <kbd className="bg-muted rounded px-1.5 py-0.5 text-xs">⌘ / Ctrl + S</kbd>
                       </td>
-                      <td className="px-4 py-2.5">Editor</td>
-                      <td className="px-4 py-2.5">Save template</td>
+                      <td className="px-4 py-2.5">{d("shortcutsContextEditor")}</td>
+                      <td className="px-4 py-2.5">{d("shortcutSaveTemplate")}</td>
                     </tr>
                     <tr>
                       <td className="px-4 py-2.5">
                         <kbd className="bg-muted rounded px-1.5 py-0.5 text-xs">Escape</kbd>
                       </td>
-                      <td className="px-4 py-2.5">Editor</td>
-                      <td className="px-4 py-2.5">Cancel and return to dashboard</td>
+                      <td className="px-4 py-2.5">{d("shortcutsContextEditor")}</td>
+                      <td className="px-4 py-2.5">{d("shortcutCancel")}</td>
                     </tr>
                   </tbody>
                 </table>
