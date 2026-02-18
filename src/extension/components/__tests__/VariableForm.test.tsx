@@ -82,12 +82,11 @@ describe("VariableForm", () => {
     expect(screen.getByText("Select tone...")).toBeInTheDocument();
   });
 
-  it("renders boolean toggle for boolean variable", () => {
+  it("renders boolean switch for boolean variable", () => {
     const onChange = vi.fn();
     render(<VariableForm variables={[boolVar]} values={{}} onChange={onChange} />);
     expect(screen.getByText("Include Examples")).toBeInTheDocument();
-    expect(screen.getByText("Yes")).toBeInTheDocument();
-    expect(screen.getByText("No")).toBeInTheDocument();
+    expect(screen.getByRole("switch")).toBeInTheDocument();
   });
 
   it("renders number slider for number variable", () => {
