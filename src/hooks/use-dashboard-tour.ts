@@ -22,7 +22,7 @@ interface UseDashboardTourOptions {
 }
 
 export function useDashboardTour({ settings }: UseDashboardTourOptions) {
-  const tourRef = useRef<Shepherd.Tour | null>(null);
+  const tourRef = useRef<InstanceType<typeof Shepherd.Tour> | null>(null);
 
   const tour = useMemo(() => {
     const instance = new Shepherd.Tour({
