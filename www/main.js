@@ -440,4 +440,51 @@ window.addEventListener('scroll', () => {
     });
 });
 
+// --- Mobile Detection: intercept install link clicks ---
+(function () {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || (navigator.maxTouchPoints > 0 && window.innerWidth < 768);
+
+    if (!isMobile) return;
+
+    let overlay = null;
+
+    function showBanner(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (overlay) return;
+
+        overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;background:rgba(5,5,5,0.96);backdrop-filter:blur(20px);';
+        overlay.innerHTML = `
+            <div style="width:64px;height:64px;margin-bottom:1.5rem;border-radius:16px;background:rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;color:#ececec;">Desktop Only</h2>
+            <p style="color:#a1a1aa;font-size:1rem;line-height:1.6;max-width:20rem;margin-bottom:2rem;">
+                CurlyPrompt is a Chrome desktop extension and isn't available on mobile browsers. Please visit this page on a desktop computer to install it.
+            </p>
+            <button id="mobile-dismiss" style="color:#a1a1aa;font-size:0.875rem;background:none;border:none;cursor:pointer;">👀 Continue browsing anyway</button>
+        `;
+
+        overlay.addEventListener('click', function (ev) { ev.stopPropagation(); });
+
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+
+        overlay.querySelector('#mobile-dismiss').addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            overlay.remove();
+            overlay = null;
+            document.body.style.overflow = '';
+        });
+    }
+
+    document.querySelectorAll('a[href*="chromewebstore.google.com"]').forEach(link => {
+        link.removeAttribute('target');
+        link.addEventListener('click', showBanner, true);
+    });
+})();
+
 console.log('🚀 CurlyPrompt - Dynamic prompts loaded!');
