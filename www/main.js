@@ -464,7 +464,7 @@ window.addEventListener('scroll', () => {
             <p style="color:#a1a1aa;font-size:1rem;line-height:1.6;max-width:20rem;margin-bottom:2rem;">
                 CurlyPrompt is a Chrome desktop extension and isn't available on mobile browsers. Please visit this page on a desktop computer to install it.
             </p>
-            <button id="mobile-dismiss" style="color:#a1a1aa;font-size:0.875rem;background:none;border:none;cursor:pointer;">👀 Continue browsing anyway</button>
+            <a href="https://chromewebstore.google.com/detail/curlyprompt/pckncjhadljfmnanehgihmdgdkfeiacg" target="_blank" rel="noopener noreferrer" style="color:#a1a1aa;font-size:0.875rem;cursor:pointer;text-decoration:none;">👀 Continue browsing anyway →</a>
         `;
 
         overlay.addEventListener('click', function (ev) { ev.stopPropagation(); });
@@ -472,8 +472,7 @@ window.addEventListener('scroll', () => {
         document.body.appendChild(overlay);
         document.body.style.overflow = 'hidden';
 
-        overlay.querySelector('#mobile-dismiss').addEventListener('click', function (ev) {
-            ev.preventDefault();
+        overlay.querySelector('a').addEventListener('click', function (ev) {
             ev.stopPropagation();
             overlay.remove();
             overlay = null;
@@ -484,6 +483,56 @@ window.addEventListener('scroll', () => {
     document.querySelectorAll('a[href*="chromewebstore.google.com"]').forEach(link => {
         link.removeAttribute('target');
         link.addEventListener('click', showBanner, true);
+    });
+})();
+
+// --- Watch Demo Popup ---
+(function () {
+    const btn = document.getElementById('watch-demo-btn');
+    if (!btn) return;
+
+    btn.addEventListener('click', function () {
+        const backdrop = document.createElement('div');
+        backdrop.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);';
+
+        backdrop.innerHTML = `
+            <div style="background:#111;border:1px solid rgba(255,255,255,0.1);border-radius:1.25rem;max-width:36rem;width:100%;padding:2.5rem 1rem 1rem 1rem;text-align:center;position:relative;box-shadow:0 25px 60px rgba(0,0,0,0.5);">
+                <button id="demo-close" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:#666;cursor:pointer;font-size:1.25rem;line-height:1;">&#x2715;</button>
+                <h3 style="color:#ececec;font-size:1.5rem;font-weight:700;margin-bottom:1rem;">🎬 🎬 Demo Video 🎬 🎬 <br>Coming Soon!</h3>
+                <p style="color:#a1a1aa;font-size:1rem;line-height:1.7;margin-bottom:0.5rem;">
+                    CurlyPrompt is live and fully functional.<br>
+                    We're just missing the cinematic trailer. 🎥
+                </p>
+                <p style="color:#fbbf24;font-size:0.95rem;font-style:italic;margin-bottom:0.75rem;">
+                    "Ship first. Record later." — Probably me 😄
+                </p>
+                <p style="color:#a1a1aa;font-size:0.9rem;line-height:1.6;margin-bottom:1.75rem;">
+                    If you're a video editor 🧙‍♂️ who can do it justice —<br>
+                    ☕ coffee's on me for the official demo.
+                </p>
+                <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem;">
+                    <p style="color:#94a3b8;font-size:0.8125rem;margin-bottom:0.75rem;">📌 Don't forget to pin the extension for the best experience!</p>
+                    <img src="images/pin-curly-prompt.png" alt="Pin CurlyPrompt to toolbar" style="border-radius:0.625rem;border:1px solid rgba(255,255,255,0.1);max-width:100%;"/>
+                </div>
+                <a href="https://chromewebstore.google.com/detail/curlyprompt/pckncjhadljfmnanehgihmdgdkfeiacg" target="_blank" rel="noopener noreferrer"
+                    style="display:inline-flex;align-items:center;gap:0.5rem;background:#3b82f6;color:#fff;padding:0.75rem 1.5rem;border-radius:0.75rem;font-weight:600;font-size:0.9375rem;text-decoration:none;transition:background 0.2s;">
+                    🚀 Try it yourself
+                </a>
+            </div>
+        `;
+
+        document.body.appendChild(backdrop);
+        document.body.style.overflow = 'hidden';
+
+        function close() {
+            backdrop.remove();
+            document.body.style.overflow = '';
+        }
+
+        backdrop.querySelector('#demo-close').addEventListener('click', close);
+        backdrop.addEventListener('click', function (e) {
+            if (e.target === backdrop) close();
+        });
     });
 })();
 
