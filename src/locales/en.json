@@ -310,7 +310,11 @@
     "dashGridTitle": "Template Library",
     "dashGridDesc": "All your templates appear here. Click to edit, star to favorite, or drag to a collection.",
     "dashSettingsTitle": "Docs & Settings",
-    "dashSettingsDesc": "View documentation or customize theme, language, editor layout, global variables, and Google Drive sync."
+    "dashSettingsDesc": "View documentation or customize theme, language, editor layout, global variables, and Google Drive sync.",
+    "popupPinTitle": "📌 Pin CurlyPrompt",
+    "popupPinDesc": "Pin the extension to your toolbar for quick access. Click the puzzle icon in Chrome and pin CurlyPrompt.",
+    "dashPinTitle": "📌 Don't Forget to Pin!",
+    "dashPinDesc": "Pin CurlyPrompt to your Chrome toolbar so it's always one click away. Look for the puzzle icon at the top-right of your browser."
   },
   "settings": {
     "title": "Settings",

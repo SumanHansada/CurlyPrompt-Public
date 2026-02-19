@@ -5,6 +5,12 @@ import { saveSettings, type AppSettings } from "@/lib/settings";
 
 const t = (key: string) => i18n.t(`tour.${key}`);
 
+function pinImageSrc(): string {
+  return typeof chrome !== "undefined" && chrome.runtime?.getURL
+    ? chrome.runtime.getURL("images/pin-curly-prompt.png")
+    : "images/pin-curly-prompt.png";
+}
+
 interface UsePopupTourOptions {
   settings: AppSettings | null;
   onOpenDashboardTour: () => void;
@@ -34,6 +40,18 @@ export function usePopupTour({ settings, onOpenDashboardTour }: UsePopupTourOpti
         buttons: [
           { text: t("skip"), action: instance.cancel, classes: "tour-btn-secondary" },
           { text: t("start"), action: instance.next, classes: "tour-btn-primary" },
+        ],
+      },
+      {
+        id: "popup-pin",
+        text: `<div class="tour-step-content">
+          <h3>${t("popupPinTitle")}</h3>
+          <p>${t("popupPinDesc")}</p>
+          <img src="${pinImageSrc()}" alt="Pin CurlyPrompt" style="margin-top:0.75rem;border-radius:0.75rem;border:1px solid rgba(0,0,0,0.1);max-width:100%;" />
+        </div>`,
+        buttons: [
+          { text: t("back"), action: instance.back, classes: "tour-btn-secondary" },
+          { text: t("next"), action: instance.next, classes: "tour-btn-primary" },
         ],
       },
       {

@@ -300,7 +300,11 @@
     "dashGridTitle": "模板库",
     "dashGridDesc": "您的所有模板都显示在这里。点击编辑、加星收藏或拖到合集中。",
     "dashSettingsTitle": "文档与设置",
-    "dashSettingsDesc": "查看文档或自定义主题、语言、编辑器布局、全局变量和 Google 云端硬盘同步。"
+    "dashSettingsDesc": "查看文档或自定义主题、语言、编辑器布局、全局变量和 Google 云端硬盘同步。",
+    "popupPinTitle": "📌 固定 CurlyPrompt",
+    "popupPinDesc": "将扩展程序固定到工具栏以便快速访问。点击 Chrome 中的拼图图标，然后固定 CurlyPrompt。",
+    "dashPinTitle": "📌 别忘了固定！",
+    "dashPinDesc": "将 CurlyPrompt 固定到 Chrome 工具栏，这样只需一键即可访问。在浏览器右上角找到拼图图标。"
   },
   "settings": {
     "title": "设置",

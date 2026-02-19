@@ -310,7 +310,11 @@
     "dashGridTitle": "Vorlagenbibliothek",
     "dashGridDesc": "Alle Ihre Vorlagen erscheinen hier. Klicken zum Bearbeiten, Stern für Favoriten oder in eine Sammlung ziehen.",
     "dashSettingsTitle": "Doku & Einstellungen",
-    "dashSettingsDesc": "Dokumentation anzeigen oder Design, Sprache, Editor-Layout, globale Variablen und Google Drive-Sync anpassen."
+    "dashSettingsDesc": "Dokumentation anzeigen oder Design, Sprache, Editor-Layout, globale Variablen und Google Drive-Sync anpassen.",
+    "popupPinTitle": "📌 CurlyPrompt anpinnen",
+    "popupPinDesc": "Pinne die Erweiterung an deine Symbolleiste für schnellen Zugriff. Klicke auf das Puzzle-Symbol in Chrome und pinne CurlyPrompt an.",
+    "dashPinTitle": "📌 Nicht vergessen: Anpinnen!",
+    "dashPinDesc": "Pinne CurlyPrompt an deine Chrome-Symbolleiste, damit es immer nur einen Klick entfernt ist. Suche das Puzzle-Symbol oben rechts in deinem Browser."
   },
   "settings": {
     "title": "Einstellungen",

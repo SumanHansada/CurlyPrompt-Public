@@ -302,7 +302,11 @@
     "dashGridTitle": "テンプレートライブラリ",
     "dashGridDesc": "すべてのテンプレートがここに表示されます。クリックで編集、スターでお気に入り、コレクションにドラッグできます。",
     "dashSettingsTitle": "ドキュメントと設定",
-    "dashSettingsDesc": "ドキュメントを表示、またはテーマ・言語・エディタレイアウト・グローバル変数・Google ドライブ同期をカスタマイズします。"
+    "dashSettingsDesc": "ドキュメントを表示、またはテーマ・言語・エディタレイアウト・グローバル変数・Google ドライブ同期をカスタマイズします。",
+    "popupPinTitle": "📌 CurlyPromptをピン留め",
+    "popupPinDesc": "素早くアクセスできるよう、拡張機能をツールバーにピン留めしましょう。Chromeのパズルアイコンをクリックして、CurlyPromptをピン留めしてください。",
+    "dashPinTitle": "📌 ピン留めを忘れずに！",
+    "dashPinDesc": "CurlyPromptをChromeツールバーにピン留めして、いつでもワンクリックでアクセスできるようにしましょう。ブラウザ右上のパズルアイコンを探してください。"
   },
   "settings": {
     "title": "設定",

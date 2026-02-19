@@ -302,7 +302,11 @@
     "dashGridTitle": "Biblioteca de plantillas",
     "dashGridDesc": "Todas tus plantillas aparecen aquí. Haz clic para editar, marca con estrella o arrastra a una colección.",
     "dashSettingsTitle": "Docs y Ajustes",
-    "dashSettingsDesc": "Consulta la documentación o personaliza tema, idioma, diseño del editor, variables globales y sincronización con Google Drive."
+    "dashSettingsDesc": "Consulta la documentación o personaliza tema, idioma, diseño del editor, variables globales y sincronización con Google Drive.",
+    "popupPinTitle": "📌 Fijar CurlyPrompt",
+    "popupPinDesc": "Fija la extensión en tu barra de herramientas para acceso rápido. Haz clic en el icono del puzle en Chrome y fija CurlyPrompt.",
+    "dashPinTitle": "📌 ¡No olvides fijarlo!",
+    "dashPinDesc": "Fija CurlyPrompt en tu barra de herramientas de Chrome para tenerlo siempre a un clic. Busca el icono del puzle en la esquina superior derecha de tu navegador."
   },
   "settings": {
     "title": "Ajustes",

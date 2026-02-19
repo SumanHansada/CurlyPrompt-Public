@@ -302,7 +302,11 @@
     "dashGridTitle": "Perpustakaan Templat",
     "dashGridDesc": "Semua templat Anda muncul di sini. Klik untuk mengedit, bintangi untuk favorit, atau seret ke koleksi.",
     "dashSettingsTitle": "Dokumen & Pengaturan",
-    "dashSettingsDesc": "Lihat dokumentasi atau sesuaikan tema, bahasa, tata letak editor, variabel global, dan sinkronisasi Google Drive."
+    "dashSettingsDesc": "Lihat dokumentasi atau sesuaikan tema, bahasa, tata letak editor, variabel global, dan sinkronisasi Google Drive.",
+    "popupPinTitle": "📌 Sematkan CurlyPrompt",
+    "popupPinDesc": "Sematkan ekstensi ke toolbar untuk akses cepat. Klik ikon puzzle di Chrome dan sematkan CurlyPrompt.",
+    "dashPinTitle": "📌 Jangan Lupa Sematkan!",
+    "dashPinDesc": "Sematkan CurlyPrompt ke toolbar Chrome agar selalu satu klik saja. Cari ikon puzzle di pojok kanan atas browser Anda."
   },
   "settings": {
     "title": "Pengaturan",

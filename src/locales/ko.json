@@ -310,7 +310,11 @@
     "dashGridTitle": "템플릿 라이브러리",
     "dashGridDesc": "모든 템플릿이 여기에 표시됩니다. 클릭하여 편집, 별표로 즐겨찾기, 컬렉션으로 드래그하세요.",
     "dashSettingsTitle": "문서 및 설정",
-    "dashSettingsDesc": "문서를 보거나 테마, 언어, 편집기 레이아웃, 전역 변수, Google 드라이브 동기화를 사용자 지정합니다."
+    "dashSettingsDesc": "문서를 보거나 테마, 언어, 편집기 레이아웃, 전역 변수, Google 드라이브 동기화를 사용자 지정합니다.",
+    "popupPinTitle": "📌 CurlyPrompt 고정하기",
+    "popupPinDesc": "빠른 접근을 위해 확장 프로그램을 도구 모음에 고정하세요. Chrome의 퍼즐 아이콘을 클릭하고 CurlyPrompt를 고정하세요.",
+    "dashPinTitle": "📌 고정하는 것을 잊지 마세요!",
+    "dashPinDesc": "CurlyPrompt를 Chrome 도구 모음에 고정하면 항상 클릭 한 번으로 접근할 수 있습니다. 브라우저 오른쪽 상단의 퍼즐 아이콘을 찾아보세요."
   },
   "settings": {
     "title": "설정",
