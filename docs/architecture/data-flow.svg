@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0b25"/>
+      <stop offset="100%" style="stop-color:#1a1145"/>
+    </linearGradient>
+    <linearGradient id="step1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#818cf8"/>
+    </linearGradient>
+    <linearGradient id="step2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="step3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="step4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="step5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#34d399"/>
+    </linearGradient>
+    <linearGradient id="step6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="step7a" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ec4899"/>
+      <stop offset="100%" style="stop-color:#f472b6"/>
+    </linearGradient>
+    <linearGradient id="step7b" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f97316"/>
+      <stop offset="100%" style="stop-color:#fb923c"/>
+    </linearGradient>
+    <filter id="ds">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="660" rx="16" fill="url(#bg2)"/>
+
+  <!-- Title -->
+  <text x="550" y="44" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700">Template Lifecycle &#x2014; Data Flow</text>
+  <text x="550" y="66" text-anchor="middle" fill="#94a3b8" font-size="12">From creation to injection into AI tools</text>
+
+  <!-- Step 1: Create -->
+  <rect x="60" y="100" width="220" height="100" rx="14" fill="url(#step1)" filter="url(#ds)"/>
+  <circle cx="90" cy="125" r="14" fill="#fff" fill-opacity="0.2"/>
+  <text x="90" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">1</text>
+  <text x="170" y="130" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Create Template</text>
+  <text x="170" y="153" text-anchor="middle" fill="#e0e7ff" font-size="10">Write prompt with {{variables}}</text>
+  <text x="170" y="168" text-anchor="middle" fill="#c7d2fe" font-size="10">Configure types, labels, defaults</text>
+  <text x="170" y="188" text-anchor="middle" fill="#a5b4fc" font-size="9" font-style="italic">Dashboard Editor</text>
+
+  <!-- Arrow 1 to 2 -->
+  <line x1="280" y1="150" x2="340" y2="150" stroke="#a78bfa" stroke-width="2.5" opacity="0.7"/>
+  <polygon points="338,150 328,145 328,155" fill="#a78bfa"/>
+
+  <!-- Step 2: Parse -->
+  <rect x="340" y="100" width="220" height="100" rx="14" fill="url(#step2)" filter="url(#ds)"/>
+  <circle cx="370" cy="125" r="14" fill="#fff" fill-opacity="0.2"/>
+  <text x="370" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">2</text>
+  <text x="450" y="130" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Parse Variables</text>
+  <text x="450" y="153" text-anchor="middle" fill="#ede9fe" font-size="10">templateParser.ts extracts</text>
+  <text x="450" y="168" text-anchor="middle" fill="#ddd6fe" font-size="10">{{var}} placeholders automatically</text>
+  <text x="450" y="188" text-anchor="middle" fill="#c4b5fd" font-size="9" font-style="italic">Auto-detection on edit</text>
+
+  <!-- Arrow 2 to 3 -->
+  <line x1="560" y1="150" x2="620" y2="150" stroke="#60a5fa" stroke-width="2.5" opacity="0.7"/>
+  <polygon points="618,150 608,145 608,155" fill="#60a5fa"/>
+
+  <!-- Step 3: Store -->
+  <rect x="620" y="100" width="220" height="100" rx="14" fill="url(#step3)" filter="url(#ds)"/>
+  <circle cx="650" cy="125" r="14" fill="#fff" fill-opacity="0.2"/>
+  <text x="650" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">3</text>
+  <text x="730" y="130" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Persist</text>
+  <text x="730" y="153" text-anchor="middle" fill="#dbeafe" font-size="10">StorageProvider saves to</text>
+  <text x="730" y="168" text-anchor="middle" fill="#bfdbfe" font-size="10">chrome.storage.local or Drive</text>
+  <text x="730" y="188" text-anchor="middle" fill="#93c5fd" font-size="9" font-style="italic">LocalStorageProvider / GoogleDriveStorageProvider</text>
+
+  <!-- Arrow 3 to 4 (down) -->
+  <path d="M 730 200 L 730 240 Q 730 260 710 260 L 560 260 Q 540 260 540 280 L 540 290" stroke="#22d3ee" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <polygon points="540,288 535,278 545,278" fill="#22d3ee"/>
+
+  <!-- Step 4: Load into state -->
+  <rect x="420" y="290" width="240" height="100" rx="14" fill="url(#step4)" filter="url(#ds)"/>
+  <circle cx="450" cy="315" r="14" fill="#fff" fill-opacity="0.2"/>
+  <text x="450" y="320" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">4</text>
+  <text x="540" y="320" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Load State</text>
+  <text x="540" y="343" text-anchor="middle" fill="#cffafe" font-size="10">useTemplateStore hook</text>
+  <text x="540" y="358" text-anchor="middle" fill="#a5f3fc" font-size="10">hydrates templates, tags, versions</text>
+  <text x="540" y="378" text-anchor="middle" fill="#67e8f9" font-size="9" font-style="italic">Popup + Dashboard share same store shape</text>
+
+  <!-- Arrow 4 to 5 (down) -->
+  <line x1="540" y1="390" x2="540" y2="440" stroke="#34d399" stroke-width="2.5" opacity="0.6"/>
+  <polygon points="540,438 535,428 545,428" fill="#34d399"/>
+
+  <!-- Step 5: Select + Fill -->
+  <rect x="380" y="440" width="320" height="100" rx="14" fill="url(#step5)" filter="url(#ds)"/>
+  <circle cx="410" cy="465" r="14" fill="#fff" fill-opacity="0.2"/>
+  <text x="410" y="470" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">5</text>
+  <text x="540" y="470" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Select &amp; Fill Variables</text>
+  <text x="540" y="493" text-anchor="middle" fill="#d1fae5" font-size="10">User picks template &#x2192; VariableForm renders</text>
+  <text x="540" y="508" text-anchor="middle" fill="#a7f3d0" font-size="10">text, textarea, select, boolean, number inputs</text>
+  <text x="540" y="528" text-anchor="middle" fill="#6ee7b7" font-size="9" font-style="italic">Live preview updates in real-time</text>
+
+  <!-- Arrow 5 to 6 (down) -->
+  <line x1="540" y1="540" x2="540" y2="575" stroke="#fbbf24" stroke-width="2.5" opacity="0.6"/>
+  <polygon points="540,573 535,563 545,563" fill="#fbbf24"/>
+
+  <!-- Step 6: Generate -->
+  <rect x="380" y="575" width="320" height="70" rx="14" fill="url(#step6)" filter="url(#ds)"/>
+  <circle cx="410" cy="600" r="14" fill="#fff" fill-opacity="0.2"/>
+  <text x="410" y="605" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">6</text>
+  <text x="540" y="600" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Generate Prompt</text>
+  <text x="540" y="620" text-anchor="middle" fill="#fef3c7" font-size="10">promptGenerator.ts resolves {{vars}}, conditionals, system globals</text>
+  <text x="540" y="636" text-anchor="middle" fill="#fde68a" font-size="9" font-style="italic">globalUserVariables merged from settings</text>
+
+  <!-- Arrow 6 to 7a (right to inject) -->
+  <line x1="700" y1="600" x2="770" y2="600" stroke="#f472b6" stroke-width="2.5" opacity="0.6"/>
+  <polygon points="768,600 758,595 758,605" fill="#f472b6"/>
+
+  <!-- Arrow 6 to 7b (left to copy) -->
+  <line x1="380" y1="600" x2="310" y2="600" stroke="#fb923c" stroke-width="2.5" opacity="0.6"/>
+  <polygon points="312,600 322,595 322,605" fill="#fb923c"/>
+
+  <!-- Step 7a: Inject -->
+  <rect x="770" y="565" width="200" height="70" rx="14" fill="url(#step7a)" filter="url(#ds)"/>
+  <text x="870" y="594" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Inject into AI</text>
+  <text x="870" y="614" text-anchor="middle" fill="#fce7f3" font-size="10">&#x2192; Background &#x2192; Content Script</text>
+  <text x="870" y="628" text-anchor="middle" fill="#fbcfe8" font-size="9">ChatGPT &#x2022; Claude &#x2022; Gemini</text>
+
+  <!-- Step 7b: Copy -->
+  <rect x="110" y="565" width="200" height="70" rx="14" fill="url(#step7b)" filter="url(#ds)"/>
+  <text x="210" y="594" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Copy to Clipboard</text>
+  <text x="210" y="614" text-anchor="middle" fill="#ffedd5" font-size="10">navigator.clipboard.writeText()</text>
+  <text x="210" y="628" text-anchor="middle" fill="#fed7aa" font-size="9">Use anywhere</text>
+
+  <!-- Storage details panel (right side) -->
+  <rect x="850" y="100" width="220" height="250" rx="14" fill="#1e1b4b" stroke="#475569" stroke-width="1" filter="url(#ds)"/>
+  <text x="960" y="128" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Storage Shape</text>
+  <line x1="870" y1="138" x2="1050" y2="138" stroke="#334155" stroke-width="1"/>
+  <text x="880" y="160" fill="#94a3b8" font-size="10" font-weight="600">TemplateStore</text>
+  <text x="890" y="178" fill="#64748b" font-size="10">&#x251C;&#x2500; templates: Template[]</text>
+  <text x="890" y="194" fill="#64748b" font-size="10">&#x251C;&#x2500; tags: TagRecord[]</text>
+  <text x="890" y="210" fill="#64748b" font-size="10">&#x2514;&#x2500; versions: Record&lt;id, V[]&gt;</text>
+  <line x1="870" y1="225" x2="1050" y2="225" stroke="#334155" stroke-width="1"/>
+  <text x="880" y="245" fill="#94a3b8" font-size="10" font-weight="600">AppSettings</text>
+  <text x="890" y="263" fill="#64748b" font-size="10">&#x251C;&#x2500; theme / locale</text>
+  <text x="890" y="279" fill="#64748b" font-size="10">&#x251C;&#x2500; editorLayout</text>
+  <text x="890" y="295" fill="#64748b" font-size="10">&#x251C;&#x2500; libraryView</text>
+  <text x="890" y="311" fill="#64748b" font-size="10">&#x251C;&#x2500; globalUserVariables</text>
+  <text x="890" y="327" fill="#64748b" font-size="10">&#x2514;&#x2500; hasCompletedOnboarding</text>
+
+  <!-- Sidebar - Variable types -->
+  <rect x="60" y="290" width="220" height="180" rx="14" fill="#1e1b4b" stroke="#475569" stroke-width="1" filter="url(#ds)"/>
+  <text x="170" y="318" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Variable Types</text>
+  <line x1="80" y1="328" x2="260" y2="328" stroke="#334155" stroke-width="1"/>
+  <rect x="80" y="340" width="60" height="20" rx="5" fill="#6366f1" fill-opacity="0.3"/>
+  <text x="110" y="354" text-anchor="middle" fill="#a5b4fc" font-size="10">text</text>
+  <rect x="150" y="340" width="70" height="20" rx="5" fill="#8b5cf6" fill-opacity="0.3"/>
+  <text x="185" y="354" text-anchor="middle" fill="#c4b5fd" font-size="10">textarea</text>
+  <rect x="80" y="368" width="60" height="20" rx="5" fill="#10b981" fill-opacity="0.3"/>
+  <text x="110" y="382" text-anchor="middle" fill="#6ee7b7" font-size="10">select</text>
+  <rect x="150" y="368" width="70" height="20" rx="5" fill="#f59e0b" fill-opacity="0.3"/>
+  <text x="185" y="382" text-anchor="middle" fill="#fcd34d" font-size="10">boolean</text>
+  <rect x="80" y="396" width="65" height="20" rx="5" fill="#ec4899" fill-opacity="0.3"/>
+  <text x="112" y="410" text-anchor="middle" fill="#f9a8d4" font-size="10">number</text>
+  <line x1="80" y1="428" x2="260" y2="428" stroke="#334155" stroke-width="1"/>
+  <text x="170" y="448" text-anchor="middle" fill="#94a3b8" font-size="10">+ System variables:</text>
+  <text x="170" y="462" text-anchor="middle" fill="#64748b" font-size="9">{{date}} {{time}} {{day}} {{lang}}</text>
+
+  <!-- Footer -->
+  <text x="550" y="655" text-anchor="middle" fill="#475569" font-size="10">CurlyPrompt &#x2022; Template Lifecycle</text>
+</svg>
