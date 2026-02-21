@@ -536,4 +536,5 @@ window.addEventListener('scroll', () => {
     });
 })();
 
+
 console.log('🚀 CurlyPrompt - Dynamic prompts loaded!');

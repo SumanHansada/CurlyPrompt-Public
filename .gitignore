@@ -9,6 +9,7 @@ pnpm-debug.log*
 dist/
 extension/dist/
 extension/assets/
+www/app/
 
 # Editor / OS
 .DS_Store
