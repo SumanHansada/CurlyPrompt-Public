@@ -33,6 +33,22 @@ gsap.utils.toArray('.section-header').forEach(header => {
     });
 });
 
+// --- Flow Animation: Templates → CurlyPrompt → AI Tools ---
+(function () {
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: '.flow-center',
+            start: 'top 85%',
+        }
+    });
+
+    tl.to('.flow-left', { opacity: 1, x: 0, duration: 0.6, ease: 'back.out(1.4)' })
+      .to('.flow-arrow-left', { opacity: 1, scaleX: 1, duration: 0.4, ease: 'power2.out' }, '-=0.2')
+      .to('.flow-center', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, '-=0.15')
+      .to('.flow-arrow-right', { opacity: 1, scaleX: 1, duration: 0.4, ease: 'power2.out' }, '-=0.15')
+      .to('.flow-right', { opacity: 1, x: 0, duration: 0.6, ease: 'back.out(1.4)' }, '-=0.2');
+})();
+
 // --- Feature Cards Stagger ---
 gsap.utils.toArray('.feature-card').forEach((card, i) => {
     gsap.to(card, {

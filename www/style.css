@@ -135,3 +135,14 @@ body::after {
     opacity: 0;
     transform: translateX(40px);
 }
+
+/* Flow animation - initial state for GSAP */
+.flow-node,
+.flow-arrow {
+    opacity: 0;
+}
+.flow-left { transform: translateX(-40px); }
+.flow-center { transform: scale(0.7); }
+.flow-right { transform: translateX(40px); }
+.flow-arrow-left { transform: scaleX(0); transform-origin: left center; }
+.flow-arrow-right { transform: scaleX(0); transform-origin: left center; }
