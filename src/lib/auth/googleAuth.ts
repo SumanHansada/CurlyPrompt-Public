@@ -9,7 +9,8 @@ const AUTH_STORAGE_KEY = "curlyprompt.auth";
 /** Sign in interactively — opens Google consent popup. Returns an OAuth token. */
 export function signIn(): Promise<string> {
   return new Promise((resolve, reject) => {
-    chrome.identity.getAuthToken({ interactive: true }, (token) => {
+    chrome.identity.getAuthToken({ interactive: true }, (result) => {
+      const token = typeof result === "string" ? result : result?.token;
       if (chrome.runtime.lastError || !token) {
         reject(new Error(chrome.runtime.lastError?.message ?? "Sign-in failed"));
         return;
@@ -22,7 +23,8 @@ export function signIn(): Promise<string> {
 /** Get a cached token silently (no popup). Returns null if not signed in. */
 export function getToken(): Promise<string | null> {
   return new Promise((resolve) => {
-    chrome.identity.getAuthToken({ interactive: false }, (token) => {
+    chrome.identity.getAuthToken({ interactive: false }, (result) => {
+      const token = typeof result === "string" ? result : result?.token;
       if (chrome.runtime.lastError || !token) {
         resolve(null);
         return;
@@ -32,14 +34,19 @@ export function getToken(): Promise<string | null> {
   });
 }
 
-/** Sign out locally — clears cached token and persisted user without revoking Google consent. */
+/** Sign out — revokes the token on Google's side so the next sign-in shows the account picker. */
 export async function signOut(): Promise<void> {
   const token = await getToken();
   if (token) {
     await new Promise<void>((resolve) => {
       chrome.identity.removeCachedAuthToken({ token }, () => resolve());
     });
+    // Revoke on Google's side so the user isn't silently re-authorized with the same account
+    await fetch(`https://accounts.google.com/o/oauth2/revoke?token=${token}`).catch(
+      () => {},
+    );
   }
+  await chrome.identity.clearAllCachedAuthTokens();
   await clearPersistedUser();
 }
 
