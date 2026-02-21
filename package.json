@@ -8,7 +8,7 @@
     "build": "vite build",
     "analyze": "ANALYZE=true vite build",
     "build:ext": "vite build && rm -rf extension/assets && mkdir -p extension/assets && cp -R extension/dist/assets/* extension/assets/",
-    "build:www": "npm run build:ext && rm -rf www/app && cp -R extension/dist www/app",
+    "build:www": "npm run build:ext && rm -rf www/app && cp -R extension/dist www/app && cp -R extension/icons www/app/extension/icons && cp -R extension/images www/app/extension/images",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
