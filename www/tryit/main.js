@@ -1,3 +1,15 @@
+// --- Deep-link: pass parent hash to iframe ---
+(function () {
+    const iframe = document.getElementById('tryout-iframe');
+    if (!iframe) return;
+    const hash = window.location.hash;
+    const hashMap = { '#docs': '#/docs', '#marketplace': '#/marketplace', '#favorites': '#/favorites', '#recent': '#/recent' };
+    const mapped = hashMap[hash];
+    if (mapped) {
+        iframe.src = iframe.src.split('#')[0] + mapped;
+    }
+})();
+
 // --- Guide Panel Toggle ---
 (function () {
     const panel = document.getElementById('guide-panel');

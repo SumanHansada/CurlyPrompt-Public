@@ -33,6 +33,14 @@
         tailwind.config = {
             darkMode: 'class',
             theme: {
+                container: {
+                    center: true,
+                    padding: {
+                        DEFAULT: '1rem',
+                        sm: '1.5rem',
+                        lg: '2rem',
+                    },
+                },
                 extend: {
                     colors: {
                         background: '#050505',
@@ -72,12 +80,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="bg-background text-text overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+<body class="bg-background text-text antialiased selection:bg-primary selection:text-white">
+    <div class="overflow-x-hidden">
 
     <!-- Navigation -->
     <nav id="navbar" class="fixed w-full top-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md"
         aria-label="Main Navigation">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2 font-bold text-xl tracking-tight">
                 <img src="icons/icon-32.png" alt="" aria-hidden="true" class="w-8 h-8 rounded-lg" />
                 CurlyPrompt
@@ -87,12 +96,12 @@
                 <a href="#features" class="hover:text-white transition-colors">Features</a>
                 <a href="#editor" class="hover:text-white transition-colors">Editor</a>
                 <a href="/tryit" class="hover:text-white transition-colors">Try It</a>
-                <a href="#" class="hover:text-white transition-colors">Docs</a>
+                <a href="/tryit/#docs" class="hover:text-white transition-colors">Docs</a>
             </div>
 
             <a href="https://chromewebstore.google.com/detail/curlyprompt/pckncjhadljfmnanehgihmdgdkfeiacg"
                 target="_blank" rel="noopener noreferrer"
-                class="bg-primary hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] inline-flex items-center gap-2"
+                class="bg-primary hover:bg-blue-500 text-white px-3 py-2 md:px-4 rounded-lg text-sm font-medium transition-all shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] inline-flex items-center gap-2"
                 aria-label="Install CurlyPrompt from Chrome Web Store">
                 <i data-lucide="chrome" class="w-4 h-4" aria-hidden="true"></i>
                 Add to Chrome
@@ -101,7 +110,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex flex-col justify-center items-center pt-32 pb-20 px-6 overflow-hidden"
+    <section class="relative min-h-screen flex flex-col justify-center items-center pt-32 pb-20 overflow-hidden"
         id="hero" aria-label="Hero">
         <!-- Animated Background Grid -->
         <div class="absolute inset-0 hero-grid opacity-20" aria-hidden="true"></div>
@@ -111,7 +120,7 @@
         <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[150px] animate-pulse-slow"
             style="animation-delay: 2s;" aria-hidden="true"></div>
 
-        <div class="max-w-6xl mx-auto text-center z-10">
+        <div class="container text-center z-10 max-w-6xl">
             <div
                 class="hero-badge inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-8">
                 <span class="relative flex h-2 w-2">
@@ -137,142 +146,159 @@
             </p>
 
             <div class="hero-cta flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-                <a href="https://chromewebstore.google.com/detail/curlyprompt/pckncjhadljfmnanehgihmdgdkfeiacg"
-                    target="_blank" rel="noopener noreferrer"
+                <a href="/tryit"
                     class="group bg-primary hover:bg-blue-500 text-white h-14 px-8 rounded-full font-semibold text-base transition-all shadow-lg hover:shadow-primary/50 flex items-center gap-2"
-                    aria-label="Install CurlyPrompt from Chrome Web Store">
-                    <i data-lucide="chrome" class="w-5 h-5" aria-hidden="true"></i>
-                    Add to Chrome &mdash; It's Free
+                    aria-label="Try CurlyPrompt for free">
+                    <i data-lucide="play" class="w-5 h-5" aria-hidden="true"></i>
+                    Try it for Free
                     <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"
                         aria-hidden="true"></i>
                 </a>
-                <button type="button" id="watch-demo-btn"
+                <a href="https://chromewebstore.google.com/detail/curlyprompt/pckncjhadljfmnanehgihmdgdkfeiacg"
+                    target="_blank" rel="noopener noreferrer"
                     class="border border-white/20 hover:bg-white/5 text-white h-14 px-8 rounded-full font-medium text-base transition-all flex items-center gap-2"
-                    aria-label="Watch Demo">
-                    <i data-lucide="play-circle" class="w-5 h-5" aria-hidden="true"></i>
-                    Watch Demo Video
-                </button>
+                    aria-label="Install CurlyPrompt from Chrome Web Store">
+                    <i data-lucide="chrome" class="w-5 h-5" aria-hidden="true"></i>
+                    Add to Chrome
+                </a>
             </div>
 
-            <!-- Hero Visual - Animated Typing Mockup -->
-            <div class="hero-mockup relative max-w-5xl mx-auto">
-                <div
-                    class="relative rounded-2xl overflow-hidden border border-white/10 bg-surface/50 backdrop-blur-xl shadow-2xl">
-                    <div class="h-10 border-b border-white/10 bg-surfaceHighlight/80 flex items-center px-4 gap-2">
-                        <div class="flex gap-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+            <!-- Flow Animation: Templates → CurlyPrompt → AI Tools -->
+            <div class="max-w-6xl mx-auto relative">
+                <!-- SVG curved lines — drawn by JS to connect actual DOM elements -->
+                <svg id="flow-svg" class="flow-lines absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="grad-left" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.7"/>
+                        </linearGradient>
+                        <linearGradient id="grad-right" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#22c55e" stop-opacity="0.5"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0">
+                    <!-- Left: Template type cards -->
+                    <div class="flow-node flow-left flex flex-col gap-3 w-full md:w-52 flex-shrink-0 z-10">
+                        <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-purple-500/30 transition-colors">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/15 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-white/80">Blog Templates</span>
                         </div>
-                        <div class="ml-4 text-xs text-white/40 font-mono">curlyprompt.app</div>
+                        <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-blue-500/30 transition-colors">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-white/80">Code Prompts</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-green-500/30 transition-colors">
+                            <div class="w-8 h-8 rounded-lg bg-green-500/15 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-white/80">Email & Marketing</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-amber-500/30 transition-colors">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-white/80">Custom Workflows</span>
+                        </div>
                     </div>
-                    <div class="p-8 min-h-[400px] bg-gradient-to-br from-surface to-surfaceHighlight">
-                        <div class="space-y-4 font-mono text-sm" id="typing-demo"></div>
+
+                    <!-- Mobile down arrow -->
+                    <div class="flow-arrow flow-arrow-left flex md:hidden justify-center">
+                        <svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+
+                    <!-- Center: CurlyPrompt hub -->
+                    <div class="flow-node flow-center flex flex-col items-center gap-3 z-20 mx-8">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-blue-500/15 rounded-full blur-2xl animate-pulse" style="animation-duration:3s;"></div>
+                            <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-blue-500/30 to-purple-500/30"></div>
+                            <div id="flow-hub-circle" class="relative w-24 h-24 rounded-full bg-[#0a0a0a] border-2 border-white/10 flex items-center justify-center shadow-[0_0_60px_rgba(59,130,246,0.25)]">
+                                <img src="icons/icon-round.png" alt="CurlyPrompt" class="w-20 h-20 rounded-full" />
+                            </div>
+                        </div>
+                        <span class="text-base font-bold text-white tracking-tight">CurlyPrompt</span>
+                    </div>
+
+                    <!-- Mobile down arrow -->
+                    <div class="flow-arrow flow-arrow-right flex md:hidden justify-center">
+                        <svg class="w-5 h-5 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+
+                    <!-- Right: AI Tools (single column) -->
+                    <div class="flow-node flow-right w-full md:w-52 flex-shrink-0 z-10">
+                        <div class="flex flex-col gap-3" id="flow-right-grid">
+                            <!-- ChatGPT -->
+                            <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-[#10a37f]/30 transition-colors cursor-default" title="ChatGPT">
+                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                    <img src="icons/chatgpt-logo.svg" alt="ChatGPT" class="w-7 h-7 transition-transform group-hover:scale-110" />
+                                </div>
+                                <span class="text-sm font-medium text-white/80">ChatGPT</span>
+                            </div>
+                            <!-- Claude -->
+                            <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-[#d4a574]/30 transition-colors cursor-default" title="Claude">
+                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                    <img src="icons/icons8-claude-100.png" alt="Claude" class="w-7 h-7 transition-transform group-hover:scale-110" />
+                                </div>
+                                <span class="text-sm font-medium text-white/80">Claude</span>
+                            </div>
+                            <!-- Gemini -->
+                            <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-[#4285f4]/30 transition-colors cursor-default" title="Gemini">
+                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                    <img src="icons/icons8-gemini-ai-100.png" alt="Gemini" class="w-7 h-7 transition-transform group-hover:scale-110" />
+                                </div>
+                                <span class="text-sm font-medium text-white/80">Gemini</span>
+                            </div>
+                            <!-- Copy -->
+                            <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-white/20 transition-colors cursor-default" title="Copy to clipboard">
+                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 text-white/50 group-hover:text-white/70 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                </div>
+                                <span class="text-sm font-medium text-white/80">Copy</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="absolute -top-8 -left-8 w-16 h-16 bg-blue-500/20 rounded-2xl blur-xl animate-float"
-                    aria-hidden="true"></div>
-                <div class="absolute -bottom-8 -right-8 w-24 h-24 bg-purple-500/20 rounded-2xl blur-xl animate-float"
-                    style="animation-delay: 1.5s;" aria-hidden="true"></div>
             </div>
         </div>
 
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
-            <div class="flex flex-col items-center gap-2 text-white/30">
-                <span class="text-xs font-medium">Scroll to explore</span>
-                <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce" aria-hidden="true"></i>
-            </div>
-        </div>
     </section>
 
-    <!-- Flow Animation: Templates → CurlyPrompt → AI Tools -->
-    <section class="py-20 md:py-28 px-6 overflow-hidden" aria-label="How it works">
-        <div class="max-w-5xl mx-auto">
-            <div class="relative flex flex-col md:flex-row items-center justify-center gap-6 md:gap-0">
-
-                <!-- Left: Dynamic Templates -->
-                <div class="flow-node flow-left flex flex-col items-center gap-3 md:w-48 flex-shrink-0 z-10">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 border border-purple-500/30 flex items-center justify-center">
-                        <svg class="w-7 h-7 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/></svg>
+    <!-- Hero Visual - Animated Typing Mockup -->
+    <section class="py-16 md:py-28 overflow-hidden relative" aria-label="Live demo">
+        <div class="hero-mockup container relative max-w-5xl">
+            <div
+                class="relative rounded-2xl overflow-hidden border border-white/10 bg-surface/50 backdrop-blur-xl shadow-2xl">
+                <div class="h-10 border-b border-white/10 bg-surfaceHighlight/80 flex items-center px-4 gap-2">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
                     </div>
-                    <span class="text-sm font-bold text-white/80 text-center">Dynamic<br>Templates</span>
+                    <div class="ml-4 text-xs text-white/40 font-mono">curlyprompt.com</div>
                 </div>
-
-                <!-- Arrow left → center -->
-                <div class="flow-arrow flow-arrow-left hidden md:flex items-center flex-1 min-w-[60px] max-w-[140px] z-0">
-                    <div class="h-px flex-1 bg-gradient-to-r from-purple-500/50 to-blue-500/50"></div>
-                    <svg class="w-4 h-4 text-blue-400 -ml-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                <div class="flex flex-col md:flex-row min-h-[450px] md:min-h-[400px] bg-gradient-to-br from-surface to-surfaceHighlight">
+                    <div class="flex-1 p-6 md:p-8 space-y-4 font-mono text-sm leading-relaxed" id="typing-demo"></div>
+                    <div id="typing-vars" class="hidden md:flex w-full md:w-64 flex-shrink-0 border-t md:border-t-0 md:border-l border-white/0 p-0 flex-col justify-center bg-surfaceHighlight/30 transition-all duration-500 overflow-hidden"></div>
                 </div>
-                <!-- Mobile down arrow -->
-                <div class="flow-arrow flow-arrow-left flex md:hidden">
-                    <svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                </div>
-
-                <!-- Center: CurlyPrompt hub -->
-                <div class="flow-node flow-center flex flex-col items-center gap-3 z-10">
-                    <div class="relative">
-                        <div class="absolute inset-0 bg-blue-500/20 rounded-full blur-xl animate-pulse" style="animation-duration:3s;"></div>
-                        <div class="relative w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 border-2 border-blue-400/30 flex items-center justify-center shadow-[0_0_40px_rgba(59,130,246,0.3)]">
-                            <img src="icons/icon-48.png" alt="CurlyPrompt" class="w-10 h-10 rounded-lg" />
-                        </div>
-                    </div>
-                    <span class="text-base font-bold text-white">CurlyPrompt</span>
-                </div>
-
-                <!-- Arrow center → right -->
-                <div class="flow-arrow flow-arrow-right hidden md:flex items-center flex-1 min-w-[60px] max-w-[140px] z-0">
-                    <div class="h-px flex-1 bg-gradient-to-r from-blue-500/50 to-green-500/50"></div>
-                    <svg class="w-4 h-4 text-green-400 -ml-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-                </div>
-                <!-- Mobile down arrow -->
-                <div class="flow-arrow flow-arrow-right flex md:hidden">
-                    <svg class="w-5 h-5 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                </div>
-
-                <!-- Right: AI Tools fan-out -->
-                <div class="flow-node flow-right flex flex-col items-center gap-4 flex-shrink-0 z-10">
-                    <div class="flex gap-3">
-                        <!-- ChatGPT -->
-                        <div class="group flex flex-col items-center gap-1.5" title="ChatGPT">
-                            <div class="w-12 h-12 rounded-xl bg-[#10a37f]/15 border border-[#10a37f]/30 flex items-center justify-center transition-transform group-hover:scale-110">
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M22.28 9.37a5.99 5.99 0 0 0-.52-4.93 6.07 6.07 0 0 0-6.55-2.9A5.99 5.99 0 0 0 10.7.15a6.07 6.07 0 0 0-5.8 4.25 5.99 5.99 0 0 0-4.01 2.91 6.07 6.07 0 0 0 .75 7.12 5.99 5.99 0 0 0 .52 4.93 6.07 6.07 0 0 0 6.55 2.9A5.99 5.99 0 0 0 13.22 23.85a6.07 6.07 0 0 0 5.8-4.25 5.99 5.99 0 0 0 4.01-2.91 6.07 6.07 0 0 0-.75-7.12z" fill="#10a37f"/><path d="M10.03 21.4a4.49 4.49 0 0 1-2.89-1.05l.14-.08 4.8-2.77a.78.78 0 0 0 .39-.68v-6.77l2.03 1.17a.07.07 0 0 1 .04.05v5.6a4.52 4.52 0 0 1-4.51 4.53z" fill="#fff"/></svg>
-                            </div>
-                            <span class="text-[10px] text-white/50 font-medium">ChatGPT</span>
-                        </div>
-                        <!-- Claude -->
-                        <div class="group flex flex-col items-center gap-1.5" title="Claude">
-                            <div class="w-12 h-12 rounded-xl bg-[#d4a574]/15 border border-[#d4a574]/30 flex items-center justify-center transition-transform group-hover:scale-110">
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#d4a574"/><path d="M15.5 8.5l-7 7M8.5 8.5l7 7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
-                            </div>
-                            <span class="text-[10px] text-white/50 font-medium">Claude</span>
-                        </div>
-                        <!-- Gemini -->
-                        <div class="group flex flex-col items-center gap-1.5" title="Gemini">
-                            <div class="w-12 h-12 rounded-xl bg-[#4285f4]/15 border border-[#4285f4]/30 flex items-center justify-center transition-transform group-hover:scale-110">
-                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 0 1 0 20" fill="#4285f4"/><path d="M12 2a10 10 0 0 0 0 20" fill="#ea4335"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg>
-                            </div>
-                            <span class="text-[10px] text-white/50 font-medium">Gemini</span>
-                        </div>
-                        <!-- Copy / Other sites -->
-                        <div class="group flex flex-col items-center gap-1.5" title="Copy to any site">
-                            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center transition-transform group-hover:scale-110">
-                                <svg class="w-6 h-6 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                            </div>
-                            <span class="text-[10px] text-white/50 font-medium">Copy</span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
+            <div class="absolute -top-8 -left-8 w-16 h-16 bg-blue-500/20 rounded-2xl blur-xl animate-float"
+                aria-hidden="true"></div>
+            <div class="absolute -bottom-8 -right-8 w-24 h-24 bg-purple-500/20 rounded-2xl blur-xl animate-float"
+                style="animation-delay: 1.5s;" aria-hidden="true"></div>
         </div>
     </section>
 
     <!-- Features Grid -->
-    <section id="features" class="py-24 px-6" aria-label="Features">
-        <div class="max-w-7xl mx-auto">
+    <section id="features" class="py-16 md:py-24" aria-label="Features">
+        <div class="container max-w-7xl">
             <div class="text-center mb-20 section-header">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6">Everything You Need to Master AI Prompting</h2>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">Everything You Need to Master AI Prompting</h2>
                 <div class="h-1 w-20 bg-blue-500 mx-auto rounded-full"></div>
             </div>
 
@@ -360,8 +386,8 @@
     </section>
 
     <!-- Editor Showcase - Built for Power Users -->
-    <section id="editor" class="py-24 px-6 bg-surfaceHighlight/30 border-y border-white/5" aria-label="Editor Demo">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+    <section id="editor" class="py-16 md:py-24 bg-surfaceHighlight/30 border-y border-white/5" aria-label="Editor Demo">
+        <div class="container max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
             <div class="editor-text">
                 <div
                     class="inline-block px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-medium mb-6">
@@ -463,10 +489,10 @@
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimonials" class="py-24 px-6" aria-label="Testimonials">
-        <div class="max-w-7xl mx-auto">
+    <section id="testimonials" class="py-16 md:py-24" aria-label="Testimonials">
+        <div class="container max-w-7xl">
             <div class="text-center mb-20 section-header">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6">Loved by Power Users</h2>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">Loved by Power Users</h2>
                 <div class="h-1 w-20 bg-blue-500 mx-auto rounded-full"></div>
                 <p class="mt-6 text-xl text-textMuted">See what people are saying about CurlyPrompt</p>
             </div>
@@ -556,9 +582,9 @@
     </section>
 
     <!-- Try It Teaser -->
-    <section id="tryout" class="py-24 px-6" aria-label="Try It">
-        <div class="max-w-4xl mx-auto text-center section-header">
-            <h2 class="text-4xl md:text-5xl font-bold mb-6">See It in Action</h2>
+    <section id="tryout" class="py-16 md:py-24" aria-label="Try It">
+        <div class="container max-w-4xl text-center section-header">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">See It in Action</h2>
             <div class="h-1 w-20 bg-blue-500 mx-auto rounded-full"></div>
             <p class="mt-6 text-lg md:text-xl text-textMuted max-w-2xl mx-auto">
                 Try the full CurlyPrompt dashboard right in your browser. Create templates, add variables, and experience the power before installing.
@@ -566,31 +592,29 @@
             <a href="/tryit"
                 class="mt-10 inline-flex items-center gap-3 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-bold py-4 px-8 rounded-2xl text-lg transition-all shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_40px_rgba(59,130,246,0.5)] hover:scale-105">
                 <i data-lucide="play" class="w-5 h-5"></i>
-                Launch Live Preview
+                Open Live Preview
             </a>
             <p class="mt-4 text-sm text-textMuted">No sign-up needed. Works right in your browser.</p>
         </div>
     </section>
 
     <!-- Bottom CTA -->
-    <section class="py-20 md:py-24 px-6 text-center" aria-label="Call to Action">
+    <section class="py-16 md:py-24 text-center" aria-label="Call to Action">
         <div
-            class="max-w-7xl mx-auto rounded-3xl bg-gradient-to-br from-blue-900/50 to-purple-900/50 border border-white/10 p-8 md:p-20 relative overflow-hidden group">
+            class="container max-w-7xl rounded-3xl bg-gradient-to-br from-blue-900/50 to-purple-900/50 border border-white/10 p-8 md:p-20 relative overflow-hidden group">
             <div class="absolute -top-24 -left-24 w-64 h-64 bg-blue-500/30 rounded-full blur-[80px] group-hover:blur-[100px] transition-all"
                 aria-hidden="true">
             </div>
 
-            <h2 class="text-3xl md:text-5xl font-bold mb-6 md:mb-8 relative z-10 leading-tight">Ready to Level Up Your
-                AI Game?</h2>
+            <h2 class="text-3xl md:text-5xl font-bold mb-6 md:mb-8 relative z-10 leading-tight">Ready to Level Up Your AI Game?</h2>
             <p class="text-base md:text-xl text-white/70 mb-8 md:mb-10 max-w-2xl mx-auto relative z-10 leading-relaxed">
                 Join 50,000+ developers, writers, and designers who are building the future with CurlyPrompt.
             </p>
-            <a href="https://chromewebstore.google.com/detail/curlyprompt/pckncjhadljfmnanehgihmdgdkfeiacg"
-                target="_blank" rel="noopener noreferrer"
-                class="bg-white text-black h-fit py-3 md:py-0 md:h-14 px-6 md:px-10 rounded-xl font-bold text-base md:text-lg hover:scale-105 transition-transform relative z-10 flex items-center justify-center gap-2 mx-auto whitespace-nowrap w-auto max-w-full"
-                aria-label="Install CurlyPrompt from Chrome Web Store">
-                <i data-lucide="chrome" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i>
-                Add to Chrome &mdash; It's Free
+            <a href="/tryit"
+                class="bg-white text-black h-14 px-10 rounded-xl font-bold text-base md:text-lg hover:scale-105 transition-transform relative z-10 inline-flex items-center justify-center gap-2"
+                aria-label="Try CurlyPrompt for free">
+                <i data-lucide="play" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i>
+                Try it for Free
             </a>
             <p class="mt-6 text-xs md:text-sm text-white/30 relative z-10 px-4">
                 Available for Chrome, Edge, and Brave. No credit card required.
@@ -599,8 +623,8 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-white/5 py-16 bg-black" aria-label="Footer">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+    <footer class="border-t border-white/5 py-12 md:py-16 bg-black" aria-label="Footer">
+        <div class="container max-w-7xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
             <div class="col-span-1 sm:col-span-2 md:col-span-1">
                 <div class="flex items-center gap-2 font-bold text-xl mb-6">
                     <img src="icons/icon-32.png" alt="" aria-hidden="true" class="w-6 h-6 rounded" />
@@ -663,7 +687,7 @@
             </div>
         </div>
         <div
-            class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between text-xs text-textMuted">
+            class="container max-w-7xl mt-12 md:mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between text-xs text-textMuted">
             <p>&copy; 2026 CurlyPrompt. All rights reserved.</p>
             <div class="flex gap-6 mt-4 md:mt-0">
                 <a href="#" class="hover:text-white">Privacy Policy</a>
@@ -672,6 +696,8 @@
             </div>
         </div>
     </footer>
+
+    </div><!-- end overflow wrapper -->
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
