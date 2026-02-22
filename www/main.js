@@ -35,18 +35,178 @@ gsap.utils.toArray('.section-header').forEach(header => {
 
 // --- Flow Animation: Templates → CurlyPrompt → AI Tools ---
 (function () {
-    const tl = gsap.timeline({
-        scrollTrigger: {
-            trigger: '.flow-center',
-            start: 'top 85%',
-        }
-    });
+    const svg = document.getElementById('flow-svg');
+    if (!svg) return;
 
-    tl.to('.flow-left', { opacity: 1, x: 0, duration: 0.6, ease: 'back.out(1.4)' })
-      .to('.flow-arrow-left', { opacity: 1, scaleX: 1, duration: 0.4, ease: 'power2.out' }, '-=0.2')
-      .to('.flow-center', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, '-=0.15')
-      .to('.flow-arrow-right', { opacity: 1, scaleX: 1, duration: 0.4, ease: 'power2.out' }, '-=0.15')
-      .to('.flow-right', { opacity: 1, x: 0, duration: 0.6, ease: 'back.out(1.4)' }, '-=0.2');
+    var allPaths = [];
+
+    function buildLines() {
+        svg.querySelectorAll('path, circle.flow-dot').forEach(el => el.remove());
+        allPaths = [];
+
+        const container = svg.closest('.relative');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+
+        function cy(el) {
+            const r = el.getBoundingClientRect();
+            return r.top + r.height / 2 - rect.top;
+        }
+        function rightEdge(el) {
+            const r = el.getBoundingClientRect();
+            return r.right - rect.left;
+        }
+        function leftEdge(el) {
+            const r = el.getBoundingClientRect();
+            return r.left - rect.left;
+        }
+        function cx(el) {
+            const r = el.getBoundingClientRect();
+            return r.left + r.width / 2 - rect.left;
+        }
+
+        const hubCircle = container.querySelector('#flow-hub-circle');
+        const hubX = cx(hubCircle);
+        const hubY = cy(hubCircle);
+        const hubR = hubCircle.getBoundingClientRect().width / 2;
+
+        function makePath(d, grad, cls) {
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', d);
+            path.setAttribute('stroke', 'url(#' + grad + ')');
+            path.setAttribute('stroke-width', '1.5');
+            path.setAttribute('fill', 'none');
+            path.classList.add(cls);
+            const len = path.getTotalLength ? path.getTotalLength() : 500;
+            path.style.strokeDasharray = len;
+            path.style.strokeDashoffset = len;
+            svg.appendChild(path);
+            allPaths.push(path);
+            return path;
+        }
+
+        const isMobile = window.innerWidth < 768;
+
+        if (isMobile) {
+            function bottomEdge(el) {
+                const r = el.getBoundingClientRect();
+                return r.bottom - rect.top;
+            }
+            function topEdge(el) {
+                const r = el.getBoundingClientRect();
+                return r.top - rect.top;
+            }
+            const hubTop = topEdge(hubCircle);
+            const hubBottom = bottomEdge(hubCircle);
+            const leftCards = container.querySelectorAll('.flow-left > div');
+            const rightItems = container.querySelectorAll('.flow-right-item');
+            const count = leftCards.length;
+            const spread = 60;
+
+            // Converge: each card fans out from its position, all meeting at hub center
+            leftCards.forEach((card, i) => {
+                const offset = (i - (count - 1) / 2) * (spread / count);
+                const x1 = hubX + offset;
+                const y1 = bottomEdge(card);
+                const cpy = y1 + (hubTop - y1) * 0.5;
+                makePath(`M${x1},${y1} C${x1},${cpy} ${hubX},${cpy} ${hubX},${hubTop}`, 'grad-left', 'flow-path-left');
+            });
+
+            // Diverge: from hub center, fan out to each right item
+            rightItems.forEach((item, i) => {
+                const offset = (i - (rightItems.length - 1) / 2) * (spread / rightItems.length);
+                const x2 = hubX + offset;
+                const y2 = topEdge(item);
+                const cpy = hubBottom + (y2 - hubBottom) * 0.5;
+                makePath(`M${hubX},${hubBottom} C${hubX},${cpy} ${x2},${cpy} ${x2},${y2}`, 'grad-right', 'flow-path-right');
+            });
+        } else {
+            // Horizontal layout
+            container.querySelectorAll('.flow-left > div').forEach(card => {
+                const x1 = rightEdge(card);
+                const y1 = cy(card);
+                const cpx = x1 + (hubX - x1) * 0.5;
+                makePath(`M${x1},${y1} C${cpx},${y1} ${cpx},${hubY} ${hubX - hubR},${hubY}`, 'grad-left', 'flow-path-left');
+            });
+
+            container.querySelectorAll('.flow-right-item').forEach(item => {
+                const x2 = leftEdge(item);
+                const y2 = cy(item);
+                const cpx = hubX + (x2 - hubX) * 0.5;
+                makePath(`M${hubX + hubR},${hubY} C${cpx},${hubY} ${cpx},${y2} ${x2},${y2}`, 'grad-right', 'flow-path-right');
+            });
+        }
+    }
+
+    function spawnDots() {
+        if (!allPaths.length) return;
+        allPaths.forEach((path, i) => {
+            const isLeft = path.classList.contains('flow-path-left');
+            const color = isLeft ? '#a855f7' : '#22c55e';
+            const dur = 2.2 + Math.random() * 0.6;
+            const delay = i * 0.7;
+
+            function launch() {
+                const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                dot.setAttribute('r', '3');
+                dot.setAttribute('fill', color);
+                dot.setAttribute('opacity', '0');
+                dot.classList.add('flow-dot');
+                svg.appendChild(dot);
+
+                const len = path.getTotalLength();
+                const obj = { t: 0 };
+                gsap.to(obj, {
+                    t: 1,
+                    duration: dur,
+                    ease: 'power1.inOut',
+                    onUpdate: function () {
+                        const pt = path.getPointAtLength(obj.t * len);
+                        dot.setAttribute('cx', pt.x);
+                        dot.setAttribute('cy', pt.y);
+                    },
+                    onComplete: function () {
+                        dot.remove();
+                        launch();
+                    }
+                });
+                gsap.to(dot, { opacity: 0.85, duration: 0.3 });
+                gsap.to(dot, { opacity: 0, duration: 0.3, delay: dur - 0.3 });
+            }
+
+            gsap.delayedCall(delay, launch);
+        });
+    }
+
+    // Build lines and animate on page load (flow is in hero, visible immediately)
+    let built = false;
+    function initFlow() {
+        if (built) return;
+        built = true;
+        buildLines();
+
+        var mob = window.innerWidth < 768;
+        const tl = gsap.timeline({
+            delay: 0.6,
+            onComplete: spawnDots
+        });
+        tl.to('.flow-left', { opacity: 1, x: 0, y: 0, duration: 0.7, ease: 'back.out(1.4)' })
+          .to('.flow-lines', { opacity: 1, duration: 0.1 }, '-=0.3')
+          .to('.flow-center', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, '-=0.2')
+          .to('.flow-path-left', { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut', stagger: 0.06 }, '-=0.3')
+          .to('.flow-path-right', { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut', stagger: 0.06 }, '-=0.3')
+          .to('.flow-arrow-left', { opacity: 1, scaleX: 1, duration: 0.3, ease: 'power2.out' }, '-=0.5')
+          .to('.flow-arrow-right', { opacity: 1, scaleX: 1, duration: 0.3, ease: 'power2.out' }, '-=0.5')
+          .to('.flow-right', { opacity: 1, x: 0, y: 0, duration: 0.7, ease: 'back.out(1.4)' }, '-=0.5');
+    }
+
+    if (document.readyState === 'complete') {
+        initFlow();
+    } else {
+        window.addEventListener('load', initFlow);
+    }
+
+    window.addEventListener('resize', () => { if (built) buildLines(); });
 })();
 
 // --- Feature Cards Stagger ---
@@ -106,63 +266,22 @@ gsap.to('.hero-mockup', {
 const typingDemo = document.getElementById('typing-demo');
 
 const demoSteps = [
+    { type: 'comment', text: '// Dynamic prompt template', delay: 50 },
+    { type: 'system', text: 'system: "Act as an expert copywriter"', delay: 40 },
+    { type: 'blank', delay: 250 },
     {
-        type: 'comment',
-        text: '// Dynamic prompt template',
-        delay: 50
+        type: 'prompt',
+        segments: [
+            { kind: 'text', text: 'Write a ', delay: 50 },
+            { kind: 'variable', text: '{{platform}}', delay: 75 },
+            { kind: 'text', text: ' post about ', delay: 50 },
+            { kind: 'variable', text: '{{topic}}', delay: 75 },
+            { kind: 'text', text: ' targeting ', delay: 50 },
+            { kind: 'variable', text: '{{audience}}', delay: 75 },
+            { kind: 'text', text: '.', delay: 50 },
+        ]
     },
-    {
-        type: 'system',
-        text: 'system: "Act as an expert copywriter"',
-        delay: 40
-    },
-    {
-        type: 'blank',
-        delay: 250
-    },
-    {
-        type: 'text',
-        text: 'Write a ',
-        delay: 50
-    },
-    {
-        type: 'variable',
-        text: '{{platform}}',
-        delay: 75
-    },
-    {
-        type: 'text',
-        text: ' post about',
-        delay: 50
-    },
-    {
-        type: 'blank',
-        delay: 150
-    },
-    {
-        type: 'variable',
-        text: '{{topic}}',
-        delay: 75
-    },
-    {
-        type: 'text',
-        text: ' targeting ',
-        delay: 50
-    },
-    {
-        type: 'variable',
-        text: '{{audience}}',
-        delay: 75
-    },
-    {
-        type: 'text',
-        text: '.',
-        delay: 50
-    },
-    {
-        type: 'blank',
-        delay: 400
-    },
+    { type: 'blank', delay: 400 },
     {
         type: 'variables-panel',
         variables: [
@@ -190,6 +309,16 @@ function typeWriter() {
             // Animation complete, restart after delay
             setTimeout(() => {
                 typingDemo.innerHTML = '';
+                const varsContainer = document.getElementById('typing-vars');
+                if (varsContainer) {
+                    varsContainer.innerHTML = '';
+                    varsContainer.style.padding = '0';
+                    varsContainer.style.borderColor = 'transparent';
+                    if (window.innerWidth < 768) {
+                        varsContainer.classList.add('hidden');
+                        varsContainer.classList.remove('flex');
+                    }
+                }
                 isTyping = false;
                 setTimeout(typeWriter, 2000);
             }, 3000);
@@ -203,30 +332,83 @@ function typeWriter() {
             return;
         }
 
+        if (step.type === 'prompt') {
+            const line = document.createElement('div');
+            line.className = 'font-mono text-sm leading-relaxed text-white';
+            typingDemo.appendChild(line);
+
+            let segIdx = 0;
+            function typeSeg() {
+                if (segIdx >= step.segments.length) {
+                    setTimeout(() => typeStep(stepIndex + 1), 200);
+                    return;
+                }
+                const seg = step.segments[segIdx];
+                let ci = 0;
+                let span;
+                if (seg.kind === 'variable') {
+                    span = document.createElement('span');
+                    span.className = 'bg-blue-500/30 text-blue-300 px-2 py-0.5 rounded';
+                    line.appendChild(span);
+                }
+                function typeC() {
+                    if (ci < seg.text.length) {
+                        if (seg.kind === 'variable') {
+                            span.textContent += seg.text[ci];
+                        } else {
+                            line.appendChild(document.createTextNode(seg.text[ci]));
+                        }
+                        ci++;
+                        setTimeout(typeC, seg.delay);
+                    } else {
+                        segIdx++;
+                        setTimeout(typeSeg, 100);
+                    }
+                }
+                typeC();
+            }
+            typeSeg();
+            return;
+        }
+
         if (step.type === 'variables-panel') {
-            let varsHtml = '<div class="mt-6 p-4 bg-surfaceHighlight/80 border border-white/10 rounded-lg backdrop-blur-sm inline-block">';
-            varsHtml += '<div class="text-xs font-bold text-blue-400 mb-3 uppercase tracking-wide">Variables</div>';
-            varsHtml += '<div class="space-y-2">';
-            step.variables.forEach(v => {
-                varsHtml += `
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs text-white/50 font-mono">${v.label}:</span>
-                        <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-1 rounded font-mono">${v.value}</span>
-                    </div>
-                `;
-            });
-            varsHtml += '</div></div>';
+            const varsContainer = document.getElementById('typing-vars');
+            if (varsContainer) {
+                const isMob = window.innerWidth < 768;
+                let varsHtml = '<div class="text-xs font-bold text-blue-400 mb-4 uppercase tracking-wide">Variables</div>';
+                varsHtml += isMob ? '<div class="flex flex-wrap gap-3">' : '<div class="space-y-3">';
+                step.variables.forEach(v => {
+                    varsHtml += `
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[11px] text-white/40 font-mono uppercase tracking-wider">${v.label}</span>
+                            <span class="text-sm bg-blue-500/20 text-blue-300 px-3 py-1.5 rounded-lg font-mono">${v.value}</span>
+                        </div>
+                    `;
+                });
+                varsHtml += '</div>';
+                varsContainer.innerHTML = varsHtml;
+                varsContainer.classList.remove('hidden');
+                varsContainer.classList.add('flex');
+                varsContainer.style.padding = isMob ? '1rem 1.5rem' : '1.5rem';
+                varsContainer.style.borderColor = 'rgba(255,255,255,0.08)';
 
-            typingDemo.innerHTML += varsHtml;
-
-            // Animate panel entrance
-            const panel = typingDemo.lastElementChild;
-            gsap.from(panel, {
-                opacity: 0,
-                y: 20,
-                duration: 0.4,
-                ease: 'power3.out'
-            });
+                gsap.from(varsContainer, {
+                    opacity: 0,
+                    y: isMob ? 20 : 0,
+                    x: isMob ? 0 : 20,
+                    duration: 0.5,
+                    ease: 'power3.out'
+                });
+                gsap.from(varsContainer.querySelectorAll('.flex.flex-col'), {
+                    opacity: 0,
+                    y: isMob ? 10 : 0,
+                    x: isMob ? 0 : 15,
+                    duration: 0.4,
+                    ease: 'power3.out',
+                    stagger: 0.1,
+                    delay: 0.15
+                });
+            }
 
             setTimeout(() => typeStep(stepIndex + 1), 500);
             return;
