@@ -66,9 +66,7 @@ function post(data: Record<string, unknown>) {
 async function getStore(): Promise<TemplateStore> {
   return new Promise((resolve) => {
     chrome.storage.local.get([STORAGE_KEY], (items) => {
-      resolve(
-        (items[STORAGE_KEY] as TemplateStore | undefined) ?? { templates: [] },
-      );
+      resolve((items[STORAGE_KEY] as TemplateStore | undefined) ?? { templates: [] });
     });
   });
 }
@@ -94,7 +92,11 @@ async function handleSaveTemplate(payload: {
   const template = (payload.template ?? "").trim();
 
   if (!name || !template) {
-    post({ type: "SAVE_TEMPLATE_RESULT", ok: false, error: "Name and template text are required." });
+    post({
+      type: "SAVE_TEMPLATE_RESULT",
+      ok: false,
+      error: "Name and template text are required.",
+    });
     return;
   }
 

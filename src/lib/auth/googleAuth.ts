@@ -42,9 +42,7 @@ export async function signOut(): Promise<void> {
       chrome.identity.removeCachedAuthToken({ token }, () => resolve());
     });
     // Revoke on Google's side so the user isn't silently re-authorized with the same account
-    await fetch(`https://accounts.google.com/o/oauth2/revoke?token=${token}`).catch(
-      () => {},
-    );
+    await fetch(`https://accounts.google.com/o/oauth2/revoke?token=${token}`).catch(() => {});
   }
   await chrome.identity.clearAllCachedAuthTokens();
   await clearPersistedUser();
