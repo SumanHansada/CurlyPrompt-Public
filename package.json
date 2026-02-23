@@ -1,6 +1,6 @@
 {
   "name": "curlyprompt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "CurlyPrompt - Prompt Template Builder and Library",
   "main": "index.js",
   "scripts": {
