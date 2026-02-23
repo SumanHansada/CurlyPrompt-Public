@@ -99,6 +99,19 @@ function PopupApp() {
     });
   }, []);
 
+  // Connect a named port so the background can track panel open/close state
+  React.useEffect(() => {
+    if (typeof chrome?.runtime?.connect !== "function") return;
+    const port = chrome.runtime.connect({ name: "side-panel" });
+    const listener = (msg: { type: string }) => {
+      if (msg.type === "CLOSE") window.close();
+    };
+    port.onMessage.addListener(listener);
+    return () => {
+      port.disconnect();
+    };
+  }, []);
+
   // Sync theme and locale when settings change elsewhere (e.g. dashboard)
   React.useEffect(() => {
     if (typeof chrome?.storage?.onChanged?.addListener !== "function") return;

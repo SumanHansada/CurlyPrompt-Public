@@ -76,6 +76,27 @@ export function useTemplateStore() {
   const [loading, setLoading] = React.useState(true);
   const provider = React.useMemo(() => getStorageProvider(), []);
   const skipPersist = React.useRef(true);
+  const externalUpdate = React.useRef(false);
+
+  // Sync when storage changes externally (e.g. FAB save, other tab)
+  React.useEffect(() => {
+    if (typeof chrome?.storage?.onChanged?.addListener !== "function") return;
+    const STORAGE_KEY = "curlyprompt.templates";
+    const listener = (
+      changes: { [key: string]: chrome.storage.StorageChange },
+      areaName: string,
+    ) => {
+      if (areaName !== "local" || !changes[STORAGE_KEY]) return;
+      const next = changes[STORAGE_KEY].newValue;
+      if (!next) return;
+      externalUpdate.current = true;
+      setTemplates(next.templates ?? []);
+      setTags(next.tags ?? []);
+      setVersions(next.versions ?? {});
+    };
+    chrome.storage.onChanged.addListener(listener);
+    return () => chrome.storage.onChanged.removeListener(listener);
+  }, []);
 
   // Load on mount
   React.useEffect(() => {
@@ -113,10 +134,14 @@ export function useTemplateStore() {
     })();
   }, [provider]);
 
-  // Persist whenever templates, tags, or versions change (skip initial load)
+  // Persist whenever templates, tags, or versions change (skip initial load and external updates)
   React.useEffect(() => {
     if (skipPersist.current) {
       skipPersist.current = false;
+      return;
+    }
+    if (externalUpdate.current) {
+      externalUpdate.current = false;
       return;
     }
     if (loading) return;
