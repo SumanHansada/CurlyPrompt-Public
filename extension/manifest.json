@@ -64,7 +64,8 @@
       ],
       "js": [
         "dist/content-script.js"
-      ]
+      ],
+      "all_frames": true
     },
     {
       "matches": [

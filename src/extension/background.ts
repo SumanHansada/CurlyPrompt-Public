@@ -69,37 +69,6 @@ const messageHandler = (
     return;
   }
 
-  if (msg.type === "INJECT_CLIPBOARD_PATCH") {
-    const tabId = sender.tab?.id;
-    if (!tabId) return;
-    chrome.scripting.executeScript({
-      target: { tabId },
-      world: "MAIN",
-      func: () => {
-        const c = navigator.clipboard;
-        if (!c?.writeText) return;
-        const origWriteText = c.writeText.bind(c);
-        c.writeText = function (t: string) {
-          window.postMessage({ source: "curlyprompt-clip", text: t }, "*");
-          return origWriteText(t);
-        };
-        const origWrite = c.write.bind(c);
-        c.write = function (items: ClipboardItem[] | Promise<ClipboardItem[]>) {
-          Promise.resolve(items).then((arr) => {
-            const first = (arr as ClipboardItem[] | undefined)?.[0];
-            if (first?.getType) {
-              first.getType("text/plain").then((b) => b.text()).then((text) => {
-                window.postMessage({ source: "curlyprompt-clip", text }, "*");
-              }).catch(() => {});
-            }
-          });
-          return origWrite(items as Parameters<typeof origWrite>[0]);
-        };
-      },
-    }).catch(() => {});
-    return;
-  }
-
   if (msg.type === "TOGGLE_SIDE_PANEL") {
     if (sidePanelPort) {
       sidePanelPort.postMessage({ type: "CLOSE" });

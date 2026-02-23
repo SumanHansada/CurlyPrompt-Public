@@ -91,6 +91,7 @@ window.addEventListener("message", (event) => {
 // Floating Action Button (FAB) — save selected text as a template
 // ---------------------------------------------------------------------------
 
+// FAB only on AI chat sites (see manifest content_scripts). To show on all sites, add "<all_urls>" and run initFAB without the detectPlatform() check.
 function initFAB() {
   if (!detectPlatform()) return;
 
@@ -112,29 +113,19 @@ function initFAB() {
       box-shadow:0 2px 12px rgba(0,0,0,.3);position:relative;
     }
     .fab:hover{opacity:1;transform:scale(1.1);border-color:rgba(168,85,247,.8)}
-    .fab.has-selection{opacity:1;border-color:#a855f7;animation:pulse 2s infinite}
+    .fab.has-selection{opacity:1;border-color:#22c55e}
     .fab.has-selection::after{
-      content:'';position:absolute;top:-2px;right:-2px;
-      width:10px;height:10px;background:#22c55e;
-      border-radius:50%;border:2px solid #1a1a2e;
-    }
-    .fab.clipboard-active{opacity:1;border-color:#22c55e;animation:none}
-    .fab.clipboard-active::after{
       content:'';position:absolute;top:-2px;right:-2px;
       width:10px;height:10px;background:#22c55e;
       border-radius:50%;border:2px solid #1a1a2e;
       animation:dot-ping .8s ease-out;
     }
-    .fab.clipboard-active .ripple{
+    .fab.has-selection .ripple{
       position:absolute;inset:0;border-radius:50%;pointer-events:none;
       border:2px solid #22c55e;animation:ripple-out .8s ease-out forwards;
     }
-    .fab.clipboard-active .ripple:nth-child(2){animation-delay:.15s}
+    .fab.has-selection .ripple:nth-child(2){animation-delay:.15s}
     .fab img{width:28px;height:28px;border-radius:50%}
-    @keyframes pulse{
-      0%,100%{box-shadow:0 2px 12px rgba(0,0,0,.3)}
-      50%{box-shadow:0 0 0 6px rgba(168,85,247,.15)}
-    }
     @keyframes ripple-out{
       0%{transform:scale(1);opacity:.7}
       100%{transform:scale(2.2);opacity:0}
@@ -264,11 +255,18 @@ function initFAB() {
     }, 2500);
   }
 
+  function clearHighlight() {
+    selectedText = "";
+    capturedText = "";
+    fab.classList.remove("has-selection");
+  }
+
   function closePopover() {
     popoverOpen = false;
     capturedText = "";
     popover.classList.remove("open");
     nameInput.value = "";
+    clearHighlight();
   }
 
   function openPopover() {
@@ -290,54 +288,15 @@ function initFAB() {
     }, 10);
   });
 
-  let clipboardTimer: ReturnType<typeof setTimeout> | null = null;
-
-  function highlightClipboard(text: string) {
-    if (!text) return;
-    selectedText = text;
-    fab.classList.remove("has-selection", "clipboard-active");
-    void fab.offsetWidth;
-    fab.classList.add("clipboard-active");
-    if (clipboardTimer) clearTimeout(clipboardTimer);
-    clipboardTimer = setTimeout(() => {
-      fab.classList.remove("clipboard-active");
-      fab.classList.add("has-selection");
-    }, 2000);
-  }
-
-  // Inject clipboard patch via background (main world) so Copy buttons
-  // that use navigator.clipboard.write() or writeText() trigger the FAB.
-  if (isContextValid()) {
-    try {
-      chrome.runtime.sendMessage({ type: "INJECT_CLIPBOARD_PATCH" });
-    } catch {
-      /* context invalidated */
-    }
-  }
-
-  window.addEventListener("message", (e) => {
-    if (e.source !== window) return;
-    if (e.data?.source === "curlyprompt-clip" && typeof e.data.text === "string") {
-      highlightClipboard(e.data.text.trim());
-    }
-  });
-
-  // Also catch native copy (Ctrl+C / Cmd+C / right-click copy)
-  document.addEventListener("copy", () => {
-    setTimeout(() => {
-      const sel = window.getSelection()?.toString().trim() ?? "";
-      highlightClipboard(sel);
-    }, 10);
-  });
-
   fab.addEventListener("click", (e) => {
+    e.preventDefault();
     e.stopPropagation();
     if (popoverOpen) {
       closePopover();
       return;
     }
     if (selectedText) {
-      openPopover();
+      requestAnimationFrame(() => openPopover());
     } else {
       safeSendMessage({ type: "TOGGLE_SIDE_PANEL" });
     }
@@ -357,12 +316,10 @@ function initFAB() {
     saveBtn.disabled = true;
     safeSendMessage({ type: "SAVE_TEMPLATE", name, template: capturedText }, (response) => {
       saveBtn.disabled = false;
-      if (response?.ok) {
-        showToast("Template saved!", "success");
-        closePopover();
-        selectedText = "";
-        fab.classList.remove("has-selection");
-      } else {
+        if (response?.ok) {
+          showToast("Template saved!", "success");
+          closePopover();
+        } else {
         showToast(response?.error ?? "Failed to save", "error");
       }
     });
