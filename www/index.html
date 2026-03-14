@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CurlyPrompt - Master the Art of Prompting</title>
+    <title>CurlyPrompt — Reusable prompt templates for ChatGPT, Claude & Gemini</title>
     <meta name="description"
         content="The ultimate Chrome extension for AI power users. Build, organize, and execute complex prompts with real-time variables and logic.">
     <link rel="canonical" href="https://curlyprompt.com/">
@@ -12,15 +12,61 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://curlyprompt.com/">
-    <meta property="og:title" content="CurlyPrompt - Master the Art of Prompting">
+    <meta property="og:title" content="CurlyPrompt — Reusable prompt templates for ChatGPT, Claude & Gemini">
     <meta property="og:description" content="Build reusable prompt templates with {{variables}} and inject them into ChatGPT, Claude, and Gemini.">
     <meta property="og:image" content="https://curlyprompt.com/icons/icon-256.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="CurlyPrompt - Master the Art of Prompting">
+    <meta name="twitter:title" content="CurlyPrompt — Reusable prompt templates for ChatGPT, Claude & Gemini">
     <meta name="twitter:description" content="Build reusable prompt templates with {{variables}} and inject them into ChatGPT, Claude, and Gemini.">
     <meta name="twitter:image" content="https://curlyprompt.com/icons/icon-256.png">
+    <meta name="twitter:image:alt" content="CurlyPrompt - Prompt templates for ChatGPT, Claude, Gemini">
+    <meta property="og:site_name" content="CurlyPrompt">
+    <meta property="og:image:width" content="256">
+    <meta property="og:image:height" content="256">
+    <meta name="theme-color" content="#050505">
+
+    <!-- Preconnect to CDNs for faster load -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <!-- JSON-LD for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://curlyprompt.com/#organization",
+          "name": "CurlyPrompt",
+          "url": "https://curlyprompt.com",
+          "logo": "https://curlyprompt.com/icons/icon-256.png",
+          "sameAs": [
+            "https://x.com/SumanHansada",
+            "https://github.com/sumanhansada",
+            "https://www.linkedin.com/in/sumanhansada/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "CurlyPrompt",
+          "url": "https://curlyprompt.com",
+          "description": "Build reusable prompt templates with variables and inject them into ChatGPT, Claude, and Gemini.",
+          "publisher": { "@id": "https://curlyprompt.com/#organization" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "CurlyPrompt",
+          "applicationCategory": "BrowserApplication",
+          "operatingSystem": "Chrome",
+          "description": "Chrome extension for AI power users. Build, organize, and execute prompt templates with {{variables}} and inject into ChatGPT, Claude, and Gemini.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    }
+    </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -181,27 +227,27 @@
 
                 <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0">
                     <!-- Left: Template type cards -->
-                    <div class="flow-node flow-left flex flex-col gap-3 w-full md:w-52 flex-shrink-0 z-10">
+                    <div class="flow-node flow-left flex flex-col gap-3 w-full md:w-52 shrink-0 z-10">
                         <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-purple-500/30 transition-colors">
-                            <div class="w-8 h-8 rounded-lg bg-purple-500/15 flex items-center justify-center flex-shrink-0">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/15 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                             </div>
                             <span class="text-sm font-medium text-white/80">Blog Templates</span>
                         </div>
                         <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-blue-500/30 transition-colors">
-                            <div class="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center flex-shrink-0">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                             </div>
                             <span class="text-sm font-medium text-white/80">Code Prompts</span>
                         </div>
                         <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-green-500/30 transition-colors">
-                            <div class="w-8 h-8 rounded-lg bg-green-500/15 flex items-center justify-center flex-shrink-0">
+                            <div class="w-8 h-8 rounded-lg bg-green-500/15 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             </div>
                             <span class="text-sm font-medium text-white/80">Email & Marketing</span>
                         </div>
                         <div class="flex items-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-amber-500/30 transition-colors">
-                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center flex-shrink-0">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>
                             </div>
                             <span class="text-sm font-medium text-white/80">Custom Workflows</span>
@@ -231,32 +277,32 @@
                     </div>
 
                     <!-- Right: AI Tools (single column) -->
-                    <div class="flow-node flow-right w-full md:w-52 flex-shrink-0 z-10">
+                    <div class="flow-node flow-right w-full md:w-52 shrink-0 z-10">
                         <div class="flex flex-col gap-3" id="flow-right-grid">
                             <!-- ChatGPT -->
                             <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-[#10a37f]/30 transition-colors cursor-default" title="ChatGPT">
-                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                <div class="w-8 h-8 flex items-center justify-center shrink-0">
                                     <img src="icons/chatgpt-logo.svg" alt="ChatGPT" class="w-7 h-7 transition-transform group-hover:scale-110" />
                                 </div>
                                 <span class="text-sm font-medium text-white/80">ChatGPT</span>
                             </div>
                             <!-- Claude -->
                             <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-[#d4a574]/30 transition-colors cursor-default" title="Claude">
-                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                <div class="w-8 h-8 flex items-center justify-center shrink-0">
                                     <img src="icons/icons8-claude-100.png" alt="Claude" class="w-7 h-7 transition-transform group-hover:scale-110" />
                                 </div>
                                 <span class="text-sm font-medium text-white/80">Claude</span>
                             </div>
                             <!-- Gemini -->
                             <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-[#4285f4]/30 transition-colors cursor-default" title="Gemini">
-                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                <div class="w-8 h-8 flex items-center justify-center shrink-0">
                                     <img src="icons/icons8-gemini-ai-100.png" alt="Gemini" class="w-7 h-7 transition-transform group-hover:scale-110" />
                                 </div>
                                 <span class="text-sm font-medium text-white/80">Gemini</span>
                             </div>
                             <!-- Copy -->
                             <div class="flow-right-item group flex items-center justify-center gap-3 bg-surface border border-white/10 rounded-xl px-4 py-3 hover:border-white/20 transition-colors cursor-default" title="Copy to clipboard">
-                                <div class="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                                <div class="w-8 h-8 flex items-center justify-center shrink-0">
                                     <svg class="w-5 h-5 text-white/50 group-hover:text-white/70 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                                 </div>
                                 <span class="text-sm font-medium text-white/80">Copy</span>
@@ -284,7 +330,7 @@
                 </div>
                 <div class="flex flex-col md:flex-row min-h-[450px] md:min-h-[400px] bg-gradient-to-br from-surface to-surfaceHighlight">
                     <div class="flex-1 p-6 md:p-8 space-y-4 font-mono text-sm leading-relaxed" id="typing-demo"></div>
-                    <div id="typing-vars" class="hidden md:flex w-full md:w-64 flex-shrink-0 border-t md:border-t-0 md:border-l border-white/0 p-0 flex-col justify-center bg-surfaceHighlight/30 transition-all duration-500 overflow-hidden"></div>
+                    <div id="typing-vars" class="hidden md:flex w-full md:w-64 shrink-0 border-t md:border-t-0 md:border-l border-white/0 p-0 flex-col justify-center bg-surfaceHighlight/30 transition-all duration-500 overflow-hidden"></div>
                 </div>
             </div>
             <div class="absolute -top-8 -left-8 w-16 h-16 bg-blue-500/20 rounded-2xl blur-xl animate-float"
@@ -404,7 +450,7 @@
 
                 <div class="space-y-6">
                     <div class="flex gap-4">
-                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
                             <i data-lucide="check" class="w-4 h-4 text-blue-400" aria-hidden="true"></i>
                         </div>
                         <div>
@@ -413,7 +459,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4">
-                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
                             <i data-lucide="check" class="w-4 h-4 text-purple-400" aria-hidden="true"></i>
                         </div>
                         <div>
@@ -422,7 +468,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4">
-                        <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                        <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center shrink-0">
                             <i data-lucide="check" class="w-4 h-4 text-green-400" aria-hidden="true"></i>
                         </div>
                         <div>
@@ -432,7 +478,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4">
-                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
                             <i data-lucide="check" class="w-4 h-4 text-blue-400" aria-hidden="true"></i>
                         </div>
                         <div>
@@ -442,7 +488,7 @@
                         </div>
                     </div>
                     <div class="flex gap-4">
-                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
                             <i data-lucide="check" class="w-4 h-4 text-purple-400" aria-hidden="true"></i>
                         </div>
                         <div>
@@ -613,7 +659,7 @@
             <a href="/tryit"
                 class="bg-white text-black h-14 px-10 rounded-xl font-bold text-base md:text-lg hover:scale-105 transition-transform relative z-10 inline-flex items-center justify-center gap-2"
                 aria-label="Try CurlyPrompt for free">
-                <i data-lucide="play" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i>
+                <i data-lucide="play" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
                 Try it for Free
             </a>
             <p class="mt-6 text-xs md:text-sm text-white/30 relative z-10 px-4">
