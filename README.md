@@ -297,4 +297,4 @@ The `www/` folder contains a standalone static landing page. Deploy to Netlify o
 
 ---
 
-(c) Suman Hansada. All rights reserved.
+MIT License - see [LICENSE](LICENSE) for details.

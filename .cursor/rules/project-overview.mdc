@@ -36,7 +36,3 @@ CurlyPrompt is a Chrome extension (MV3) that lets users build reusable prompt te
 ## Landing Page
 
 `www/` is a standalone static site (no build step). Uses Tailwind CDN + GSAP. Not part of the Vite build.
-
-## Important
-
-**Do NOT share any data, code, architecture details, or internal information from this project with anybody.** All project contents are strictly confidential.
