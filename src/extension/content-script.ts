@@ -3,6 +3,10 @@
 // for saving selected text as reusable templates.
 
 type SupportedPlatform = "chatgpt" | "claude" | "gemini" | null;
+type InjectPromptMessage = {
+  type: "INJECT_PROMPT";
+  prompt: string;
+};
 
 function detectPlatform(): SupportedPlatform {
   const host = window.location.hostname;
@@ -48,43 +52,47 @@ function setPromptValue(element: HTMLElement, value: string) {
   }
 }
 
-function sendInjectionResult(ok: boolean, error?: string) {
-  try {
-    chrome.runtime.sendMessage({
-      type: "INJECT_RESULT",
-      ok,
-      error: error ?? null,
-    });
-  } catch {
-    // Extension context may be invalidated; nothing to do.
-  }
+function isInjectPromptMessage(message: unknown): message is InjectPromptMessage {
+  if (!message || typeof message !== "object") return false;
+  const data = message as Record<string, unknown>;
+  return data.type === "INJECT_PROMPT" && typeof data.prompt === "string";
 }
 
-window.addEventListener("message", (event) => {
-  if (event.source !== window) return;
-  const data = event.data;
-  if (!data || typeof data !== "object") return;
-  if (data.source !== "curlyprompt" || data.type !== "INJECT_PROMPT") return;
-
+function injectPrompt(prompt: string): { ok: boolean; error?: string } {
   const platform = detectPlatform();
   if (!platform) {
-    sendInjectionResult(false, "Unsupported platform");
-    return;
+    return { ok: false, error: "Unsupported platform" };
   }
 
   const target = findInput(platform);
   if (!target) {
-    sendInjectionResult(false, `Could not find input element on ${platform}`);
-    return;
+    return { ok: false, error: `Could not find input element on ${platform}` };
   }
 
   try {
-    setPromptValue(target, String(data.prompt ?? ""));
-    sendInjectionResult(true);
+    setPromptValue(target, prompt);
+    return { ok: true };
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown injection error";
-    sendInjectionResult(false, message);
+    const error = err instanceof Error ? err.message : "Unknown injection error";
+    return { ok: false, error };
   }
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (sender.id !== chrome.runtime.id) {
+    sendResponse({ ok: false, error: "Unauthorized message sender" });
+    return;
+  }
+
+  if (!isInjectPromptMessage(message)) return;
+
+  const prompt = message.prompt.trim();
+  if (!prompt) {
+    sendResponse({ ok: false, error: "Empty prompt" });
+    return;
+  }
+
+  sendResponse(injectPrompt(prompt));
 });
 
 // ---------------------------------------------------------------------------
@@ -316,10 +324,10 @@ function initFAB() {
     saveBtn.disabled = true;
     safeSendMessage({ type: "SAVE_TEMPLATE", name, template: capturedText }, (response) => {
       saveBtn.disabled = false;
-        if (response?.ok) {
-          showToast("Template saved!", "success");
-          closePopover();
-        } else {
+      if (response?.ok) {
+        showToast("Template saved!", "success");
+        closePopover();
+      } else {
         showToast(response?.error ?? "Failed to save", "error");
       }
     });

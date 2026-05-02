@@ -104,22 +104,24 @@ const messageHandler = (
       }
 
       try {
-        chrome.scripting.executeScript(
-          {
-            target: { tabId },
-            func: (p: string) => {
-              window.postMessage({ source: "curlyprompt", type: "INJECT_PROMPT", prompt: p }, "*");
-            },
-            args: [prompt],
-          },
-          () => {
-            if (chrome.runtime.lastError) {
-              sendResponse({ ok: false, error: chrome.runtime.lastError.message });
-            } else {
-              sendResponse({ ok: true });
-            }
-          },
-        );
+        chrome.tabs.sendMessage(tabId, { type: "INJECT_PROMPT", prompt }, (response) => {
+          if (chrome.runtime.lastError) {
+            sendResponse({ ok: false, error: chrome.runtime.lastError.message });
+            return;
+          }
+          if (!response || typeof response !== "object") {
+            sendResponse({ ok: false, error: "Injection failed" });
+            return;
+          }
+
+          const result = response as { ok?: boolean; error?: string };
+          if (!result.ok) {
+            sendResponse({ ok: false, error: result.error ?? "Injection failed" });
+            return;
+          }
+
+          sendResponse({ ok: true });
+        });
       } catch (err) {
         const errorMsg = err instanceof Error ? err.message : "Injection failed";
         sendResponse({ ok: false, error: errorMsg });
