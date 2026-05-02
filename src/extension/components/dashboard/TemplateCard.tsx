@@ -41,6 +41,7 @@ export function TemplateCard({
   onDragStart,
 }: TemplateCardProps) {
   const tagNameById = new Map(globalTags.map((t) => [t.id, t.name]));
+  const highlightedTemplate = highlightVariables(template.template);
   const resolvedTagNames = template.tagIds
     .map((id) => tagNameById.get(id))
     .filter((name): name is string => !!name);
@@ -115,7 +116,7 @@ export function TemplateCard({
         <div
           className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary mb-3 line-clamp-5 flex-1 rounded-md p-2.5 font-mono text-xs leading-relaxed"
           dangerouslySetInnerHTML={{
-            __html: highlightVariables(template.template),
+            __html: highlightedTemplate,
           }}
         />
 

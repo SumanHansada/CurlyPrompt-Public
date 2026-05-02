@@ -35,6 +35,7 @@ export function CommunityTemplateCard({
 }: CommunityTemplateCardProps) {
   const { t } = useTranslation();
   const initials = template.authorHandle.replace("@", "").slice(0, 2).toUpperCase();
+  const highlightedTemplate = highlightVariables(template.template);
 
   const formattedUpvotes =
     template.upvotes >= 1000
@@ -72,7 +73,7 @@ export function CommunityTemplateCard({
               <div
                 className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary mb-3 line-clamp-2 flex-1 rounded-md p-2.5 font-mono text-xs leading-relaxed"
                 dangerouslySetInnerHTML={{
-                  __html: highlightVariables(template.template),
+                  __html: highlightedTemplate,
                 }}
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -138,7 +139,7 @@ export function CommunityTemplateCard({
             <div
               className="bg-muted/50 text-muted-foreground [&_.text-primary]:text-primary mb-3 line-clamp-5 flex-1 rounded-md p-2.5 font-mono text-xs leading-relaxed"
               dangerouslySetInnerHTML={{
-                __html: highlightVariables(template.template),
+                __html: highlightedTemplate,
               }}
             />
 
